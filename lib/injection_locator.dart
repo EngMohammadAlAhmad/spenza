@@ -85,8 +85,11 @@ import 'package:spenza/features/account/domain/usecases/get_user_profile_use_cas
 import 'package:spenza/features/account/domain/usecases/update_profile_use_case.dart';
 import 'package:spenza/features/account/domain/usecases/request_phone_change_use_case.dart';
 import 'package:spenza/features/account/domain/usecases/confirm_phone_change_use_case.dart';
+import 'package:spenza/features/account/domain/usecases/get_wholesale_request_use_case.dart';
+import 'package:spenza/features/account/domain/usecases/submit_wholesale_request_use_case.dart';
 import 'package:spenza/features/account/presentation/blocs/account_bloc/account_bloc.dart';
 import 'package:spenza/features/account/presentation/blocs/my_info_bloc/my_info_bloc.dart';
+import 'package:spenza/features/account/presentation/blocs/wholesale_bloc/wholesale_bloc.dart';
 import 'package:spenza/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:spenza/features/auth/presentation/bloc/auth_status_bloc.dart';
 import 'package:spenza/features/favorites/data/datasource/favorites_local_datasource.dart';
@@ -251,10 +254,16 @@ Future<void> init() async {
         requestPhoneChangeUseCase: sl(),
         confirmPhoneChangeUseCase: sl(),
       ));
+  sl.registerFactory(() => WholesaleBloc(
+        getWholesaleRequestUseCase: sl(),
+        submitWholesaleRequestUseCase: sl(),
+      ));
   sl.registerLazySingleton(() => GetUserProfileUseCase(repository: sl()));
   sl.registerLazySingleton(() => UpdateProfileUseCase(repository: sl()));
   sl.registerLazySingleton(() => RequestPhoneChangeUseCase(repository: sl()));
   sl.registerLazySingleton(() => ConfirmPhoneChangeUseCase(repository: sl()));
+  sl.registerLazySingleton(() => GetWholesaleRequestUseCase(repository: sl()));
+  sl.registerLazySingleton(() => SubmitWholesaleRequestUseCase(repository: sl()));
   sl.registerLazySingleton<AccountRepository>(() => AccountRepositoryImpl(datasource: sl()));
   sl.registerLazySingleton(() => AccountDatasource(api: sl()));
 

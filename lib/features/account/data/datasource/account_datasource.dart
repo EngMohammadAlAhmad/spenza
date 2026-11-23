@@ -1,6 +1,8 @@
+import 'package:dio/dio.dart';
 import 'package:spenza/core/databases/api/api_consumer.dart';
 import 'package:spenza/core/databases/api/end_points.dart';
 import 'package:spenza/features/account/data/models/user_model.dart';
+import 'package:spenza/features/account/data/models/wholesale_request_model.dart';
 
 class AccountDatasource {
   final ApiConsumer api;
@@ -53,5 +55,48 @@ class AccountDatasource {
       },
     );
     return UserModel.fromJson(response);
+  }
+
+  Future<WholesaleResponseDataModel> getWholesaleRequest() async {
+    final response = await api.get(EndPoints.wholesaleRequest);
+    return WholesaleResponseDataModel.fromJson(response as Map<String, dynamic>);
+  }
+
+  Future<WholesaleRequestModel> submitWholesaleRequest(
+    SubmitWholesaleRequestParams params,
+  ) async {
+    final fileName = params.document.path.split('/').last;
+    final Map<String, dynamic> mapData = {
+      'company_name': params.companyName,
+      'industry': params.industry,
+      'city': params.city,
+      'contact_number': params.contactNumber,
+      'document': await MultipartFile.fromFile(
+        params.document.path,
+        filename: fileName,
+      ),
+    };
+
+    if (params.notes != null && params.notes!.trim().isNotEmpty) {
+      mapData['notes'] = params.notes!.trim();
+      mapData['note'] = params.notes!.trim();
+    }
+
+    final response = await api.post(
+      EndPoints.wholesaleRequest,
+      data: mapData,
+      isFormData: true,
+    );
+
+    Map<String, dynamic> dataJson = {};
+    if (response is Map<String, dynamic>) {
+      if (response['data'] is Map<String, dynamic>) {
+        dataJson = response['data'] as Map<String, dynamic>;
+      } else {
+        dataJson = response;
+      }
+    }
+
+    return WholesaleRequestModel.fromJson(dataJson);
   }
 }

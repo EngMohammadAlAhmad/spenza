@@ -20,6 +20,7 @@ class EndPoints {
   static const String checkoutPreview = "/api/checkout/preview";
   static const String createOrder = "/api/orders";
   static const String getMyOrders = "/api/my-orders";
+  static const String wholesaleRequest = "/api/wholesale-request";
 
 }
 

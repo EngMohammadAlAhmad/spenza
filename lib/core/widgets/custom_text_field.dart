@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:spenza/core/themes/app_colors.dart';
-
 import 'package:spenza/core/themes/app_radius.dart';
 
 class CustomTextField extends StatelessWidget {
@@ -83,8 +82,6 @@ class CustomTextField extends StatelessWidget {
       if (shouldRestrictDecimals) {
         formatters.add(FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d{0,2}$')));
       } else if (shouldRestrictPhone) {
-        // Allows: 0-9, +, -, spaces, and parentheses ()
-        // Blocks: letters, @, #, *, etc.
         formatters.add(FilteringTextInputFormatter.allow(RegExp(r'^[0-9+\-\s()]*$')));
       }
     }
@@ -95,6 +92,117 @@ class CustomTextField extends StatelessWidget {
 
     final bool isTransparentBorder = borderColor == Colors.transparent;
 
+    // Special handling for LTR phone/number input fields
+    // Keeps the input box (and prefix +963 flag) LTR, while keeping validation error text aligned to the right (RTL context).
+    if (shouldRestrictPhone || textDirection == TextDirection.ltr) {
+      return FormField<String>(
+        initialValue: controller.text,
+        validator: validator,
+        builder: (state) {
+          final bool hasError = state.hasError;
+          final String? errorText = state.errorText;
+
+          final BorderSide currentBorderSide = isTransparentBorder
+              ? BorderSide.none
+              : BorderSide(
+                  color: hasError ? Colors.red : (borderColor ?? AppColors.neutral200),
+                  width: 1.0,
+                );
+
+          final InputDecoration inputDecoration = InputDecoration(
+            isDense: height != null ? true : null,
+            constraints: height != null
+                ? BoxConstraints(
+                    minHeight: height!,
+                    maxHeight: height!,
+                  )
+                : null,
+            hintText: hintText,
+            hintStyle: hintStyle ??
+                Theme.of(context).textTheme.bodyLarge!.copyWith(
+                      color: AppColors.tertiaryColor(context),
+                      letterSpacing: shouldRestrictPhone ? 0.5 : null,
+                    ),
+            prefixIcon: prefixIcon,
+            prefixIconConstraints: prefixIconConstraints ?? const BoxConstraints(minWidth: 25.0, minHeight: 25.0),
+            suffixIcon: suffixIcon,
+            filled: true,
+            fillColor: fillColor ?? AppColors.neutral200,
+            border: OutlineInputBorder(
+              borderRadius: borderRadius ?? AppRadius.brandRadius,
+              borderSide: currentBorderSide,
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: borderRadius ?? AppRadius.brandRadius,
+              borderSide: currentBorderSide,
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: borderRadius ?? AppRadius.brandRadius,
+              borderSide: isTransparentBorder
+                  ? BorderSide.none
+                  : BorderSide(
+                      color: hasError ? Colors.red : Theme.of(context).primaryColor,
+                      width: 1.0,
+                    ),
+            ),
+            contentPadding: EdgeInsets.symmetric(
+              horizontal: horizontalContentPadding!,
+              vertical: effectiveVerticalPadding,
+            ),
+          );
+
+          Widget inputField = Directionality(
+            textDirection: TextDirection.ltr,
+            child: TextField(
+              controller: controller,
+              style: style,
+              focusNode: focusNode,
+              readOnly: readOnly,
+              onTap: onTap,
+              onSubmitted: onSubmitted,
+              textInputAction: textInputAction ?? (onSubmitted != null ? TextInputAction.search : TextInputAction.next),
+              keyboardType: shouldRestrictPhone ? (keyboardType ?? TextInputType.phone) : keyboardType,
+              obscureText: obscureText,
+              maxLines: maxLines,
+              textDirection: TextDirection.ltr,
+              enabled: enabled,
+              onChanged: (val) {
+                state.didChange(val);
+                if (onChanged != null) onChanged!(val);
+              },
+              inputFormatters: formatters,
+              decoration: inputDecoration,
+            ),
+          );
+
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (label != null) ...[
+                Text(
+                  label!,
+                  style: labelStyle ?? Theme.of(context).textTheme.bodyLarge,
+                ),
+                const SizedBox(height: 8.0),
+              ],
+              inputField,
+              if (hasError && errorText != null) ...[
+                const SizedBox(height: 6.0),
+                Text(
+                  errorText,
+                  style: const TextStyle(
+                    color: Colors.red,
+                    fontSize: 12.0,
+                  ),
+                ),
+              ],
+            ],
+          );
+        },
+      );
+    }
+
     Widget textField = TextFormField(
       controller: controller,
       style: style,
@@ -104,7 +212,6 @@ class CustomTextField extends StatelessWidget {
       onTap: onTap,
       onFieldSubmitted: onSubmitted,
       textInputAction: textInputAction ?? (onSubmitted != null ? TextInputAction.search : TextInputAction.next),
-      // Automatically switch to the phone keyboard layout if forPhone is true
       keyboardType: shouldRestrictPhone ? (keyboardType ?? TextInputType.phone) : keyboardType,
       obscureText: obscureText,
       maxLines: maxLines,
@@ -203,9 +310,7 @@ class CustomTextField extends StatelessWidget {
 
     if (label != null) {
       return Column(
-        // Note: Fixed the syntax here from `.start` to `CrossAxisAlignment.start`
         crossAxisAlignment: CrossAxisAlignment.start,
-        // Note: Fixed the syntax here from `.min` to `MainAxisSize.min`
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(

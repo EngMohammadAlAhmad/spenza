@@ -1,7 +1,9 @@
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:spenza/core/enums/request_state.dart';
 import 'package:spenza/core/routes/route_paths.dart';
 import 'package:spenza/core/themes/app_colors.dart';
 import 'package:spenza/core/themes/app_radius.dart';
@@ -10,114 +12,173 @@ import 'package:spenza/core/utils/responsive_utils.dart';
 import 'package:spenza/core/widgets/app_bottom_container.dart';
 import 'package:spenza/core/widgets/app_header.dart';
 import 'package:spenza/core/widgets/custom_button.dart';
+import 'package:spenza/features/account/presentation/blocs/wholesale_bloc/wholesale_bloc.dart';
+import 'package:spenza/features/account/presentation/blocs/wholesale_bloc/wholesale_event.dart';
+import 'package:spenza/features/account/presentation/blocs/wholesale_bloc/wholesale_state.dart';
+import 'package:spenza/features/account/presentation/widgets/business_account_status_widget.dart';
+import 'package:spenza/injection_locator.dart';
 
 class BusinessAccountScreen extends StatelessWidget {
   const BusinessAccountScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final isTabletLandscape = context.isTabletLandscape;
-
-    // Right Section: Hero Illustration, Title & Subtitle
-    final heroSection = Column(
-      children: [
-        SvgPicture.asset(
-          AppAssets.enterpriseIllustration,
-        ),
-        const SizedBox(height: 16.0),
-        Text(
-          'business_account_hero_title'.tr(),
-          style: const TextStyle(
-            fontSize: 18.0,
-            fontWeight: FontWeight.bold,
-            color: AppColors.neutral900,
-          ),
-          textAlign: TextAlign.center,
-        ),
-        const SizedBox(height: 6.0),
-        Text(
-          'business_account_hero_subtitle'.tr(),
-          style: const TextStyle(
-            fontSize: 13.0,
-            color: AppColors.textSecondary,
-            height: 1.4,
-          ),
-          textAlign: TextAlign.center,
-        ),
-      ],
+    return BlocProvider(
+      create: (_) => sl<WholesaleBloc>()..add(const GetWholesaleRequestEvent()),
+      child: const _BusinessAccountScreenContent(),
     );
+  }
+}
 
-    // Left Section: Features & Steps Cards
-    final detailsSection = Column(
-      children: [
-        _buildFeaturesCard(context),
-        const SizedBox(height: 16.0),
-        _buildStepsCard(context),
-      ],
-    );
+class _BusinessAccountScreenContent extends StatelessWidget {
+  const _BusinessAccountScreenContent();
 
-    Widget contentBody;
-
-    if (isTabletLandscape) {
-      contentBody = Directionality(
-        textDirection: TextDirection.ltr,
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Physical LEFT side: Details Section (Features & Steps Cards)
-            Expanded(
-              child: Directionality(
-                textDirection: Directionality.of(context),
-                child: detailsSection,
-              ),
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<WholesaleBloc, WholesaleState>(
+      builder: (context, state) {
+        if (state.getStatus == RequestStatus.loading) {
+          return Scaffold(
+            backgroundColor: AppColors.neutralBackground,
+            body: Column(
+              children: [
+                _buildHeader(context),
+                const Expanded(
+                  child: Center(
+                    child: CircularProgressIndicator(),
+                  ),
+                ),
+              ],
             ),
-            const SizedBox(width: 20.0),
+          );
+        }
 
-            // Physical RIGHT side: Hero Section (Illustration, Title & Subtitle)
-            Expanded(
-              child: Directionality(
-                textDirection: Directionality.of(context),
-                child: heroSection,
+        final request = state.wholesaleData?.request;
+
+        if (request != null) {
+          return BusinessAccountStatusWidget(
+            request: request,
+            onBackToAccountPressed: () {
+              if (context.canPop()) {
+                context.pop();
+              } else {
+                context.go(RoutePaths.account);
+              }
+            },
+          );
+        }
+
+        final isTabletLandscape = context.isTabletLandscape;
+
+        // Right Section: Hero Illustration, Title & Subtitle
+        final heroSection = Column(
+          children: [
+            SvgPicture.asset(
+              AppAssets.enterpriseIllustration,
+            ),
+            const SizedBox(height: 16.0),
+            Text(
+              'business_account_hero_title'.tr(),
+              style: const TextStyle(
+                fontSize: 18.0,
+                fontWeight: FontWeight.bold,
+                color: AppColors.neutral900,
               ),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 6.0),
+            Text(
+              'business_account_hero_subtitle'.tr(),
+              style: const TextStyle(
+                fontSize: 13.0,
+                color: AppColors.textSecondary,
+                height: 1.4,
+              ),
+              textAlign: TextAlign.center,
             ),
           ],
-        ),
-      );
-    } else {
-      contentBody = Column(
-        children: [
-          heroSection,
-          const SizedBox(height: 20.0),
-          detailsSection,
-        ],
-      );
-    }
+        );
 
-    return Scaffold(
-      backgroundColor: AppColors.neutralBackground,
-      body: Column(
-        children: [
-          // Fixed Header
-          _buildHeader(context),
+        // Left Section: Features & Steps Cards
+        final detailsSection = Column(
+          children: [
+            _buildFeaturesCard(context),
+            const SizedBox(height: 16.0),
+            _buildStepsCard(context),
+          ],
+        );
 
-          // Scrollable Content
-          Expanded(
-            child: SingleChildScrollView(
-              physics: const BouncingScrollPhysics(),
-              padding: const EdgeInsets.fromLTRB(20.0, 16.0, 20.0, 32.0),
-              child: contentBody,
+        Widget contentBody;
+
+        if (isTabletLandscape) {
+          contentBody = Directionality(
+            textDirection: TextDirection.ltr,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Physical LEFT side: Details Section (Features & Steps Cards)
+                Expanded(
+                  child: Directionality(
+                    textDirection: Directionality.of(context),
+                    child: detailsSection,
+                  ),
+                ),
+                const SizedBox(width: 20.0),
+
+                // Physical RIGHT side: Hero Section (Illustration, Title & Subtitle)
+                Expanded(
+                  child: Directionality(
+                    textDirection: Directionality.of(context),
+                    child: heroSection,
+                  ),
+                ),
+              ],
+            ),
+          );
+        } else {
+          contentBody = Column(
+            children: [
+              heroSection,
+              const SizedBox(height: 20.0),
+              detailsSection,
+            ],
+          );
+        }
+
+        return Scaffold(
+          backgroundColor: AppColors.neutralBackground,
+          body: Column(
+            children: [
+              // Fixed Header
+              _buildHeader(context),
+
+              // Scrollable Content
+              Expanded(
+                child: SingleChildScrollView(
+                  physics: const BouncingScrollPhysics(),
+                  padding: const EdgeInsets.fromLTRB(20.0, 16.0, 20.0, 32.0),
+                  child: contentBody,
+                ),
+              ),
+            ],
+          ),
+          bottomNavigationBar: AppBottomContainer(
+            padding: const EdgeInsets.fromLTRB(16.0, 12.0, 16.0, 0.0),
+            child: CustomButton(
+              text: 'start_request'.tr(),
+              height: 52.0,
+              onPressed: () async {
+                await context.push(RoutePaths.businessAccountWizard);
+                if (context.mounted) {
+                  context
+                      .read<WholesaleBloc>()
+                      .add(const GetWholesaleRequestEvent(isRefresh: true));
+                }
+              },
             ),
           ),
-        ],
-      ),
-      bottomNavigationBar: AppBottomContainer(
-        padding: const EdgeInsets.fromLTRB(16.0, 12.0, 16.0, 0.0),
-        child: CustomButton(
-          text: 'start_request'.tr(),
-          height: 52.0,
-          onPressed: () => context.push(RoutePaths.businessAccountWizard),
-        ),
-      ),
+        );
+      },
     );
   }
 
@@ -130,7 +191,7 @@ class BusinessAccountScreen extends StatelessWidget {
         if (context.canPop()) {
           context.pop();
         } else {
-          Navigator.of(context).maybePop();
+          context.go(RoutePaths.account);
         }
       },
     );
