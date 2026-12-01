@@ -100,6 +100,7 @@ class AppColors {
   static const Color neutralBackgroundInverse = Color(0xFF1A1A1A);
   static const Color neutralBorderDefault = Color(0xFFEEEAE5);
   static const Color thirdAccent = Color(0xFFE9ECF7);
+  static const Color thirdAccentDark = Color(0xFF252B3B);
 
   // Central Theme-Aware Color Helpers
   static bool isDarkMode(BuildContext context) {
@@ -123,6 +124,10 @@ class AppColors {
 
   static Color secondaryTintColor(BuildContext context) {
     return isDarkMode(context) ? secondaryTintDark : secondaryTint;
+  }
+
+  static Color thirdAccentColor(BuildContext context) {
+    return isDarkMode(context) ? thirdAccentDark : thirdAccent;
   }
 
   static Color secondaryColor(BuildContext context) {

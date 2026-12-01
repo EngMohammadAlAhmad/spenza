@@ -31,10 +31,6 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   void _previousStep() {
-    if (_currentStep == 1) {
-      _phoneController.clear();
-      _phoneNumber = '';
-    }
     if (_currentStep > 0) {
       _pageController.previousPage(
         duration: const Duration(milliseconds: 400),
@@ -54,51 +50,58 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return ColoredBox(
-      color: AppColors.backgroundLight,
-      child: Stack(
-        children: [
-          const PatternBackground(), // full screen, not affected by the keyboard
-          Scaffold(
-            backgroundColor: Colors.transparent,
-            body: Column(
-              children: [
-                AuthHeaderWidget(
-                  showBackButton: _currentStep != 0,
-                  onBack: _previousStep,
-                ),
-                Expanded(
-                  child: PageView(
-                    controller: _pageController,
-                    physics: const NeverScrollableScrollPhysics(),
-                    onPageChanged: (index) => setState(() => _currentStep = index),
-                    children: [
-                      LoginPage(
-                        phoneController: _phoneController,
-                        onNext: (phone) {
-                          setState(() => _phoneNumber = phone);
-                          _nextStep();
-                        },
-                      ),
-                      VerifyOtpPage(
-                        phoneNumber: _phoneNumber,
-                        onEditPhone: _previousStep,
-                        onUnregistered: (code) {
-                          setState(() => _code = code);
-                          _nextStep();
-                        },
-                      ),
-                      RegisterCompletePage(
-                        phoneNumber: _phoneNumber,
-                        code: _code,
-                      ),
-                    ],
+    return PopScope(
+      canPop: _currentStep == 0,
+      onPopInvokedWithResult: (didPop, result) {
+        if (didPop) return;
+        _previousStep();
+      },
+      child: ColoredBox(
+        color: AppColors.backgroundLight,
+        child: Stack(
+          children: [
+            const PatternBackground(), // full screen, not affected by the keyboard
+            Scaffold(
+              backgroundColor: Colors.transparent,
+              body: Column(
+                children: [
+                  AuthHeaderWidget(
+                    showBackButton: _currentStep != 0,
+                    onBack: _previousStep,
                   ),
-                ),
-              ],
+                  Expanded(
+                    child: PageView(
+                      controller: _pageController,
+                      physics: const NeverScrollableScrollPhysics(),
+                      onPageChanged: (index) => setState(() => _currentStep = index),
+                      children: [
+                        LoginPage(
+                          phoneController: _phoneController,
+                          onNext: (phone) {
+                            setState(() => _phoneNumber = phone);
+                            _nextStep();
+                          },
+                        ),
+                        VerifyOtpPage(
+                          phoneNumber: _phoneNumber,
+                          onEditPhone: _previousStep,
+                          onUnregistered: (code) {
+                            setState(() => _code = code);
+                            _nextStep();
+                          },
+                        ),
+                        RegisterCompletePage(
+                          phoneNumber: _phoneNumber,
+                          code: _code,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

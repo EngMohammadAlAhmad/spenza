@@ -194,7 +194,7 @@ class _AppCustomDialogState extends State<AppCustomDialog>
                 22.0,
               ),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: AppColors.neutralBackgroundSurfaceColor(context),
                 borderRadius: BorderRadius.circular(28.0),
                 boxShadow: [
                   BoxShadow(
@@ -211,11 +211,9 @@ class _AppCustomDialogState extends State<AppCustomDialog>
                 // Title
                 Text(
                   widget.title,
-                  style: const TextStyle(
-                    fontSize: 19.0,
-                    fontWeight: FontWeight.w800,
-                    color: AppColors.neutral900,
-                    letterSpacing: -0.2,
+                  style: Theme.of(context).textTheme.headlineSmall!.copyWith(
+                    fontWeight: .w800,
+                    color: AppColors.textBodyColor(context),
                   ),
                   textAlign: TextAlign.center,
                 ),
@@ -223,14 +221,12 @@ class _AppCustomDialogState extends State<AppCustomDialog>
                 // Description
                 if (widget.description != null &&
                     widget.description!.isNotEmpty) ...[
-                  const SizedBox(height: 10.0),
+                  const SizedBox(height: 20.0),
                   Text(
                     widget.description!,
-                    style: const TextStyle(
-                      fontSize: 14.0,
-                      color: Color(0xFF6B7280),
-                      height: 1.5,
-                      fontWeight: FontWeight.w400,
+                    style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                      fontWeight: .bold,
+                      color: AppColors.tertiaryColor(context),
                     ),
                     textAlign: TextAlign.center,
                   ),
@@ -314,7 +310,7 @@ class _AppCustomDialogState extends State<AppCustomDialog>
                     width: 75.0,
                     height: 75.0,
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: AppColors.neutralBackgroundColor(context),
                       shape: BoxShape.circle,
                       boxShadow: [
                         BoxShadow(

@@ -17,10 +17,10 @@ class BusinessAccountCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: const Color(0xFFEFF3FF),
+        color: AppColors.thirdAccentColor(context),
         borderRadius: AppRadius.upMedium,
         border: Border.all(
-          color: const Color(0xFFD6E2FB),
+          color: AppColors.blue,
           width: 1.0,
         ),
       ),
@@ -58,7 +58,7 @@ class BusinessAccountCard extends StatelessWidget {
                       Text(
                         'business_account_benefits'.tr(),
                         style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                          color: AppColors.textBody,
+                          color: AppColors.textBodyColor(context),
                         ),
                       ),
                     ],

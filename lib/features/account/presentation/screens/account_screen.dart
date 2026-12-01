@@ -9,10 +9,10 @@ import 'package:spenza/core/routes/route_paths.dart';
 import 'package:spenza/core/themes/app_colors.dart';
 import 'package:spenza/core/themes/app_radius.dart';
 import 'package:spenza/core/utils/app_assets.dart';
-import 'package:spenza/core/utils/app_size.dart';
 import 'package:spenza/core/utils/base_state.dart';
 import 'package:spenza/core/utils/responsive_utils.dart';
 import 'package:spenza/core/utils/tab_index_notifier.dart';
+import 'package:spenza/core/widgets/app_header.dart';
 import 'package:spenza/core/widgets/custom_button.dart';
 import 'package:spenza/core/widgets/custom_dialog.dart';
 import 'package:spenza/features/account/domain/entities/user_entity.dart';
@@ -72,8 +72,10 @@ class _AccountScreenState extends State<AccountScreen> {
       title: 'logout_confirmation_title'.tr(),
       description: 'logout_confirmation_message'.tr(),
       primaryButtonText: 'logout'.tr(),
-      primaryButtonColor: AppColors.primary500,
+      primaryButtonColor: AppColors.textBodyColor(context),
+      secondaryTextColor: AppColors.textBodyColor(context),
       secondaryButtonText: 'cancel'.tr(),
+      secondaryButtonColor: AppColors.tileIconBackgroundColor(context),
       onPrimaryPressed: () async {
         final navigator = Navigator.of(context, rootNavigator: true);
         navigator.pop();
@@ -97,7 +99,7 @@ class _AccountScreenState extends State<AccountScreen> {
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 24.0),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.neutralBackgroundSurfaceColor(context),
         borderRadius: AppRadius.extraLarge,
         boxShadow: [
           BoxShadow(
@@ -119,21 +121,18 @@ class _AccountScreenState extends State<AccountScreen> {
           ),
           const SizedBox(height: 20.0),
           Text(
-            'welcome_title'.tr(),
-            style: const TextStyle(
-              fontSize: 18.0,
-              fontWeight: FontWeight.bold,
-              color: Colors.black,
+            'login_title'.tr(),
+            style: Theme.of(context).textTheme.headlineSmall!.copyWith(
+              fontWeight: .w800,
+              color: AppColors.textBodyColor(context),
             ),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 8.0),
           Text(
-            'welcome_subtitle'.tr(),
-            style: TextStyle(
-              fontSize: 16.0,
-              color: Colors.black.withValues(alpha: 0.6),
-              height: 1.4,
+            'login_subtitle'.tr(),
+            style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+              color: AppColors.tertiaryColor(context),
             ),
             textAlign: TextAlign.center,
           ),
@@ -171,26 +170,10 @@ class _AccountScreenState extends State<AccountScreen> {
               title: 'settings'.tr(),
               onTap: () => context.push(RoutePaths.settings),
             ),
-            const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16.0),
-              child: Divider(
-                height: 1.0,
-                thickness: 0.8,
-                color: AppColors.neutral200,
-              ),
-            ),
             AccountMenuItem(
-              iconPath: AppAssets.supportIcon,
+              iconPath: AppAssets.questionIcon,
               title: 'help_and_support'.tr(),
               onTap: () => context.push(RoutePaths.helpAndSupport),
-            ),
-            const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16.0),
-              child: Divider(
-                height: 1.0,
-                thickness: 0.8,
-                color: AppColors.neutral200,
-              ),
             ),
             AccountMenuItem(
               iconPath: AppAssets.termsIcon,
@@ -244,34 +227,10 @@ class _AccountScreenState extends State<AccountScreen> {
     return Column(
       children: [
         // Top Header for Guest
-        Container(
-          height: context.screenPadding.top + 60.0,
-          width: double.infinity,
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: const BorderRadius.vertical(bottom: Radius.circular(36.0)),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: 0.03),
-                blurRadius: 10,
-                offset: const Offset(0.0, 5.0),
-              ),
-            ],
-          ),
-          padding: EdgeInsets.only(
-            top: context.screenPadding.top,
-            left: 20.0,
-            right: 20.0,
-          ),
-          alignment: Alignment.centerRight,
-          child: Text(
-            'account'.tr(),
-            style: const TextStyle(
-              fontSize: 20.0,
-              fontWeight: FontWeight.bold,
-              color: Colors.black,
-            ),
-          ),
+        AppHeader(
+          title: 'account'.tr(),
+          showBackButton: false,
+          style: AppHeaderStyle.light,
         )
             .animate(key: ValueKey('${keyPrefix}_header'))
             .fadeIn(duration: 400.ms, curve: Curves.easeOutCubic)
@@ -319,7 +278,7 @@ class _AccountScreenState extends State<AccountScreen> {
           StatefulNavigationShell.of(context).goBranch(0);
         },
         child: Scaffold(
-          backgroundColor: AppColors.neutralBackground,
+          backgroundColor: AppColors.neutralBackgroundColor(context),
           body: BlocBuilder<AuthStatusBloc, AuthStatusState>(
             builder: (context, authState) {
               if (!authState.isLoggedIn) {
@@ -353,19 +312,19 @@ class _AccountScreenState extends State<AccountScreen> {
                     title: 'account'.tr(),
                     items: [
                       AccountMenuItem(
-                        iconPath: AppAssets.myInfoIcon,
+                        iconPath: AppAssets.personIcon,
                         title: 'my_info'.tr(),
                         onTap: () => _navigateToMyInfo(context, user),
                       ),
                       AccountMenuItem(
-                        iconPath: AppAssets.myAddressesIcon,
+                        iconPath: AppAssets.locationIcon,
                         title: 'my_addresses'.tr(),
                         onTap: () {
                           context.push(RoutePaths.addresses);
                         },
                       ),
                       AccountMenuItem(
-                        iconPath: AppAssets.notificationsIcon2,
+                        iconPath: AppAssets.notificationsIcon,
                         title: 'notifications'.tr(),
                         onTap: () {
                           context.push(RoutePaths.notifications);
@@ -386,7 +345,7 @@ class _AccountScreenState extends State<AccountScreen> {
                         onTap: () => context.push(RoutePaths.settings),
                       ),
                       AccountMenuItem(
-                        iconPath: AppAssets.supportIcon,
+                        iconPath: AppAssets.questionIcon,
                         title: 'help_and_support'.tr(),
                         onTap: () => context.push(RoutePaths.helpAndSupport),
                       ),

@@ -23,10 +23,9 @@ class AccountMenuSection extends StatelessWidget {
           padding: const EdgeInsets.only(right: 4.0, bottom: 8.0),
           child: Text(
             title,
-            style: const TextStyle(
-              fontSize: 13.0,
-              fontWeight: FontWeight.w600,
-              color: AppColors.neutral,
+            style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+              fontWeight: .bold,
+              color: AppColors.tertiaryColor(context),
             ),
           ),
         ),
@@ -50,15 +49,6 @@ class AccountMenuSection extends StatelessWidget {
               children: [
                 for (int i = 0; i < items.length; i++) ...[
                   items[i],
-                  if (i < items.length - 1)
-                    const Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 16.0),
-                      child: Divider(
-                        height: 1.0,
-                        thickness: 0.8,
-                        color: AppColors.neutral200,
-                      ),
-                    ),
                 ],
               ],
             ),

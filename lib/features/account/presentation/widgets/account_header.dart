@@ -6,6 +6,7 @@ import 'package:spenza/core/themes/app_radius.dart';
 import 'package:spenza/core/utils/app_assets.dart';
 import 'package:spenza/core/utils/app_size.dart';
 import 'package:spenza/core/widgets/app_header.dart';
+import 'package:spenza/core/widgets/circle_action_button.dart';
 import 'package:spenza/features/account/domain/entities/user_entity.dart';
 import 'package:spenza/features/orders/presentation/widgets/animated_three_dots.dart';
 
@@ -49,8 +50,8 @@ class AccountHeader extends StatelessWidget {
           Container(
             width: 58.0,
             height: 58.0,
-            decoration: const BoxDecoration(
-              color: Colors.white,
+            decoration:  BoxDecoration(
+              color: AppColors.neutralBackgroundSurfaceColor(context),
               shape: BoxShape.circle,
               boxShadow: [
                 BoxShadow(
@@ -127,19 +128,10 @@ class AccountHeader extends StatelessWidget {
           ),
           const SizedBox(width: 16.0),
           // Edit Button
-          Material(
-            color: Colors.white,
-            shape: const CircleBorder(),
-            elevation: 2,
-            shadowColor: Colors.black12,
-            child: InkWell(
-              customBorder: const CircleBorder(),
-              onTap: onEditPressed,
-              child: Padding(
-                padding: const EdgeInsets.all(10.0),
-                child: SvgPicture.asset(AppAssets.editIcon),
-              ),
-            ),
+          CircleActionButton(
+            iconPath: AppAssets.editIcon,
+            onTap: onEditPressed!,
+            backgroundColor: AppColors.neutralBackgroundSurfaceColor(context),
           ),
         ],
       ),

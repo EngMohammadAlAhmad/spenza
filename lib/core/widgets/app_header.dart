@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:spenza/core/themes/app_colors.dart';
 import 'package:spenza/core/utils/app_assets.dart';
 import 'package:spenza/core/utils/app_size.dart';
@@ -152,6 +153,21 @@ class AppHeader extends StatelessWidget {
       iconColor: style == AppHeaderStyle.gradient ? Colors.white : null,
     );
 
+    final effectiveBackButton = backButtonIcon != null
+        ? InkWell(
+            onTap: onBackPressed ??
+                () {
+                  if (context.canPop()) {
+                    context.pop();
+                  } else if (Navigator.of(context).canPop()) {
+                    Navigator.of(context).pop();
+                  }
+                },
+            borderRadius: BorderRadius.circular(20.0),
+            child: backButtonIcon,
+          )
+        : defaultBackButton;
+
     Widget headerContent = Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -162,7 +178,7 @@ class AppHeader extends StatelessWidget {
           mainAxisAlignment: mainAxisAlignment,
           children: [
             if (showBackButton) ...[
-              backButtonIcon ?? defaultBackButton,
+              effectiveBackButton,
               const SizedBox(width: 10.0),
             ],
             // Title & Subtitle or Title Widget

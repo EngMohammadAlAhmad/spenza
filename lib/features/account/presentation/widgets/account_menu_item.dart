@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:spenza/core/themes/app_colors.dart';
+import 'package:spenza/core/themes/app_radius.dart';
+import 'package:spenza/core/widgets/app_icon_container.dart';
 
 class AccountMenuItem extends StatelessWidget {
   final String iconPath;
@@ -19,26 +20,28 @@ class AccountMenuItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: Colors.transparent,
+      color: AppColors.neutralBackgroundSurfaceColor(context),
       child: InkWell(
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 14.0),
           child: Row(
             children: [
-              SvgPicture.asset(
-                iconPath,
+              AppIconContainer(
+                iconPath: iconPath,
+                borderRadius: AppRadius.medium,
+                backgroundColor: AppColors.neutralBackgroundColor(context),
               ),
+
               const SizedBox(width: 14.0),
 
               // Title
               Expanded(
                 child: Text(
                   title,
-                  style: const TextStyle(
-                    fontSize: 15.0,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.black87,
+                  style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                    fontWeight: .bold,
+                    color: AppColors.textPrimaryColor(context),
                   ),
                 ),
               ),
