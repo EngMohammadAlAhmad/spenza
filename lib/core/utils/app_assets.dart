@@ -17,7 +17,6 @@ class AppAssets {
   static const String noAddresses = '$_images/no_addresses.svg';
   static const String personalData = '$_images/personal_data.svg';
   static const String logoSmall = '$_images/logo_small.svg';
-  //static const String roundedIcon = '$_images/rounded_icon.svg';
   static const String roundedIconWhite = '$_images/rounded_icon_white.svg';
   static const String logoIcon = '$_images/logo.svg';
   static const String slogan = '$_images/slogan.svg';
@@ -77,13 +76,11 @@ class AppAssets {
   static const String logoutIcon = '$_icons/logout_icon.svg';
   static const String logoutRoundedIcon = '$_icons/logout_rounded_icon.svg';
   static const String moonIcon = '$_icons/moon_icon.svg';
-  //static const String myAddressesIcon = '$_icons/my_addresses_icon.svg';
   static const String personIcon = '$_icons/person_icon.svg';
   static const String noOrdersIcon = '$_icons/no_orders_icon.svg';
   static const String newestIcon = '$_icons/newest_icon.svg';
   static const String noWifiIcon = '$_icons/no_wifi_icon.svg';
   static const String notificationsIcon = '$_icons/notifications_icon.svg';
-  //static const String notificationsIcon2 = '$_icons/notifications_icon_2.svg';
   static const String offersAndDiscountsIcon = '$_icons/offers_and_discounts_icon.svg';
   static const String orderAgainIcon = '$_icons/order_again_icon.svg';
   static const String orderArrivedIcon = '$_icons/order_arrived_icon.svg';
@@ -99,7 +96,6 @@ class AppAssets {
   static const String priceFromTopIcon = '$_icons/price_from_top_icon.svg';
   static const String preparingIcon = '$_icons/preparing_icon.svg';
   static const String productIcon = '$_icons/product_icon.svg';
-  //static const String productsIcon = '$_icons/products_icon.svg';
   static const String productsIconBig = '$_icons/products_icon_big.svg';
   static const String rateIcon = '$_icons/rate_icon.svg';
   static const String refreshIcon = '$_icons/refresh_icon.svg';
@@ -111,7 +107,6 @@ class AppAssets {
   static const String shieldIcon = '$_icons/shield_icon.svg';
   static const String shoppingIcon = '$_icons/shopping_icon.svg';
   static const String sunIcon = '$_icons/sun_icon.svg';
-  //static const String supportIcon = '$_icons/support_icon.svg';
   static const String tempSvg = '$_icons/temp.svg';
   static const String termsIcon = '$_icons/terms_icon.svg';
   static const String todayOffersIcon = '$_icons/today_offers_icon.svg';
