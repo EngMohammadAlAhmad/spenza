@@ -101,17 +101,14 @@ class Step2DeliveryAndPaymentView extends StatelessWidget {
                 children: [
                   Text(
                     'delivery_method'.tr(),
-                    style: const TextStyle(
-                      fontSize: 17.0,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.neutral900,
+                    style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                      fontWeight: .w800,
                     ),
                   ),
                   Text(
                     locationLabel,
-                    style: const TextStyle(
-                      fontSize: 13.0,
-                      color: AppColors.neutral,
+                    style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                      color: AppColors.tertiaryColor(context),
                     ),
                   ),
                 ],
@@ -174,10 +171,8 @@ class Step2DeliveryAndPaymentView extends StatelessWidget {
               // 2. Payment Method Section Header
               Text(
                 'payment_method'.tr(),
-                style: const TextStyle(
-                  fontSize: 17.0,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.neutral900,
+                style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                  fontWeight: .w800,
                 ),
               ),
               const SizedBox(height: 12.0),

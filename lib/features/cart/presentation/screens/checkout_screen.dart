@@ -136,6 +136,17 @@ class _CheckoutViewState extends State<_CheckoutView> {
     context.read<OrdersBloc>().add(CreateOrderEvent(params));
   }
 
+  void _onStep1Pressed() {
+    if (_selectedAddressId == null) {
+      SnackbarService.showWarning(
+        context,
+        message: 'please_select_delivery_address'.tr(),
+      );
+      return;
+    }
+    setState(() => _currentStep = 2);
+  }
+
   @override
   Widget build(BuildContext context) {
     final cartState = context.watch<CartBloc>().state;
@@ -252,15 +263,12 @@ class _CheckoutViewState extends State<_CheckoutView> {
         ),
         bottomNavigationBar: BlocBuilder<OrdersBloc, OrdersState>(
           builder: (context, ordersState) {
-            final isOrdersLoading =
-                ordersState.createOrderStatus == RequestStatus.loading;
+            final isOrdersLoading = ordersState.createOrderStatus == RequestStatus.loading;
 
             return CheckoutStepsBottomBar(
               currentStep: _currentStep,
               isStep1Enabled: _selectedAddressId != null,
-              onStep1Pressed: () {
-                setState(() => _currentStep = 2);
-              },
+              onStep1Pressed: _onStep1Pressed,
               totalAmount: totalAmount,
               onStep2Pressed: () {
                 setState(() => _currentStep = 3);

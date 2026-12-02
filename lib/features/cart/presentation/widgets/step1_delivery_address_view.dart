@@ -54,13 +54,13 @@ class Step1DeliveryAddressView extends StatelessWidget {
                 SizedBox(height: 12.0),
                 ShimmerPlaceholder(
                   width: double.infinity,
-                  height: 100,
+                  height: 100.0,
                   borderRadius: BorderRadius.all(Radius.circular(18.0)),
                 ),
                 SizedBox(height: 12.0),
                 ShimmerPlaceholder(
                   width: double.infinity,
-                  height: 100,
+                  height: 100.0,
                   borderRadius: BorderRadius.all(Radius.circular(18.0)),
                 ),
               ],

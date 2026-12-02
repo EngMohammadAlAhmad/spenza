@@ -90,7 +90,7 @@ class AppAssets {
   static const String packageCheckIcon = '$_icons/packageCheck_icon.svg';
   static const String packageIcon = '$_icons/package_icon.svg';
   static const String payIcon = '$_icons/pay_icon.svg';
-  static const String paymentIcon = '$_icons/payment_icon.svg';
+  //static const String paymentIcon = '$_icons/payment_icon.svg';
   static const String phoneDeviceIcon = '$_icons/phoneDevice_icon.svg';
   static const String priceFromDownIcon = '$_icons/price_from_down_icon.svg';
   static const String priceFromTopIcon = '$_icons/price_from_top_icon.svg';

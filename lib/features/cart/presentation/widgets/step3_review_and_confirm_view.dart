@@ -111,11 +111,13 @@ class _Step3ReviewAndConfirmViewState
                 child: CustomTextField(
                   controller: _couponController,
                   hintText: 'write_discount_code'.tr(),
-                  fillColor: Colors.white,
+                  fillColor: AppColors.neutralBackgroundCanvasColor(context),
+                  borderColor: AppColors.borderColor,
                   height: 52.0,
                 ),
               ),
               const SizedBox(width: 10.0),
+
 
               // Apply Button using App CustomButton
               CustomButton(
@@ -123,7 +125,7 @@ class _Step3ReviewAndConfirmViewState
                 height: 52.0,
                 width: 80.0,
                 isOutlined: true,
-                underlayerColor: AppColors.primaryTint,
+                underlayerColor: AppColors.primaryTintColor(context),
                 onPressed: () {
                   // Apply coupon logic
                 },
@@ -135,17 +137,18 @@ class _Step3ReviewAndConfirmViewState
           // 5. Driver Note Field
           Text(
             'driver_note_optional'.tr(),
-            style: const TextStyle(
-              fontSize: 14.0,
-              fontWeight: FontWeight.bold,
-              color: AppColors.neutral900,
+            style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+              fontWeight: .bold,
+              color: AppColors.textBodyColor(context),
             ),
           ),
           const SizedBox(height: 8.0),
           CustomTextField(
             controller: _driverNoteController,
             hintText: 'driver_note_example'.tr(),
-            fillColor: Colors.white,
+            fillColor: AppColors.neutralBackgroundCanvasColor(context),
+            borderColor: AppColors.borderColor,
+            height: 52.0,
           ),
           const SizedBox(height: 16.0),
 
@@ -153,7 +156,7 @@ class _Step3ReviewAndConfirmViewState
           Container(
             padding: const EdgeInsets.all(16.0),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: AppColors.neutralBackgroundSurfaceColor(context),
               borderRadius: AppRadius.upMedium,
               boxShadow: const [
                 BoxShadow(
@@ -171,17 +174,14 @@ class _Step3ReviewAndConfirmViewState
                   children: [
                     Text(
                       'products_count_title'.tr(args: ['$totalItemsCount']),
-                      style: const TextStyle(
-                        fontSize: 14.0,
-                        color: AppColors.neutral900,
+                      style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                        color: AppColors.textBodyColor(context),
                       ),
                     ),
                     Text(
                       '${formatter.format(totalCartPrice)} ${'sp_currency'.tr()}',
-                      style: const TextStyle(
-                        fontSize: 15.0,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.neutral900,
+                      style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                        fontWeight: .bold,
                       ),
                     ),
                   ],
@@ -196,17 +196,14 @@ class _Step3ReviewAndConfirmViewState
                       widget.selectedDeliveryType == 'express'
                           ? 'express_delivery_title'.tr()
                           : 'standard_delivery_title'.tr(),
-                      style: const TextStyle(
-                        fontSize: 14.0,
-                        color: AppColors.neutral900,
+                      style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                        color: AppColors.textBodyColor(context),
                       ),
                     ),
                     Text(
                       '${formatter.format(deliveryFee)} ${'sp_currency'.tr()}',
-                      style: const TextStyle(
-                        fontSize: 15.0,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.neutral900,
+                      style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                        fontWeight: .bold,
                       ),
                     ),
                   ],
@@ -220,9 +217,8 @@ class _Step3ReviewAndConfirmViewState
                     Text(
                       'earn_points_notice'.tr(),
                       style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                            fontWeight: FontWeight.bold,
-                            color: AppColors.warningAlert,
-                          ),
+                        color: AppColors.warningAlert,
+                      ),
                     ),
                     SvgPicture.asset(
                       AppAssets.iconSmall,
@@ -241,8 +237,8 @@ class _Step3ReviewAndConfirmViewState
             child: Text(
               'agree_terms_confirm_order'.tr(),
               style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                    color: AppColors.tertiary,
-                  ),
+                color: AppColors.tertiaryColor(context),
+              ),
               textAlign: TextAlign.center,
             ),
           ),

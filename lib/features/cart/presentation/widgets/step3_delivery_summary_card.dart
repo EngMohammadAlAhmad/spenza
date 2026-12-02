@@ -35,7 +35,7 @@ class Step3DeliverySummaryCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16.0),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.neutralBackgroundSurfaceColor(context),
         borderRadius: AppRadius.upMedium,
         boxShadow: const [
           BoxShadow(
@@ -62,10 +62,8 @@ class Step3DeliverySummaryCard extends StatelessWidget {
                   const SizedBox(width: 6.0),
                   Text(
                     'delivery_title'.tr(),
-                    style: const TextStyle(
-                      fontSize: 16.0,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.neutral900,
+                    style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                      fontWeight: .bold,
                     ),
                   ),
                 ],
@@ -76,15 +74,16 @@ class Step3DeliverySummaryCard extends StatelessWidget {
                   children: [
                     SvgPicture.asset(
                       AppAssets.editIcon,
-                      colorFilter: const ColorFilter.mode(AppColors.primary, BlendMode.srcIn),
+                      colorFilter: ColorFilter.mode(AppColors.primaryColor(context), BlendMode.srcIn),
+                      height: 16.0,
+                      width: 16.0,
                     ),
                     const SizedBox(width: 4.0),
                     Text(
                       'edit'.tr(),
-                      style: const TextStyle(
-                        fontSize: 13.0,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.primary500,
+                      style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                        fontWeight: .bold,
+                        color: AppColors.primaryColor(context),
                       ),
                     ),
                   ],
@@ -98,10 +97,8 @@ class Step3DeliverySummaryCard extends StatelessWidget {
           if (title.isNotEmpty)
             Text(
               title,
-              style: const TextStyle(
-                fontSize: 15.0,
-                fontWeight: FontWeight.bold,
-                color: AppColors.neutral900,
+              style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                fontWeight: .bold,
               ),
             ),
           const SizedBox(height: 4.0),

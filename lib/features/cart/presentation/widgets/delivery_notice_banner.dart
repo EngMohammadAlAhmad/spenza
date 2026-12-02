@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:spenza/core/themes/app_colors.dart';
 import 'package:spenza/core/themes/app_radius.dart';
 import 'package:spenza/features/addresses/domain/entities/address_entity.dart';
 
@@ -21,7 +22,7 @@ class DeliveryNoticeBanner extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(16.0),
       decoration: BoxDecoration(
-        color: const Color(0xFFEEF2FF),
+        color: AppColors.thirdAccentColor(context),
         borderRadius: AppRadius.upMedium,
       ),
       child: Row(
@@ -29,7 +30,7 @@ class DeliveryNoticeBanner extends StatelessWidget {
         children: [
           const Icon(
             Icons.info_outline_rounded,
-            color: Color(0xFF3B82F6),
+            color: AppColors.blue,
             size: 22.0,
           ),
           const SizedBox(width: 12.0),
@@ -39,19 +40,15 @@ class DeliveryNoticeBanner extends StatelessWidget {
               children: [
                 Text(
                   'delivery_to_city'.tr(args: [cityName]),
-                  style: const TextStyle(
-                    fontSize: 15.0,
-                    fontWeight: FontWeight.bold,
-                    color: Color(0xFF1E3A8A),
+                  style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                    fontWeight: .bold,
                   ),
                 ),
                 const SizedBox(height: 4.0),
                 Text(
                   'delivery_notice_desc'.tr(),
-                  style: const TextStyle(
-                    fontSize: 13.0,
-                    color: Color(0xFF3B82F6),
-                    height: 1.3,
+                  style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                    color: AppColors.textBodyColor(context),
                   ),
                 ),
               ],

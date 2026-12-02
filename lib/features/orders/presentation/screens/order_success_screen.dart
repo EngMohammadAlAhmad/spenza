@@ -36,7 +36,7 @@ class OrderSuccessScreen extends StatelessWidget {
       return Container(
         padding: const EdgeInsets.all(16.0),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: AppColors.neutralBackgroundSurfaceColor(context),
           borderRadius: AppRadius.upMedium,
           boxShadow: const [
             BoxShadow(
@@ -54,9 +54,8 @@ class OrderSuccessScreen extends StatelessWidget {
               children: [
                 Text(
                   'order_number'.tr(),
-                  style: const TextStyle(
-                    fontSize: 14.0,
-                    color: AppColors.neutral,
+                  style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                    color: AppColors.textBodyColor(context),
                   ),
                 ),
                 GestureDetector(
@@ -66,10 +65,8 @@ class OrderSuccessScreen extends StatelessWidget {
                     children: [
                       Text(
                         order.orderNumber,
-                        style: const TextStyle(
-                          fontSize: 15.0,
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.neutral900,
+                        style: Theme.of(context).textTheme.headlineSmall!.copyWith(
+                          fontWeight: .w800,
                         ),
                       ),
                       SvgPicture.asset(
@@ -88,9 +85,8 @@ class OrderSuccessScreen extends StatelessWidget {
               children: [
                 Text(
                   'order_status'.tr(),
-                  style: const TextStyle(
-                    fontSize: 14.0,
-                    color: AppColors.neutral,
+                  style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                    color: AppColors.tertiaryColor(context),
                   ),
                 ),
                 Container(
@@ -99,14 +95,13 @@ class OrderSuccessScreen extends StatelessWidget {
                     vertical: 4.0,
                   ),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFEEF2FF),
+                    color: AppColors.thirdAccentColor(context),
                     borderRadius: AppRadius.medium,
                   ),
                   child: Text(
                     order.statusLabel,
-                    style: const TextStyle(
-                      fontSize: 12.0,
-                      fontWeight: FontWeight.bold,
+                    style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                      fontWeight: .bold,
                       color: AppColors.blue,
                     ),
                   ),
@@ -120,10 +115,9 @@ class OrderSuccessScreen extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  'paying'.tr(),
-                  style: const TextStyle(
-                    fontSize: 14.0,
-                    color: AppColors.neutral,
+                  'payment_title'.tr(),
+                  style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                    color: AppColors.tertiaryColor(context),
                   ),
                 ),
                 Container(
@@ -132,23 +126,22 @@ class OrderSuccessScreen extends StatelessWidget {
                     vertical: 4.0,
                   ),
                   decoration: BoxDecoration(
-                    color: AppColors.neutral200,
+                    color: AppColors.neutralBorderDefaultColor(context),
                     borderRadius: AppRadius.medium,
                   ),
                   child: Text(
                     order.paymentMethodLabel,
-                    style: const TextStyle(
-                      fontSize: 12.0,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.neutral900,
+                    style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                      fontWeight: .bold,
+                      color: AppColors.textBodyColor(context),
                     ),
                   ),
                 ),
               ],
             ),
-            const Padding(
+            Padding(
               padding: EdgeInsets.symmetric(vertical: 12.0),
-              child: Divider(height: 1, color: AppColors.neutral200),
+              child: Divider(height: 1, color: AppColors.neutralBorderDefaultColor(context)),
             ),
 
             // Total Amount Row
@@ -157,17 +150,14 @@ class OrderSuccessScreen extends StatelessWidget {
               children: [
                 Text(
                   'total'.tr(),
-                  style: const TextStyle(
-                    fontSize: 14.0,
-                    color: AppColors.neutral,
+                  style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                    color: AppColors.textBodyColor(context),
                   ),
                 ),
                 Text(
                   '${formatter.format(order.totalAmount)} ${'sp_currency'.tr()}',
-                  style: const TextStyle(
-                    fontSize: 16.0,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.neutral900,
+                  style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                    fontWeight: .bold,
                   ),
                 ),
               ],
@@ -180,19 +170,16 @@ class OrderSuccessScreen extends StatelessWidget {
               children: [
                 Text(
                   'deliver_to'.tr(),
-                  style: const TextStyle(
-                    fontSize: 14.0,
-                    color: AppColors.neutral,
+                  style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                    color: AppColors.textBodyColor(context),
                   ),
                 ),
                 Text(
                   order.deliveryAddress.isNotEmpty
                       ? order.deliveryAddress
                       : '',
-                  style: const TextStyle(
-                    fontSize: 14.0,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.neutral900,
+                  style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                    fontWeight: .bold,
                   ),
                 ),
               ],
@@ -205,17 +192,14 @@ class OrderSuccessScreen extends StatelessWidget {
               children: [
                 Text(
                   'expected_time'.tr(),
-                  style: const TextStyle(
-                    fontSize: 14.0,
-                    color: AppColors.neutral,
+                  style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                    color: AppColors.textBodyColor(context),
                   ),
                 ),
                 Text(
                   order.expectedDelivery,
-                  style: const TextStyle(
-                    fontSize: 14.0,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.neutral900,
+                  style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                    fontWeight: .bold,
                   ),
                 ),
               ],
@@ -230,7 +214,7 @@ class OrderSuccessScreen extends StatelessWidget {
         width: double.infinity,
         padding: const EdgeInsets.all(16.0),
         decoration: BoxDecoration(
-          color: AppColors.thirdAccent,
+          color: AppColors.thirdAccentColor(context),
           borderRadius: AppRadius.upMedium,
         ),
         child: Row(
@@ -238,7 +222,7 @@ class OrderSuccessScreen extends StatelessWidget {
           children: [
             const Icon(
               Icons.info_outline_rounded,
-              color: Color(0xFF3B82F6),
+              color: AppColors.blue,
               size: 22.0,
             ),
             const SizedBox(width: 12.0),
@@ -248,19 +232,15 @@ class OrderSuccessScreen extends StatelessWidget {
                 children: [
                   Text(
                     'prepare_cash'.tr(),
-                    style: const TextStyle(
-                      fontSize: 15.0,
-                      fontWeight: FontWeight.bold,
-                      color: Color(0xFF1E3A8A),
+                    style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                      fontWeight: .bold,
                     ),
                   ),
                   const SizedBox(height: 4.0),
                   Text(
                     'prepare_cash_desc'.tr(),
-                    style: const TextStyle(
-                      fontSize: 13.0,
-                      color: AppColors.textBody,
-                      height: 1.3,
+                    style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                      color: AppColors.textBodyColor(context),
                     ),
                   ),
                 ],
@@ -308,7 +288,7 @@ class OrderSuccessScreen extends StatelessWidget {
         context.go(RoutePaths.home);
       },
       child: Scaffold(
-        backgroundColor: AppColors.neutral200,
+        backgroundColor: AppColors.neutralBackgroundCanvasColor(context),
         body: Column(
           children: [
             // 1. Top Red Gradient Header Banner
@@ -445,6 +425,7 @@ class OrderSuccessScreen extends StatelessWidget {
             // 3. Bottom Sticky Action Buttons
             AppBottomContainer(
               maxContentWidth: 550.0,
+              backgroundColor: AppColors.neutralBackgroundSurfaceColor(context),
               padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
               child: Row(
                 spacing: 12.0,

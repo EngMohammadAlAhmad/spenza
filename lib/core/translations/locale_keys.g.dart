@@ -202,6 +202,7 @@ abstract class  LocaleKeys {
   static const complete_order = 'complete_order';
   static const of = 'of';
   static const delivery_address_step_title = 'delivery_address_step_title';
+  static const please_select_delivery_address = 'please_select_delivery_address';
   static const delivery_and_payment_step_title = 'delivery_and_payment_step_title';
   static const review_and_confirm_step_title = 'review_and_confirm_step_title';
   static const copied_order_number = 'copied_order_number';

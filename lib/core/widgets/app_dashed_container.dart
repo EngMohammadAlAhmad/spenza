@@ -4,7 +4,7 @@ import 'package:spenza/core/themes/app_colors.dart';
 class AppDashedContainer extends StatelessWidget {
   final Widget child;
   final VoidCallback? onTap;
-  final Color fillColor;
+  final Color? fillColor;
   final Color borderColor;
   final double strokeWidth;
   final double dashWidth;
@@ -18,7 +18,7 @@ class AppDashedContainer extends StatelessWidget {
     super.key,
     required this.child,
     this.onTap,
-    this.fillColor = const Color(0xFFFDF2F2),
+    this.fillColor,
     this.borderColor = AppColors.primary500,
     this.strokeWidth = 1.5,
     this.dashWidth = 6.0,
@@ -31,12 +31,14 @@ class AppDashedContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final effectiveFillColor = fillColor ?? AppColors.primaryTintColor(context);
+
     final content = Container(
       width: width,
       height: height,
       padding: padding,
       decoration: BoxDecoration(
-        color: fillColor,
+        color: effectiveFillColor,
         borderRadius: BorderRadius.circular(borderRadius),
       ),
       child: child,

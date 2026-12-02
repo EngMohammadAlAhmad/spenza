@@ -26,7 +26,7 @@ class Step3ItemsSummaryCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16.0),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.neutralBackgroundSurfaceColor(context),
         borderRadius: AppRadius.upMedium,
         boxShadow: const [
           BoxShadow(
@@ -47,14 +47,14 @@ class Step3ItemsSummaryCard extends StatelessWidget {
                 children: [
                   AppIconContainer(
                     iconPath: AppAssets.cartIcon,
+                    size: 32.0,
+                    iconSize: 18.0,
                   ),
                   const SizedBox(width: 8.0),
                   Text(
                     'products_count_title'.tr(args: ['$totalCount']),
-                    style: const TextStyle(
-                      fontSize: 16.0,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.neutral900,
+                    style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                      fontWeight: .bold,
                     ),
                   ),
                 ],
@@ -65,15 +65,16 @@ class Step3ItemsSummaryCard extends StatelessWidget {
                   children: [
                     SvgPicture.asset(
                       AppAssets.editIcon,
-                      colorFilter: const ColorFilter.mode(AppColors.primary, BlendMode.srcIn),
+                      colorFilter: ColorFilter.mode(AppColors.primaryColor(context), BlendMode.srcIn),
+                      height: 16.0,
+                      width: 16.0,
                     ),
                     const SizedBox(width: 4.0),
                     Text(
                       'edit_cart'.tr(),
-                      style: const TextStyle(
-                        fontSize: 13.0,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.primary500,
+                      style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                        fontWeight: .bold,
+                        color: AppColors.primaryColor(context),
                       ),
                     ),
                   ],
@@ -101,7 +102,7 @@ class Step3ItemsSummaryCard extends StatelessWidget {
                     child: Container(
                       width: 48.0,
                       height: 48.0,
-                      color: AppColors.neutral200,
+                      color: AppColors.neutralBackgroundColor(context),
                       child: item.productImage != null && item.productImage!.isNotEmpty
                           ? Image.network(
                               item.productImage!,
@@ -126,10 +127,8 @@ class Step3ItemsSummaryCard extends StatelessWidget {
                       children: [
                         Text(
                           item.productTitle,
-                          style: const TextStyle(
-                            fontSize: 14.0,
-                            fontWeight: FontWeight.bold,
-                            color: AppColors.neutral900,
+                          style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                            fontWeight: .bold,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -137,9 +136,8 @@ class Step3ItemsSummaryCard extends StatelessWidget {
                         const SizedBox(height: 2.0),
                         Text(
                           '$unitStr × ${item.quantity}',
-                          style: const TextStyle(
-                            fontSize: 12.0,
-                            color: AppColors.neutral,
+                          style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                            color: AppColors.tertiaryColor(context),
                           ),
                         ),
                       ],
@@ -150,10 +148,8 @@ class Step3ItemsSummaryCard extends StatelessWidget {
                   // Price
                   Text(
                     '${formatter.format(item.totalPrice)} ${'sp_currency'.tr()}',
-                    style: const TextStyle(
-                      fontSize: 14.0,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.neutral900,
+                    style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                      fontWeight: .bold,
                     ),
                   ),
                 ],

@@ -479,6 +479,7 @@ class _CartViewState extends State<_CartView> {
     final formatter = NumberFormat('#,##0');
     final currency = state.currency;
     final isTabletLandscape = context.isTabletLandscape;
+    final isLoadingPreview = state.previewStatus == RequestStatus.loading;
 
     Widget buildPriceInfo() => Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -509,9 +510,12 @@ class _CartViewState extends State<_CartView> {
           child: CustomButton(
             text: 'complete_order'.tr(),
             height: 52.0,
-            onPressed: () {
-              context.push(RoutePaths.checkout);
-            },
+            isLoading: isLoadingPreview,
+            onPressed: isLoadingPreview
+                ? null
+                : () {
+                    context.push(RoutePaths.checkout);
+                  },
           ),
         ),
       ),
@@ -552,6 +556,7 @@ class _CartViewState extends State<_CartView> {
   // ================= Empty Cart Sticky Footer =================
   Widget _buildEmptyCartFooter(BuildContext context) {
     return AppBottomContainer(
+      backgroundColor: AppColors.neutralBackgroundSurfaceColor(context),
       padding: const EdgeInsets.fromLTRB(20.0, 12.0, 20.0, 0.0),
       child: CustomButton(
         text: 'start_shopping'.tr(),

@@ -28,8 +28,8 @@ class CheckoutOptionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final effectiveIconColor = isShipping
-        ? AppColors.textBody
-        : (isSelected ? AppColors.primary500 : AppColors.textBody);
+        ? AppColors.textBodyColor(context)
+        : (isSelected ? AppColors.primary500 : AppColors.textBodyColor(context));
 
     return Opacity(
       opacity: isEnabled ? 1.0 : 0.5,
@@ -41,7 +41,7 @@ class CheckoutOptionCard extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 14.0),
             decoration: BoxDecoration(
-              color: isSelected ? const Color(0xFFFDF2F2) : Colors.white,
+              color: isSelected ? AppColors.primaryTintColor(context) : AppColors.neutralBackgroundSurfaceColor(context),
               borderRadius: AppRadius.upMedium,
               border: Border.all(
                 color: isSelected ? AppColors.primary500 : Colors.transparent,
@@ -73,7 +73,7 @@ class CheckoutOptionCard extends StatelessWidget {
                   width: 44.0,
                   height: 44.0,
                   decoration: BoxDecoration(
-                    color: isSelected ? Colors.white : AppColors.neutralBackground,
+                    color: isSelected ? AppColors.neutralBackgroundCanvasColor(context) : AppColors.neutralBackgroundColor(context),
                     shape: BoxShape.circle,
                   ),
                   alignment: Alignment.center,
@@ -96,19 +96,16 @@ class CheckoutOptionCard extends StatelessWidget {
                     children: [
                       Text(
                         title,
-                        style: Theme.of(context).textTheme.titleMedium!.copyWith(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 15.0,
-                              color: AppColors.neutral900,
-                            ),
+                        style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                          fontWeight: .bold,
+                        ),
                       ),
                       const SizedBox(height: 2.0),
                       Text(
                         subtitle,
-                        style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                              color: AppColors.neutral,
-                              fontSize: 12.0,
-                            ),
+                        style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                          color: AppColors.tertiaryColor(context),
+                        ),
                       ),
                     ],
                   ),
@@ -119,11 +116,9 @@ class CheckoutOptionCard extends StatelessWidget {
                   const SizedBox(width: 8.0),
                   Text(
                     priceText!,
-                    style: Theme.of(context).textTheme.titleMedium!.copyWith(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 15.0,
-                          color: AppColors.neutral900,
-                        ),
+                    style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                      fontWeight: .bold,
+                    ),
                   ),
                 ],
               ],

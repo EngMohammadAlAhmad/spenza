@@ -137,6 +137,9 @@ class AppColors {
   static Color neutralBackgroundColor(BuildContext context) {
     return isDarkMode(context) ? neutralBackgroundDark : neutralBackground;
   }
+  static Color neutralBorderDefaultColor(BuildContext context) {
+    return isDarkMode(context) ? neutralBackgroundDark : neutralBorderDefault;
+  }
 
   static Color neutralBackgroundCanvasColor(BuildContext context) {
     return isDarkMode(context) ? neutralBackgroundCanvasDark : neutralBackground;

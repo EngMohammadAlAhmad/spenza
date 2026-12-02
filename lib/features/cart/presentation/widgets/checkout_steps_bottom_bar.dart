@@ -35,7 +35,7 @@ class CheckoutStepsBottomBar extends StatelessWidget {
 
     if (currentStep == 1) {
       buttonText = 'continue_delivery_and_payment'.tr();
-      buttonOnPressed = isStep1Enabled ? onStep1Pressed : null;
+      buttonOnPressed = onStep1Pressed;
     } else if (currentStep == 2) {
       buttonText = 'review_your_order'.tr();
       buttonOnPressed = onStep2Pressed;
@@ -46,6 +46,7 @@ class CheckoutStepsBottomBar extends StatelessWidget {
 
     return AppBottomContainer(
       padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
+      backgroundColor: AppColors.neutralBackgroundSurfaceColor(context),
       child: Row(
         spacing: 10.0,
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -69,19 +70,15 @@ class CheckoutStepsBottomBar extends StatelessWidget {
                         children: [
                           Text(
                             'total_with_delivery'.tr(),
-                            style: const TextStyle(
-                              fontSize: 13.0,
-                              color: AppColors.neutral,
-                              fontWeight: FontWeight.w500,
+                            style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                              color: AppColors.tertiaryColor(context),
                             ),
                           ),
                           const SizedBox(height: 2.0),
                           Text(
                             '${formatter.format(totalAmount)} ${'sp_currency'.tr()}',
-                            style: const TextStyle(
-                              fontSize: 18.0,
-                              fontWeight: FontWeight.w900,
-                              color: Colors.black87,
+                            style: Theme.of(context).textTheme.headlineSmall!.copyWith(
+                              fontWeight: .w800,
                             ),
                           ),
                         ],
@@ -93,19 +90,15 @@ class CheckoutStepsBottomBar extends StatelessWidget {
                         children: [
                           Text(
                             'total'.tr(),
-                            style: const TextStyle(
-                              fontSize: 13.0,
-                              color: AppColors.neutral,
-                              fontWeight: FontWeight.w500,
+                            style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                              color: AppColors.tertiaryColor(context),
                             ),
                           ),
                           const SizedBox(height: 2.0),
                           Text(
                             '${formatter.format(totalAmount)} ${'sp_currency'.tr()}',
-                            style: const TextStyle(
-                              fontSize: 18.0,
-                              fontWeight: FontWeight.w900,
-                              color: Colors.black87,
+                            style: Theme.of(context).textTheme.headlineSmall!.copyWith(
+                              fontWeight: .w800,
                             ),
                           ),
                         ],
