@@ -327,7 +327,7 @@ class _CategoryProductsScreenState extends State<CategoryProductsScreen> {
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 100),
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: crossAxisCount,
-          childAspectRatio: 174 / 250,
+          childAspectRatio: 174 / 270,
           crossAxisSpacing: 12,
           mainAxisSpacing: 12,
         ),
@@ -380,7 +380,7 @@ class _CategoryProductsScreenState extends State<CategoryProductsScreen> {
       physics: const BouncingScrollPhysics(),
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: crossAxisCount,
-        childAspectRatio: 174 / 250,
+        childAspectRatio: 174 / 270,
         crossAxisSpacing: 12,
         mainAxisSpacing: 12,
       ),

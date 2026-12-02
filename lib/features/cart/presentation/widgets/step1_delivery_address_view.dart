@@ -93,10 +93,8 @@ class Step1DeliveryAddressView extends StatelessWidget {
             children: [
               Text(
                 'where_to_deliver_question'.tr(),
-                style: const TextStyle(
-                  fontSize: 17.0,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.neutral900,
+                style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                  fontWeight: .w800,
                 ),
               ),
               if (state.addresses.isEmpty)

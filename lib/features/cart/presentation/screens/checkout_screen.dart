@@ -177,7 +177,7 @@ class _CheckoutViewState extends State<_CheckoutView> {
         }
       },
       child: Scaffold(
-        backgroundColor: AppColors.neutralBackground,
+        backgroundColor: AppColors.neutralBackgroundCanvasColor(context),
         body: Column(
           children: [
             // 1. Header Widget

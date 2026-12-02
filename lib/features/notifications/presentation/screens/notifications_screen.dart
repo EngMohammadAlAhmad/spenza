@@ -11,7 +11,7 @@ class NotificationsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.backgroundLight,
+      backgroundColor: AppColors.neutralBackgroundCanvasColor(context),
       body: Column(
         children: [
           // Header
@@ -24,6 +24,7 @@ class NotificationsScreen extends StatelessWidget {
                 context.go(RoutePaths.home);
               }
             },
+            backgroundColor: AppColors.neutralBackgroundSurfaceColor(context),
           ),
           Expanded(
             child: Center(

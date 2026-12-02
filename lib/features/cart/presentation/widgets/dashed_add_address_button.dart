@@ -20,18 +20,17 @@ class DashedAddAddressButton extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const Icon(
+          Icon(
             Icons.add,
-            color: AppColors.primary500,
+            color: AppColors.primaryColor(context),
             size: 20.0,
           ),
           const SizedBox(width: 8.0),
           Text(
             'add_new_address'.tr(),
-            style: const TextStyle(
-              color: AppColors.primary500,
-              fontSize: 15.0,
-              fontWeight: FontWeight.bold,
+            style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+              fontWeight: .bold,
+              color: AppColors.primaryColor(context),
             ),
           ),
         ],

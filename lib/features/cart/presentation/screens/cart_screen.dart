@@ -11,6 +11,7 @@ import 'package:spenza/core/utils/app_assets.dart';
 import 'package:spenza/core/utils/responsive_utils.dart';
 import 'package:spenza/core/widgets/app_bottom_container.dart';
 import 'package:spenza/core/widgets/custom_button.dart';
+import 'package:spenza/core/widgets/custom_text_field.dart';
 import 'package:spenza/core/widgets/empty_result_widget.dart';
 import 'package:spenza/features/addresses/presentation/bloc/addresses_bloc.dart';
 import 'package:spenza/features/addresses/presentation/bloc/addresses_event.dart';
@@ -41,13 +42,22 @@ class _CartView extends StatefulWidget {
 }
 
 class _CartViewState extends State<_CartView> {
+  late final TextEditingController _couponController;
+
   @override
   void initState() {
     super.initState();
+    _couponController = TextEditingController();
     context.read<AddressesBloc>().add(const GetAddressesEvent());
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _fetchCheckoutPreview(context);
     });
+  }
+
+  @override
+  void dispose() {
+    _couponController.dispose();
+    super.dispose();
   }
 
   void _fetchCheckoutPreview(BuildContext context) {
@@ -98,7 +108,7 @@ class _CartViewState extends State<_CartView> {
           final isEmpty = state.items.isEmpty;
 
           return Scaffold(
-            backgroundColor: AppColors.neutralBackground,
+            backgroundColor: AppColors.neutralBackgroundCanvasColor(context),
             body: Column(
               children: [
                 const CartHeader(),
@@ -255,7 +265,7 @@ class _CartViewState extends State<_CartView> {
     return Container(
       padding: const EdgeInsets.all(16.0),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.neutralBackgroundSurfaceColor(context),
         borderRadius: AppRadius.upMedium,
         boxShadow: [
           BoxShadow(
@@ -324,7 +334,7 @@ class _CartViewState extends State<_CartView> {
     return Container(
       padding: const EdgeInsets.all(16.0),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.neutralBackgroundSurfaceColor(context),
         borderRadius: AppRadius.upMedium,
         boxShadow: [
           BoxShadow(
@@ -341,10 +351,8 @@ class _CartViewState extends State<_CartView> {
             children: [
               Text(
                 'discount_code_or_reward'.tr(),
-                style: const TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.black87,
+                style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                  fontWeight: .bold,
                 ),
               ),
               GestureDetector(
@@ -353,14 +361,12 @@ class _CartViewState extends State<_CartView> {
                   children: [
                     Text(
                       'choose_from_my_rewards'.tr(),
-                      style: const TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.primary,
+                      style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                        color: AppColors.primaryColor(context),
+                        fontWeight: .bold,
                       ),
                     ),
-                    const Icon(Icons.chevron_right_rounded,
-                        color: AppColors.primary),
+                    const Icon(Icons.chevron_right_rounded, color: AppColors.primary),
                   ],
                 ),
               ),
@@ -371,60 +377,24 @@ class _CartViewState extends State<_CartView> {
             children: [
               // Code Input
               Expanded(
-                child: SizedBox(
-                  height: 48,
-                  child: TextField(
-                    decoration: InputDecoration(
-                      hintText: 'write_discount_code'.tr(),
-                      hintStyle: const TextStyle(
-                        color: AppColors.neutral,
-                        fontSize: 13,
-                      ),
-                      contentPadding:
-                          const EdgeInsets.symmetric(horizontal: 14),
-                      filled: true,
-                      fillColor: Colors.white,
-                      border: OutlineInputBorder(
-                        borderRadius: AppRadius.medium,
-                        borderSide: BorderSide(color: Colors.grey.shade300),
-                      ),
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: AppRadius.medium,
-                        borderSide: BorderSide(color: Colors.grey.shade300),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderRadius: AppRadius.medium,
-                        borderSide: const BorderSide(color: AppColors.primary),
-                      ),
-                    ),
-                  ),
+                child: CustomTextField(
+                  controller: _couponController,
+                  hintText: 'write_discount_code'.tr(),
+                  fillColor: AppColors.neutralBackgroundCanvasColor(context),
+                  borderColor: AppColors.borderColor,
+                  height: 48.0,
                 ),
               ),
               const SizedBox(width: 10.0),
 
               // Apply button
-              SizedBox(
-                height: 48,
-                width: 80,
-                child: OutlinedButton(
-                  onPressed: () {},
-                  style: OutlinedButton.styleFrom(
-                    side:
-                        const BorderSide(color: AppColors.primary, width: 1.5),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: AppRadius.medium,
-                    ),
-                    padding: EdgeInsets.zero,
-                  ),
-                  child: Text(
-                    'apply'.tr(),
-                    style: const TextStyle(
-                      color: AppColors.primary,
-                      fontWeight: FontWeight.bold,
-                      fontSize: 14,
-                    ),
-                  ),
-                ),
+              CustomButton(
+                text: 'apply'.tr(),
+                height: 48.0,
+                width: 80.0,
+                isOutlined: true,
+                underlayerColor: AppColors.primaryTintColor(context),
+                onPressed: () {},
               ),
             ],
           ),
@@ -442,7 +412,7 @@ class _CartViewState extends State<_CartView> {
     return Container(
       padding: const EdgeInsets.all(16.0),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.neutralBackgroundSurfaceColor(context),
         borderRadius: AppRadius.upMedium,
         boxShadow: [
           BoxShadow(
@@ -459,17 +429,14 @@ class _CartViewState extends State<_CartView> {
             children: [
               Text(
                 'products_count_title'.tr(args: ['${state.totalItemsCount}']),
-                style: const TextStyle(
-                  fontSize: 14,
-                  color: Colors.black87,
+                style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                  color: AppColors.textBodyColor(context),
                 ),
               ),
               Text(
                 '${formatter.format(state.totalCartPrice)} $currency',
-                style: const TextStyle(
-                  fontSize: 15,
+                style: Theme.of(context).textTheme.bodyLarge!.copyWith(
                   fontWeight: FontWeight.bold,
-                  color: Colors.black87,
                 ),
               ),
             ],
@@ -480,16 +447,14 @@ class _CartViewState extends State<_CartView> {
             children: [
               Text(
                 'delivery_title'.tr(),
-                style: const TextStyle(
-                  fontSize: 14,
-                  color: Colors.black87,
+                style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                  color: AppColors.textBodyColor(context),
                 ),
               ),
               Text(
                 'after_selecting_address'.tr(),
-                style: const TextStyle(
-                  fontSize: 13,
-                  color: AppColors.neutral,
+                style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                  fontWeight: FontWeight.bold,
                 ),
               ),
             ],
@@ -499,9 +464,8 @@ class _CartViewState extends State<_CartView> {
             alignment: Alignment.centerRight,
             child: Text(
               'prices_include_tax'.tr(),
-              style: const TextStyle(
-                fontSize: 12,
-                color: AppColors.neutral,
+              style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                color: AppColors.tertiaryColor(context),
               ),
             ),
           ),
@@ -522,19 +486,15 @@ class _CartViewState extends State<_CartView> {
       children: [
         Text(
           'total_before_delivery'.tr(),
-          style: const TextStyle(
-            fontSize: 13.0,
-            color: AppColors.neutral,
-            fontWeight: FontWeight.w500,
+          style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+            color: AppColors.tertiaryColor(context),
           ),
         ),
         const SizedBox(height: 2.0),
         Text(
           '${formatter.format(state.totalCartPrice)} $currency',
-          style: const TextStyle(
-            fontSize: 18.0,
-            fontWeight: FontWeight.w900,
-            color: Colors.black87,
+          style: Theme.of(context).textTheme.headlineSmall!.copyWith(
+            fontWeight: .w800,
           ),
         ),
       ],
@@ -559,6 +519,7 @@ class _CartViewState extends State<_CartView> {
 
     return AppBottomContainer(
       maxContentWidth: 550.0,
+      backgroundColor: AppColors.neutralBackgroundSurfaceColor(context),
       padding: EdgeInsets.fromLTRB(
         isTabletLandscape ? 32.0 : 16.0,
         12.0,

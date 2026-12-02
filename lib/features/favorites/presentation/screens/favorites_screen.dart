@@ -100,7 +100,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                             padding: const EdgeInsets.fromLTRB(16.0, 16.0, 16.0, 100.0),
                             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                               crossAxisCount: crossAxisCount,
-                              childAspectRatio: 174 / 250,
+                              childAspectRatio: 174 / 270,
                               crossAxisSpacing: 12.0,
                               mainAxisSpacing: 12.0,
                             ),
@@ -124,7 +124,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                           padding: const EdgeInsets.fromLTRB(16.0, 16.0, 16.0, 100.0),
                           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                             crossAxisCount: crossAxisCount,
-                            childAspectRatio: 174 / 250,
+                            childAspectRatio: 174 / 270,
                             crossAxisSpacing: 12.0,
                             mainAxisSpacing: 12.0,
                           ),

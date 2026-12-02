@@ -140,44 +140,48 @@ class _ProductCardState extends State<ProductCard> {
               Expanded(
                 flex: 2,
                 child: Padding(
-                  padding: const EdgeInsets.all(12.0),
+                  padding: const EdgeInsets.all(10.0),
                   child: Column(
                     crossAxisAlignment: .start,
                     mainAxisAlignment: .spaceBetween,
                     children: [
                       Row(
-                        crossAxisAlignment: .start,
+                        crossAxisAlignment: .center,
                         children: [
-                          Text(
-                            product.brand,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: Theme.of(context).textTheme.bodySmall?.copyWith(color: AppColors.secondaryTextColor(context)),
+                          Expanded(
+                            child: Text(
+                              product.brand,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: Theme.of(context).textTheme.bodySmall?.copyWith(color: AppColors.secondaryTextColor(context)),
+                            ),
                           ),
-                          SizedBox(width: 4.0),
+                          const SizedBox(width: 4.0),
                           Text('•', style: TextStyle(color: AppColors.secondaryTextColor(context))),
                           const SizedBox(width: 4.0),
                           const Icon(Icons.star_rounded, size: 14.0, color: AppColors.secondary),
+                          const SizedBox(width: 2.0),
                           Text(
                             product.rate.toString(),
                             style: Theme.of(context).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.bold, color: AppColors.secondary),
                           ),
-                          const SizedBox(width: 4.0),
                         ],
                       ),
                       Text(
                         product.title,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                           color: AppColors.textPrimaryColor(context),
+                          fontWeight: FontWeight.w600,
+                          height: 1.25,
                         ),
                       ),
                       const Spacer(),
                       Text(
                         '${product.discountedPrice} ${'sp_currency'.tr()}',
-                        style: Theme.of(context).textTheme.headlineSmall!.copyWith(
-                          fontWeight: .w800,
+                        style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w800,
                           color: AppColors.primaryColor(context),
                         ),
                       ),

@@ -32,7 +32,7 @@ class CheckoutAddressCard extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.all(16.0),
           decoration: BoxDecoration(
-            color: isSelected ? const Color(0xFFFDF2F2) : Colors.white,
+            color: isSelected ? AppColors.primaryTintColor(context) : AppColors.neutralBackgroundSurfaceColor(context),
             borderRadius: AppRadius.upMedium,
             border: Border.all(
               color: isSelected ? AppColors.primary500 : Colors.transparent,
@@ -74,29 +74,23 @@ class CheckoutAddressCard extends StatelessWidget {
                         Text(
                           address.fullTitle,
                           style: Theme.of(context).textTheme.titleMedium!.copyWith(
-                                fontWeight: FontWeight.bold,
-                                color: AppColors.neutral900,
-                              ),
+                            fontWeight: .bold,
+                          ),
                           maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
+                          overflow: .ellipsis,
                         ),
                         if (address.isDefault) ...[
                           const SizedBox(width: 8.0),
                           Container(
-                            padding: const EdgeInsets.symmetric(
+                            padding: const .symmetric(
                               horizontal: 10.0,
                               vertical: 3.0,
                             ),
-                            decoration: BoxDecoration(
-                              color: const Color(0xFFFDE8E8),
-                              borderRadius: AppRadius.medium,
-                            ),
                             child: Text(
                               'default_badge'.tr(),
-                              style: const TextStyle(
-                                color: AppColors.primary500,
-                                fontSize: 12.0,
-                                fontWeight: FontWeight.bold,
+                              style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                                fontWeight: .bold,
+                                color: AppColors.primaryColor(context),
                               ),
                             ),
                           ),
@@ -110,9 +104,9 @@ class CheckoutAddressCard extends StatelessWidget {
                       Text(
                         address.fullAddressLine,
                         style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                              color: AppColors.neutral,
-                              height: 1.3,
-                            ),
+                          color: AppColors.textBodyColor(context),
+                          height: 1.3,
+                        ),
                       ),
                     const SizedBox(height: 6.0),
 
@@ -121,9 +115,8 @@ class CheckoutAddressCard extends StatelessWidget {
                       Text(
                         address.formattedPhone,
                         style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                              color: AppColors.neutral,
-                              fontWeight: FontWeight.w500,
-                            ),
+                          color: AppColors.tertiaryColor(context),
+                        ),
                       ),
                   ],
                 ),

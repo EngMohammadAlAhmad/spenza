@@ -23,7 +23,7 @@ class CartItemCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(14.0),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.neutralBackgroundSurfaceColor(context),
         borderRadius: AppRadius.upMedium,
         boxShadow: [
           BoxShadow(
@@ -42,7 +42,7 @@ class CartItemCard extends StatelessWidget {
             height: 68,
             decoration: BoxDecoration(
               borderRadius: AppRadius.mediumPlus,
-              color: AppColors.neutral200,
+              color: AppColors.neutralBackgroundColor(context),
             ),
             child: ClipRRect(
               borderRadius: AppRadius.mediumPlus,
@@ -70,10 +70,8 @@ class CartItemCard extends StatelessWidget {
               children: [
                 Text(
                   item.productTitle,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 14,
-                    color: Colors.black87,
+                  style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                    fontWeight: .bold,
                   ),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
@@ -82,26 +80,22 @@ class CartItemCard extends StatelessWidget {
                   const SizedBox(height: 2.0),
                   Text(
                     '${item.unitTitle}${item.variantLabel != null ? ' · ${item.variantLabel}' : ''}',
-                    style: const TextStyle(
-                      fontSize: 12,
-                      color: AppColors.neutral,
+                    style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                      color: AppColors.tertiaryColor(context),
                     ),
                   ),
                 ],
                 const SizedBox(height: 8.0),
                 Text(
                   '${formatter.format(item.totalPrice)} ${'sp_currency'.tr()}',
-                  style: const TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 15,
-                    color: Colors.black87,
+                  style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                    fontWeight: .w800,
                   ),
                 ),
                 Text(
                   '${formatter.format(item.unitPrice)} ${'sp_currency'.tr()}/${item.unitTitle}',
-                  style: const TextStyle(
-                    fontSize: 11,
-                    color: AppColors.neutral,
+                  style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                    color: AppColors.tertiaryColor(context),
                   ),
                 ),
               ],
@@ -119,9 +113,9 @@ class CartItemCard extends StatelessWidget {
                 icon: SvgPicture.asset(AppAssets.removeIcon),
                 onPressed: () {
                   context.read<CartBloc>().add(RemoveFromCartEvent(
-                        productId: item.productId,
-                        unitId: item.unitId,
-                      ));
+                    productId: item.productId,
+                    unitId: item.unitId,
+                  ));
                 },
               ),
               const SizedBox(height: 20.0),
@@ -140,7 +134,7 @@ class CartItemCard extends StatelessWidget {
       height: 36,
       padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 3),
       decoration: BoxDecoration(
-        color: AppColors.neutralBackground,
+        color: AppColors.neutralBackgroundColor(context),
         borderRadius: AppRadius.large,
       ),
       child: Row(
@@ -151,26 +145,26 @@ class CartItemCard extends StatelessWidget {
             onTap: () {
               if (item.quantity > 1) {
                 context.read<CartBloc>().add(UpdateCartQuantityEvent(
-                      productId: item.productId,
-                      unitId: item.unitId,
-                      quantity: item.quantity - 1,
-                    ));
+                  productId: item.productId,
+                  unitId: item.unitId,
+                  quantity: item.quantity - 1,
+                ));
               } else {
                 context.read<CartBloc>().add(RemoveFromCartEvent(
-                      productId: item.productId,
-                      unitId: item.unitId,
-                    ));
+                  productId: item.productId,
+                  unitId: item.unitId,
+                ));
               }
             },
             borderRadius: AppRadius.mediumUp,
             child: Container(
-              width: 30,
-              height: 30,
-              decoration: const BoxDecoration(
-                color: Colors.white,
+              width: 30.0,
+              height: 30.0,
+              decoration: BoxDecoration(
+                color: AppColors.neutralBackgroundSurfaceColor(context),
                 shape: BoxShape.circle,
               ),
-              child: const Icon(Icons.remove, size: 16, color: Colors.black87),
+              child: const Icon(Icons.remove, size: 16.0),
             ),
           ),
 
@@ -179,10 +173,8 @@ class CartItemCard extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 8.0),
             child: Text(
               '${item.quantity}',
-              style: const TextStyle(
-                fontWeight: FontWeight.bold,
-                fontSize: 14,
-                color: Colors.black87,
+              style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                fontWeight: .bold,
               ),
             ),
           ),
@@ -191,20 +183,20 @@ class CartItemCard extends StatelessWidget {
           InkWell(
             onTap: () {
               context.read<CartBloc>().add(UpdateCartQuantityEvent(
-                    productId: item.productId,
-                    unitId: item.unitId,
-                    quantity: item.quantity + 1,
-                  ));
+                productId: item.productId,
+                unitId: item.unitId,
+                quantity: item.quantity + 1,
+              ));
             },
             borderRadius: AppRadius.mediumUp,
             child: Container(
-              width: 30,
-              height: 30,
-              decoration: const BoxDecoration(
-                color: Colors.white,
+              width: 30.0,
+              height: 30.0,
+              decoration: BoxDecoration(
+                color: AppColors.neutralBackgroundSurfaceColor(context),
                 shape: BoxShape.circle,
               ),
-              child: const Icon(Icons.add, size: 16, color: Colors.black87),
+              child: const Icon(Icons.add, size: 16.0),
             ),
           ),
         ],
