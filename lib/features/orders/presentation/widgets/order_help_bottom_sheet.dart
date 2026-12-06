@@ -121,7 +121,7 @@ class _OrderHelpBottomSheetState extends State<OrderHelpBottomSheet> {
 
     return Container(
       decoration: BoxDecoration(
-        color: AppColors.neutralBackground,
+        color: AppColors.neutralBackgroundCanvasColor(context),
         borderRadius: const BorderRadius.vertical(top: Radius.circular(28.0)),
       ),
       padding: const EdgeInsets.fromLTRB(20.0, 12.0, 20.0, 24.0),
@@ -133,7 +133,7 @@ class _OrderHelpBottomSheetState extends State<OrderHelpBottomSheet> {
             width: 40.0,
             height: 4.0,
             decoration: BoxDecoration(
-              color: Colors.grey[300],
+              color: AppColors.neutralBorderDefaultColor(context),
               borderRadius: AppRadius.micro,
             ),
           ),
@@ -154,7 +154,6 @@ class _OrderHelpBottomSheetState extends State<OrderHelpBottomSheet> {
                 child: const Icon(
                   Icons.close_rounded,
                   size: 22.0,
-                  color: Colors.black87,
                 ),
               ),
             ],
@@ -167,12 +166,18 @@ class _OrderHelpBottomSheetState extends State<OrderHelpBottomSheet> {
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
               Text(
-                '${'order_number'.tr()} $displayOrderNumber · $displayOrderStatus',
+                '${'order'.tr()} $displayOrderNumber · $displayOrderStatus',
                 style: Theme.of(context).textTheme.bodyMedium!.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
               ),
-              SvgPicture.asset(AppAssets.documentIcon),
+              SvgPicture.asset(
+                AppAssets.documentIcon,
+                colorFilter: .mode(
+                  AppColors.textBodyColor(context),
+                  .srcIn,
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 20.0),
@@ -196,7 +201,7 @@ class _OrderHelpBottomSheetState extends State<OrderHelpBottomSheet> {
           Container(
             padding: const EdgeInsets.all(14.0),
             decoration: BoxDecoration(
-              color: AppColors.successDark.withValues(alpha: 0.2),
+              color: AppColors.successBackgroundColor(context),
               borderRadius: BorderRadius.circular(16.0),
             ),
             child: Row(
@@ -205,13 +210,13 @@ class _OrderHelpBottomSheetState extends State<OrderHelpBottomSheet> {
               children: [
                 SvgPicture.asset(
                   AppAssets.chatIcon,
-                  colorFilter: const ColorFilter.mode(AppColors.successForeground, BlendMode.srcIn),
+                  colorFilter: ColorFilter.mode(AppColors.successForegroundColor(context), BlendMode.srcIn),
                 ),
                 Expanded(
                   child: Text(
                     'whatsapp_help_notice'.tr(),
                     style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                      color: AppColors.successForeground,
+                      color: AppColors.successForegroundColor(context),
                     ),
                   ),
                 ),
@@ -241,9 +246,9 @@ class _OrderHelpOptionCard extends StatelessWidget {
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 14.0),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: AppColors.neutralBackgroundSurfaceColor(context),
           borderRadius: BorderRadius.circular(16.0),
-          border: Border.all(color: const Color(0xFFF0F0F0)),
+          border: Border.all(color: AppColors.neutralBorderDefaultColor(context), width: 1.5),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.02),
@@ -260,11 +265,17 @@ class _OrderHelpOptionCard extends StatelessWidget {
               width: 40.0,
               height: 40.0,
               decoration: BoxDecoration(
-                color: AppColors.neutralBackground,
+                color: AppColors.neutralBackgroundColor(context),
                 shape: BoxShape.circle,
               ),
               alignment: Alignment.center,
-              child: SvgPicture.asset(option.iconPath),
+              child: SvgPicture.asset(
+                option.iconPath,
+                colorFilter: .mode(
+                  AppColors.textBodyColor(context),
+                  .srcIn,
+                ),
+              ),
             ),
             // Title & Subtitle
             Expanded(
@@ -281,7 +292,7 @@ class _OrderHelpOptionCard extends StatelessWidget {
                   Text(
                     option.subtitleKey.tr(),
                     style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                      color: AppColors.tertiary,
+                      color: AppColors.tertiaryColor(context),
                     ),
                   ),
                 ],

@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:spenza/core/themes/app_colors.dart';
 import 'package:spenza/core/themes/app_radius.dart';
 import 'package:spenza/core/utils/app_assets.dart';
+import 'package:spenza/core/widgets/app_icon_container.dart';
 
 class SortOption {
   final String key;
@@ -80,8 +81,8 @@ class SortBottomSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(
-        color: AppColors.neutralBackground,
+      decoration: BoxDecoration(
+        color: AppColors.neutralBackgroundSurfaceColor(context),
         borderRadius: BorderRadius.vertical(top: Radius.circular(28.0)),
       ),
       child: SafeArea(
@@ -96,7 +97,7 @@ class SortBottomSheet extends StatelessWidget {
                 width: 40.0,
                 height: 4.0,
                 decoration: BoxDecoration(
-                  color: AppColors.grey.withValues(alpha: 0.5),
+                  color: AppColors.neutralBorderDefaultColor(context),
                   borderRadius: AppRadius.micro,
                 ),
               ),
@@ -104,21 +105,20 @@ class SortBottomSheet extends StatelessWidget {
 
               // Header Row
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                mainAxisAlignment: .spaceBetween,
                 children: [
                   Text(
                     'sort_by'.tr(),
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.bold,
-                          color: Colors.black,
-                        ),
+                    style: Theme.of(context).textTheme.headlineSmall!.copyWith(
+                      fontWeight: .w800,
+                    ),
                   ),
                   GestureDetector(
                     onTap: () => Navigator.pop(context),
-                    child: const Icon(
+                    child: Icon(
                       Icons.close_rounded,
                       size: 24.0,
-                      color: Colors.black87,
+                      color: AppColors.neutral700,
                     ),
                   ),
                 ],
@@ -163,11 +163,11 @@ class _SortOptionCard extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 14.0),
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.primaryTint : Colors.white,
+          color: isSelected ? AppColors.primaryTintColor(context) : AppColors.neutralBackgroundCanvasColor(context),
           borderRadius: AppRadius.large,
           border: Border.all(
-            color: isSelected ? AppColors.primary : AppColors.neutralBorderDefault,
-            width: isSelected ? 1.2 : 1.0,
+            color: isSelected ? AppColors.primaryColor(context) : AppColors.neutralBorderDefaultColor(context),
+            width: isSelected ? 2.0 : 1.5,
           ),
         ),
         child: Row(
@@ -178,10 +178,10 @@ class _SortOptionCard extends StatelessWidget {
               width: 22.0,
               height: 22.0,
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: AppColors.neutralBackgroundCanvasColor(context),
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: isSelected ? AppColors.primary : AppColors.grey,
+                  color: isSelected ? AppColors.primaryColor(context) : AppColors.neutralBorderDefaultColor(context),
                   width: 1.8,
                 ),
               ),
@@ -190,8 +190,8 @@ class _SortOptionCard extends StatelessWidget {
                   ? Container(
                       width: 12.0,
                       height: 12.0,
-                      decoration: const BoxDecoration(
-                        color: AppColors.primary,
+                      decoration: BoxDecoration(
+                        color: AppColors.primaryColor(context),
                         shape: BoxShape.circle,
                       ),
                     )
@@ -199,32 +199,38 @@ class _SortOptionCard extends StatelessWidget {
             ),
 
             // SVG Icon Container
-            Container(
+            AppIconContainer(
+              iconPath: option.iconPath,
+              backgroundColor: isSelected ? AppColors.neutralBackgroundSurfaceColor(context) : AppColors.cardBackgroundColor(context),
+              iconColor: isSelected ? AppColors.primaryColor(context) : AppColors.textBodyColor(context),
+              isCircle: true,
+              size: 40.0,
+              iconSize: 22.0,
+            ),
+            /*Container(
               width: 40.0,
               height: 40.0,
               decoration: BoxDecoration(
-                color: isSelected
-                    ? Colors.white
-                    : AppColors.neutralBackground,
-                shape: BoxShape.circle,
+                color: isSelected ? Colors.white : AppColors.neutralBackground,
+                shape: .circle,
               ),
-              alignment: Alignment.center,
+              alignment: .center,
               child: SvgPicture.asset(
                 option.iconPath,
                 width: 20.0,
                 height: 20.0,
-                colorFilter: ColorFilter.mode(
+                colorFilter: .mode(
                   isSelected ? AppColors.primary : AppColors.textBody,
-                  BlendMode.srcIn,
+                  .srcIn,
                 ),
               ),
-            ),
+            ),*/
 
             // Option Label Text
             Expanded(
               child: Text(
                 option.title,
-                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                style: Theme.of(context).textTheme.bodyLarge!.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -269,25 +275,27 @@ class ProductSortButton extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         decoration: BoxDecoration(
           borderRadius: AppRadius.large,
-          border: Border.all(color: AppColors.fillColor),
+          color: AppColors.neutralBackgroundColor(context),
+          border: Border.all(color: AppColors.neutralBorderDefaultColor(context)),
         ),
         child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisAlignment: .center,
           children: [
-            const Icon(Icons.swap_vert, size: 18, color: Colors.black),
+            Icon(Icons.swap_vert, size: 18, color: AppColors.textBodyColor(context)),
             const SizedBox(width: 4),
             Expanded(
               child: Text(
                 currentOption.title,
                 style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.textBodyColor(context),
+                ),
                 overflow: TextOverflow.ellipsis,
                 textAlign: TextAlign.center,
               ),
             ),
             const SizedBox(width: 4),
-            const Icon(Icons.keyboard_arrow_down, size: 18, color: Colors.black),
+            Icon(Icons.keyboard_arrow_down, size: 18, color: AppColors.textBodyColor(context)),
           ],
         ),
       ),

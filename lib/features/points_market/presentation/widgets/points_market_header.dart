@@ -56,7 +56,7 @@ class PointsMarketHeader extends StatelessWidget {
                     padding: const EdgeInsets.all(10.0),
                     decoration: BoxDecoration(
                       borderRadius: AppRadius.upMedium,
-                      color: Colors.white,
+                      color: AppColors.neutralBackgroundSurfaceColor(context),
                     ),
                     child: SvgPicture.asset(AppAssets.iconSmall),
                   ),
@@ -126,9 +126,9 @@ class PointsMarketHeader extends StatelessWidget {
                       child: LinearProgressIndicator(
                         value: 0.92,
                         minHeight: 6,
-                        backgroundColor: Colors.white.withValues(alpha: 0.3),
-                        valueColor: const AlwaysStoppedAnimation<Color>(
-                          Color(0xFFF2B211),
+                        backgroundColor: AppColors.neutralBackgroundSurfaceColor(context),
+                        valueColor: AlwaysStoppedAnimation<Color>(
+                          AppColors.secondary,
                         ),
                       ),
                     ),
@@ -148,7 +148,7 @@ class PointsMarketHeader extends StatelessWidget {
                       height: 40.0,
                       padding: const EdgeInsets.symmetric(horizontal: 22.0, vertical: 10.0),
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: AppColors.neutralBackgroundSurfaceColor(context),
                         borderRadius: AppRadius.extraLarge,
                       ),
                       child: Text(

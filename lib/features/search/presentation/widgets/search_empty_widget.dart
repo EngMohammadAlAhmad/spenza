@@ -32,25 +32,25 @@ class SearchEmptyWidget extends StatelessWidget {
           child: Center(
             child: SingleChildScrollView(
               physics: const BouncingScrollPhysics(),
-              padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 32.0),
+              padding: const .symmetric(horizontal: 24.0, vertical: 32.0),
               child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: .center,
+                crossAxisAlignment: .center,
                 children: [
                   // Animated Search Empty State Illustration
                   SizedBox(
                     width: 180.0,
                     height: 180.0,
                     child: Stack(
-                      alignment: Alignment.center,
+                      alignment: .center,
                       children: [
                         // Outer soft pink/red circle with pulse scale animation
                         Container(
                           width: 160.0,
                           height: 160.0,
                           decoration: BoxDecoration(
-                            color: AppColors.primaryTint,
-                            shape: BoxShape.circle,
+                            color: AppColors.primaryTintColor(context),
+                            shape: .circle,
                           ),
                         )
                             .animate(
@@ -66,16 +66,16 @@ class SearchEmptyWidget extends StatelessWidget {
 
                         // Middle white circle with subtle floating & scale animation
                         Container(
-                          width: 100,
-                          height: 100,
-                          decoration: const BoxDecoration(
-                            color: Colors.white,
+                          width: 100.0,
+                          height: 100.0,
+                          decoration: BoxDecoration(
+                            color: AppColors.neutralBackgroundSurfaceColor(context),
                             shape: BoxShape.circle,
                           ),
                           alignment: Alignment.center,
                           child: SvgPicture.asset(
                             AppAssets.searchIcon,
-                            colorFilter: const ColorFilter.mode(AppColors.primary, BlendMode.srcIn),
+                            colorFilter: ColorFilter.mode(AppColors.primary, BlendMode.srcIn),
                             height: 44.0,
                             width: 44.0,
                           )
@@ -120,7 +120,7 @@ class SearchEmptyWidget extends StatelessWidget {
                   Text(
                     subtitle,
                     style: Theme.of(context).textTheme.bodyLarge!.copyWith(
-                      color: AppColors.tertiary,
+                      color: AppColors.tertiaryColor(context),
                     ),
                     textAlign: TextAlign.center,
                   )
@@ -136,6 +136,7 @@ class SearchEmptyWidget extends StatelessWidget {
         // Fixed Bottom Container surrounded with white area & rounded top border
         AppBottomContainer(
           padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 12.0),
+          backgroundColor: AppColors.neutralBackgroundSurfaceColor(context),
           child: CustomButton(
             text: 'browse_categories'.tr(),
             height: 48.0,

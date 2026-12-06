@@ -1,12 +1,11 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:spenza/core/themes/app_colors.dart';
 import 'package:spenza/core/themes/app_radius.dart';
 import 'package:spenza/core/utils/app_assets.dart';
 import 'package:spenza/core/utils/app_size.dart';
 import 'package:spenza/core/widgets/app_header.dart';
-import 'package:spenza/core/widgets/circle_action_button.dart';
+import 'package:spenza/core/widgets/app_icon_container.dart';
 import 'package:spenza/features/account/domain/entities/user_entity.dart';
 import 'package:spenza/features/orders/presentation/widgets/animated_three_dots.dart';
 
@@ -128,9 +127,11 @@ class AccountHeader extends StatelessWidget {
           ),
           const SizedBox(width: 16.0),
           // Edit Button
-          CircleActionButton(
+          AppIconContainer(
             iconPath: AppAssets.editIcon,
-            onTap: onEditPressed!,
+            onPressed: onEditPressed!,
+            isCircle: true,
+            size: 44.0,
             backgroundColor: AppColors.neutralBackgroundSurfaceColor(context),
           ),
         ],

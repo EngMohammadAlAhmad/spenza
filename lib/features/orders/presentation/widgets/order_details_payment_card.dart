@@ -39,19 +39,19 @@ class OrderDetailsPaymentCard extends StatelessWidget {
     final showUploadButton = !isOrderCancelled &&
         order.canUploadReceipt &&
         ((isBankTransfer && isPending) || isRejected);
-    final paymentStatusStyle = _getPaymentStatusStyle(order);
+    final paymentStatusStyle = _getPaymentStatusStyle(context, order);
 
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16.0),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.neutralBackgroundSurfaceColor(context),
         borderRadius: AppRadius.upMedium,
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.03),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
+            blurRadius: 8.0,
+            offset: const Offset(0.0, 2.0),
           ),
         ],
       ),
@@ -64,10 +64,8 @@ class OrderDetailsPaymentCard extends StatelessWidget {
             children: [
               Text(
                 'payment_title'.tr(),
-                style: const TextStyle(
-                  fontSize: 16.0,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.neutral900,
+                style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                  fontWeight: .bold,
                 ),
               ),
               Row(
@@ -76,17 +74,16 @@ class OrderDetailsPaymentCard extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 4.0),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFF3F4F6),
-                      borderRadius: AppRadius.medium,
+                      color: AppColors.neutralBorderDefaultColor(context),
+                      borderRadius: AppRadius.extra2Large,
                     ),
                     child: Text(
                       order.paymentMethodLabel.isNotEmpty
                           ? order.paymentMethodLabel
                           : 'pay_on_delivery'.tr(),
-                      style: const TextStyle(
-                        fontSize: 12.0,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.textSecondary,
+                      style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                        fontWeight: .bold,
+                        color: AppColors.textBodyColor(context),
                       ),
                     ),
                   ),
@@ -103,19 +100,15 @@ class OrderDetailsPaymentCard extends StatelessWidget {
                       ),
                     ),
                     Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 10.0,
-                        vertical: 5.0,
-                      ),
+                      padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 4.0),
                       decoration: BoxDecoration(
                         color: paymentStatusStyle.backgroundColor,
-                        borderRadius: AppRadius.medium,
+                        borderRadius: AppRadius.extra2Large,
                       ),
                       child: Text(
                         order.paymentStatusLabel,
-                        style: TextStyle(
-                          fontSize: 11.0,
-                          fontWeight: FontWeight.bold,
+                        style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                          fontWeight: .bold,
                           color: paymentStatusStyle.textColor,
                         ),
                       ),
@@ -130,10 +123,8 @@ class OrderDetailsPaymentCard extends StatelessWidget {
             order.paymentMethod == 'cash_on_delivery'
                 ? '${order.paymentMethodLabel} · ${'prepare_amount_for_courier'.tr(args: ['${formatter.format(order.total)} ${'sp_currency'.tr()}'])}'
                 : order.paymentMethodLabel,
-            style: const TextStyle(
-              fontSize: 13.0,
-              color: AppColors.textSecondary,
-              height: 1.4,
+            style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+              color: AppColors.textBodyColor(context),
             ),
           ),
           if (isRejected) ...[
@@ -158,10 +149,9 @@ class OrderDetailsPaymentCard extends StatelessWidget {
                       const SizedBox(width: 6.0),
                       Text(
                         '${'payment_status_prefix'.tr()}${order.paymentStatusLabel.isNotEmpty ? order.paymentStatusLabel : "rejection_reason_prefix".tr()}',
-                        style: const TextStyle(
-                          fontSize: 13.0,
-                          fontWeight: FontWeight.bold,
-                          color: Color(0xFFDC2626),
+                        style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                          fontWeight: .bold,
+                          color: AppColors.error,
                         ),
                       ),
                     ],
@@ -171,10 +161,9 @@ class OrderDetailsPaymentCard extends StatelessWidget {
                     const SizedBox(height: 6.0),
                     Text(
                       '${'rejection_reason_prefix'.tr()}${order.rejectionReason}',
-                      style: const TextStyle(
-                        fontSize: 12.0,
-                        color: Color(0xFF991B1B),
-                        height: 1.4,
+                      style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                        fontWeight: .bold,
+                        color: AppColors.error,
                       ),
                     ),
                   ],
@@ -221,7 +210,7 @@ class OrderDetailsPaymentCard extends StatelessWidget {
     );
   }
 
-  _StatusStyle _getPaymentStatusStyle(OrderDetailsEntity order) {
+  _StatusStyle _getPaymentStatusStyle(BuildContext context, OrderDetailsEntity order) {
     final status = order.paymentStatus.toLowerCase();
     final label = order.paymentStatusLabel;
 
@@ -231,8 +220,8 @@ class OrderDetailsPaymentCard extends StatelessWidget {
         label.contains('مدفوع') ||
         label.contains('مكتمل')) {
       return _StatusStyle(
-        backgroundColor: const Color(0xFFD1FAE5),
-        textColor: const Color(0xFF059669),
+        backgroundColor: AppColors.successLight.withValues(alpha: 0.2),
+        textColor: AppColors.successLight,
       );
     } else if (order.needsPaymentReview ||
         status.contains('review') ||
@@ -241,8 +230,8 @@ class OrderDetailsPaymentCard extends StatelessWidget {
         label.contains('انتظار') ||
         label.contains('تأكيد')) {
       return _StatusStyle(
-        backgroundColor: const Color(0xFFFEF3C7),
-        textColor: AppColors.warningAlert,
+        backgroundColor: AppColors.warningLight.withValues(alpha: 0.2),
+        textColor: AppColors.warningLight,
       );
     } else if (status.contains('fail') ||
         status.contains('cancel') ||

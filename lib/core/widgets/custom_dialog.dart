@@ -20,8 +20,8 @@ class AppCustomDialog extends StatefulWidget {
   final Color primaryTextColor;
   final String? secondaryButtonText;
   final VoidCallback? onSecondaryPressed;
-  final Color secondaryButtonColor;
-  final Color secondaryTextColor;
+  final Color? secondaryButtonColor;
+  final Color? secondaryTextColor;
   final bool isLoading;
 
   const AppCustomDialog({
@@ -38,8 +38,8 @@ class AppCustomDialog extends StatefulWidget {
     this.primaryTextColor = Colors.white,
     this.secondaryButtonText,
     this.onSecondaryPressed,
-    this.secondaryButtonColor = const Color(0xFFF3F4F6),
-    this.secondaryTextColor = AppColors.neutral900,
+    this.secondaryButtonColor,
+    this.secondaryTextColor,
     this.isLoading = false,
   });
 
@@ -58,8 +58,8 @@ class AppCustomDialog extends StatefulWidget {
     Color primaryTextColor = Colors.white,
     String? secondaryButtonText,
     VoidCallback? onSecondaryPressed,
-    Color secondaryButtonColor = const Color(0xFFF3F4F6),
-    Color secondaryTextColor = AppColors.neutral900,
+    Color? secondaryButtonColor,
+    Color? secondaryTextColor,
     bool isLoading = false,
     bool barrierDismissible = true,
   }) {
@@ -205,8 +205,7 @@ class _AppCustomDialogState extends State<AppCustomDialog>
                   ),
                 ],
               ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
+              child: Column(mainAxisSize: .min,
               children: [
                 // Title
                 Text(
@@ -254,9 +253,11 @@ class _AppCustomDialogState extends State<AppCustomDialog>
                           height: 48.0,
                           fontSize: 14.0,
                           isOutlined: true,
-                          textColor: widget.secondaryTextColor,
+                          textColor:
+                              widget.secondaryTextColor ?? AppColors.textBodyColor(context),
                           borderColor: Colors.transparent,
-                          underlayerColor: widget.secondaryButtonColor,
+                          underlayerColor:
+                              widget.secondaryButtonColor ?? AppColors.containerBoxBackgroundColor(context),
                           borderRadius: AppRadius.large,
                         ),
                       ),

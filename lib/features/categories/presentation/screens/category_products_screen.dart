@@ -78,19 +78,18 @@ class _CategoryProductsScreenState extends State<CategoryProductsScreen> {
   @override
   Widget build(BuildContext context) {
     return BlocListener<LanguageBloc, BaseState<LanguageEntity>>(
-      listenWhen: (previous, current) =>
-          previous.data?.code != current.data?.code,
+      listenWhen: (previous, current) => previous.data?.code != current.data?.code,
       listener: (context, state) {
         context.read<CategoryProductsBloc>().add(GetCategoryProductsEvent(
-              categoryId: _currentCategoryId,
-              isRefresh: true,
-              sort: _selectedSortKey,
-            ));
+          categoryId: _currentCategoryId,
+          isRefresh: true,
+          sort: _selectedSortKey,
+        ));
       },
       child: GestureDetector(
         onTap: () => FocusScope.of(context).unfocus(),
       child: Scaffold(
-        backgroundColor: AppColors.primary.withValues(alpha: 0.1),
+        backgroundColor: AppColors.neutralBackgroundCanvasColor(context),
         body: Column(
           spacing: 15.0,
           children: [
@@ -137,8 +136,8 @@ class _CategoryProductsScreenState extends State<CategoryProductsScreen> {
         right: 16.0,
         bottom: 12.0,
       ),
-      decoration: const BoxDecoration(
-        color: Colors.white,
+      decoration: BoxDecoration(
+        color: AppColors.neutralBackgroundSurfaceColor(context),
         borderRadius: BorderRadius.only(
           bottomLeft: Radius.circular(30.0),
           bottomRight: Radius.circular(30.0),
@@ -146,8 +145,8 @@ class _CategoryProductsScreenState extends State<CategoryProductsScreen> {
       ),
       child: Column(
         spacing: 10.0,
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: .min,
+        crossAxisAlignment: .start,
         children: [
           Row(
             spacing: 8.0,
@@ -240,12 +239,12 @@ class _CategoryProductsScreenState extends State<CategoryProductsScreen> {
     return SizedBox(
       height: 37.0,
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        mainAxisAlignment: .spaceBetween,
         children: [
           Text(
             'n_products'.tr(args: [total.toString()]),
             style: Theme.of(context).textTheme.bodySmall!.copyWith(
-              fontWeight: FontWeight.w800,
+              fontWeight: .w800,
               color: AppColors.primary,
             ),
           ),
@@ -275,8 +274,8 @@ class _CategoryProductsScreenState extends State<CategoryProductsScreen> {
     return SizedBox(
       height: 40.0,
       child: ListView.separated(
-        padding: EdgeInsets.zero,
-        scrollDirection: Axis.horizontal,
+        padding: .zero,
+        scrollDirection: .horizontal,
         itemCount: children.length + 1,
         separatorBuilder: (_, _) => const SizedBox(width: 10),
         itemBuilder: (context, index) {
@@ -296,15 +295,15 @@ class _CategoryProductsScreenState extends State<CategoryProductsScreen> {
               duration: const Duration(milliseconds: 300),
               padding: const EdgeInsets.symmetric(horizontal: 24),
               decoration: BoxDecoration(
-                color: isSelected ? AppColors.primary : AppColors.neutral200,
+                color: isSelected ? AppColors.primary : AppColors.neutralBackgroundColor(context),
                 borderRadius: AppRadius.extraLarge2,
               ),
               alignment: Alignment.center,
               child: Text(
                 name,
-                style: TextStyle(
-                  color: isSelected ? Colors.white : AppColors.neutral,
-                  fontWeight: FontWeight.bold,
+                style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                  fontWeight: .bold,
+                  color: isSelected ? Colors.white : AppColors.textBodyColor(context),
                 ),
               ),
             ),

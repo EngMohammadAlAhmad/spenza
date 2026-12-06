@@ -14,8 +14,7 @@ class ProductRatingsSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final formattedRate =
-        rate % 1 == 0 ? rate.toInt().toString() : rate.toStringAsFixed(1);
+    final formattedRate = rate % 1 == 0 ? rate.toInt().toString() : rate.toStringAsFixed(1);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -23,8 +22,9 @@ class ProductRatingsSection extends StatelessWidget {
         // Section Header Title
         Text(
           'ratings'.tr(),
-          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+          style: Theme.of(context).textTheme.bodyLarge!.copyWith(
             fontWeight: FontWeight.w800,
+            color: AppColors.textPrimaryColor(context),
           ),
         ),
         const SizedBox(height: 12.0),
@@ -35,8 +35,9 @@ class ProductRatingsSection extends StatelessWidget {
           children: [
             Text(
               formattedRate,
-              style: Theme.of(context).textTheme.headlineLarge?.copyWith(
+              style: Theme.of(context).textTheme.headlineLarge!.copyWith(
                 fontWeight: FontWeight.w800,
+                color: AppColors.textPrimaryColor(context),
               ),
             ),
             const SizedBox(width: 10.0),
@@ -83,7 +84,7 @@ class ProductRatingsSection extends StatelessWidget {
                 Text(
                   'ratings_from_count'.tr(args: [ratingsCount.toString()]),
                   style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                    color: AppColors.neutral,
+                    color: AppColors.tertiaryColor(context),
                   ),
                 ),
               ],

@@ -105,7 +105,6 @@ class CheckoutAddressCard extends StatelessWidget {
                         address.fullAddressLine,
                         style: Theme.of(context).textTheme.bodyMedium!.copyWith(
                           color: AppColors.textBodyColor(context),
-                          height: 1.3,
                         ),
                       ),
                     const SizedBox(height: 6.0),

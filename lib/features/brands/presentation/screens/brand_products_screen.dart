@@ -41,11 +41,11 @@ class _BrandProductsScreenState extends State<BrandProductsScreen> {
     super.initState();
     _scrollController.addListener(_onScroll);
     context.read<BrandProductsBloc>().add(
-          GetBrandProductsEvent(
-            brandId: widget.brandId,
-            isRefresh: true,
-          ),
-        );
+      GetBrandProductsEvent(
+        brandId: widget.brandId,
+        isRefresh: true,
+      ),
+    );
   }
 
   @override
@@ -88,17 +88,16 @@ class _BrandProductsScreenState extends State<BrandProductsScreen> {
     );
 
     return BlocListener<LanguageBloc, BaseState<LanguageEntity>>(
-      listenWhen: (previous, current) =>
-          previous.data?.code != current.data?.code,
+      listenWhen: (previous, current) => previous.data?.code != current.data?.code,
       listener: (context, state) {
         context.read<BrandProductsBloc>().add(GetBrandProductsEvent(
-              brandId: widget.brandId,
-              isRefresh: true,
-              sort: _selectedSortKey,
-            ));
+          brandId: widget.brandId,
+          isRefresh: true,
+          sort: _selectedSortKey,
+        ));
       },
       child: Scaffold(
-      backgroundColor: AppColors.neutralBackground,
+      backgroundColor: AppColors.neutralBackgroundCanvasColor(context),
       body: BlocBuilder<BrandProductsBloc, BaseState<BrandProductsResultEntity>>(
         builder: (context, state) {
           return Column(
@@ -120,9 +119,9 @@ class _BrandProductsScreenState extends State<BrandProductsScreen> {
                         return NoInternetWidget(
                           onRetry: () {
                             context.read<BrandProductsBloc>().add(GetBrandProductsEvent(
-                                  brandId: widget.brandId,
-                                  isRefresh: true,
-                                ));
+                              brandId: widget.brandId,
+                              isRefresh: true,
+                            ));
                           },
                         );
                       }
@@ -130,15 +129,15 @@ class _BrandProductsScreenState extends State<BrandProductsScreen> {
                         message: state.errorMessage,
                         onRetry: () {
                           context.read<BrandProductsBloc>().add(
-                                GetBrandProductsEvent(
-                                  brandId: widget.brandId,
-                                  sort: _selectedSortKey,
-                                  minPrice: state.minPrice,
-                                  maxPrice: state.maxPrice,
-                                  inStock: state.inStock,
-                                  isRefresh: true,
-                                ),
-                              );
+                            GetBrandProductsEvent(
+                              brandId: widget.brandId,
+                              sort: _selectedSortKey,
+                              minPrice: state.minPrice,
+                              maxPrice: state.maxPrice,
+                              inStock: state.inStock,
+                              isRefresh: true,
+                            ),
+                          );
                         },
                       );
                     }
@@ -202,8 +201,8 @@ class _BrandProductsScreenState extends State<BrandProductsScreen> {
         right: 16.0,
         bottom: 12.0,
       ),
-      decoration: const BoxDecoration(
-        color: Colors.white,
+      decoration: BoxDecoration(
+        color: AppColors.neutralBackgroundSurfaceColor(context),
         borderRadius: BorderRadius.only(
           bottomLeft: Radius.circular(30.0),
           bottomRight: Radius.circular(30.0),
@@ -245,15 +244,15 @@ class _BrandProductsScreenState extends State<BrandProductsScreen> {
                   );
                   if (result != null && context.mounted) {
                     context.read<BrandProductsBloc>().add(
-                          GetBrandProductsEvent(
-                            brandId: widget.brandId,
-                            sort: _selectedSortKey,
-                            minPrice: result.minPrice,
-                            maxPrice: result.maxPrice,
-                            inStock: result.inStock,
-                            isRefresh: true,
-                          ),
-                        );
+                      GetBrandProductsEvent(
+                        brandId: widget.brandId,
+                        sort: _selectedSortKey,
+                        minPrice: result.minPrice,
+                        maxPrice: result.maxPrice,
+                        inStock: result.inStock,
+                        isRefresh: true,
+                      ),
+                    );
                   }
                 },
               ),

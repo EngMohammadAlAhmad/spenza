@@ -82,10 +82,9 @@ class AppHeader extends StatelessWidget {
                 begin: Alignment.topRight,
                 end: Alignment.bottomLeft,
               ),
-          borderRadius: borderRadius ??
-              const BorderRadius.vertical(
-                bottom: Radius.circular(32.0),
-              ),
+          borderRadius: borderRadius ?? const .vertical(
+            bottom: .circular(32.0),
+          ),
         );
         break;
       case AppHeaderStyle.transparent:
@@ -97,20 +96,18 @@ class AppHeader extends StatelessWidget {
       case AppHeaderStyle.light:
         decoration = BoxDecoration(
           color: backgroundColor ?? AppColors.neutralBackgroundSurfaceColor(context),
-          borderRadius: borderRadius ??
-              const BorderRadius.vertical(
-                bottom: Radius.circular(28.0),
-              ),
-          boxShadow: boxShadow ??
-              [
-                BoxShadow(
-                  color: Theme.of(context).brightness == Brightness.dark
-                      ? Colors.black.withValues(alpha: 0.2)
-                      : Colors.black.withValues(alpha: 0.03),
-                  blurRadius: 10,
-                  offset: const Offset(0.0, 5.0),
-                ),
-              ],
+          borderRadius: borderRadius ?? const BorderRadius.vertical(
+            bottom: Radius.circular(28.0),
+          ),
+          boxShadow: boxShadow ?? [
+            BoxShadow(
+              color: Theme.of(context).brightness == Brightness.dark
+                  ? Colors.black.withValues(alpha: 0.2)
+                  : Colors.black.withValues(alpha: 0.03),
+              blurRadius: 10.0,
+              offset: const Offset(0.0, 5.0),
+            ),
+          ],
         );
         break;
     }

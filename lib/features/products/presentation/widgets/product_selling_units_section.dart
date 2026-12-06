@@ -138,8 +138,9 @@ class _ProductSellingUnitsSectionState extends State<ProductSellingUnitsSection>
               children: [
                 Text(
                   'selling_unit'.tr(),
-                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                  style: Theme.of(context).textTheme.bodyLarge!.copyWith(
                     fontWeight: FontWeight.w800,
+                    color: AppColors.textPrimaryColor(context),
                   ),
                 ),
                 if (widget.units.length > 1) ...[
@@ -147,16 +148,15 @@ class _ProductSellingUnitsSectionState extends State<ProductSellingUnitsSection>
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 2.0),
                     decoration: BoxDecoration(
-                      color: AppColors.primaryTint,
+                      color: AppColors.primaryTintColor(context),
                       borderRadius: AppRadius.extra2Large,
                     ),
                     child: Text(
                       '${_currentIndex + 1}/${widget.units.length}',
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            color: AppColors.primary,
-                            fontWeight: FontWeight.bold,
-                            fontSize: 11.0,
-                          ),
+                      style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                        color: AppColors.primaryColor(context),
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                   ),
                 ],
@@ -164,9 +164,8 @@ class _ProductSellingUnitsSectionState extends State<ProductSellingUnitsSection>
             ),
             Text(
               'price_varies_by_unit'.tr(),
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: AppColors.neutral,
-                fontSize: 12.0,
+              style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                color: AppColors.tertiaryColor(context),
               ),
             ),
           ],
@@ -202,10 +201,10 @@ class _ProductSellingUnitsSectionState extends State<ProductSellingUnitsSection>
                   width: widget.isTabletLandscape ? 278.0 : 180.0,
                   padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 12.0),
                   decoration: BoxDecoration(
-                    color: isSelected ? AppColors.primaryTint : Colors.white,
+                    color: isSelected ? AppColors.primaryTintColor(context) : AppColors.neutralBackgroundSurfaceColor(context),
                     borderRadius: AppRadius.overMedium,
                     border: Border.all(
-                      color: isSelected ? AppColors.primary : AppColors.fillColor,
+                      color: isSelected ? AppColors.primaryColor(context) : AppColors.neutralBorderDefaultColor(context),
                       width: isSelected ? 2.0 : 1.5,
                     ),
                     boxShadow: isSelected
@@ -235,8 +234,9 @@ class _ProductSellingUnitsSectionState extends State<ProductSellingUnitsSection>
                           Expanded(
                             child: Text(
                               u.title,
-                              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                              style: Theme.of(context).textTheme.bodyLarge!.copyWith(
                                 fontWeight: FontWeight.bold,
+                                color: AppColors.textPrimaryColor(context),
                               ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
@@ -265,10 +265,9 @@ class _ProductSellingUnitsSectionState extends State<ProductSellingUnitsSection>
                         u.baseMultiplies > 1
                             ? '${widget.formatter.format(u.baseMultiplies)} ${'piece_unit'.tr()}'
                             : '1 ${'piece_unit'.tr()}',
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                              color: isSelected ? AppColors.primary600 : AppColors.tertiary,
-                              fontSize: 12.0,
-                            ),
+                        style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                          color: AppColors.tertiaryColor(context),
+                        ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
@@ -280,10 +279,10 @@ class _ProductSellingUnitsSectionState extends State<ProductSellingUnitsSection>
                         children: [
                           Text(
                             '${widget.formatter.format(uPrice)} ${'sp_currency'.tr()}',
-                            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                                  color: AppColors.primary,
-                                  fontWeight: FontWeight.w800,
-                                ),
+                            style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                              color: AppColors.primaryColor(context),
+                              fontWeight: FontWeight.w800,
+                            ),
                           ),
                           if (hasDiscount) ...[
                             const SizedBox(width: 6.0),
@@ -317,7 +316,7 @@ class _ProductSellingUnitsSectionState extends State<ProductSellingUnitsSection>
                 width: 64.0,
                 height: 4.0,
                 decoration: BoxDecoration(
-                  color: AppColors.primaryTint,
+                  color: AppColors.primaryTintColor(context),
                   borderRadius: AppRadius.extra2Large,
                 ),
                 child: Align(
@@ -329,7 +328,7 @@ class _ProductSellingUnitsSectionState extends State<ProductSellingUnitsSection>
                     width: (64.0 / widget.units.length).clamp(16.0, 32.0),
                     height: 4.0,
                     decoration: BoxDecoration(
-                      color: AppColors.primary,
+                      color: AppColors.primaryColor(context),
                       borderRadius: AppRadius.extra2Large,
                     ),
                   ),

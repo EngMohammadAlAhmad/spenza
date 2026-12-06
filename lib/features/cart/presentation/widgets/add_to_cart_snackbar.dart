@@ -4,8 +4,10 @@ import 'package:go_router/go_router.dart';
 import 'package:spenza/core/routes/route_paths.dart';
 import 'package:spenza/core/themes/app_colors.dart';
 import 'package:spenza/core/themes/app_radius.dart';
+import 'package:spenza/core/utils/app_assets.dart';
 import 'package:spenza/core/utils/app_size.dart';
 import 'package:spenza/core/utils/responsive_utils.dart';
+import 'package:spenza/core/widgets/app_icon_container.dart';
 import 'package:spenza/features/cart/domain/entities/cart_item_entity.dart';
 
 class AddToCartSnackBar {
@@ -107,25 +109,6 @@ class _AddToCartBannerWidgetState extends State<_AddToCartBannerWidget>
     super.dispose();
   }
 
-  Widget _buildItemImage(String? url) {
-    if (url != null && url.isNotEmpty) {
-      return Image.network(
-        url,
-        fit: BoxFit.cover,
-        errorBuilder: (_, _, _) => const Icon(
-          Icons.image_not_supported_outlined,
-          color: AppColors.neutral,
-          size: 18,
-        ),
-      );
-    }
-    return const Icon(
-      Icons.image_outlined,
-      color: AppColors.neutral,
-      size: 18,
-    );
-  }
-
   Widget _buildThumbnailWidget() {
     final items = widget.items;
     if (items.length == 1) {
@@ -133,18 +116,7 @@ class _AddToCartBannerWidgetState extends State<_AddToCartBannerWidget>
       return Stack(
         clipBehavior: Clip.none,
         children: [
-          Container(
-            width: 50.0,
-            height: 50.0,
-            decoration: BoxDecoration(
-              borderRadius: AppRadius.mediumPlus,
-              color: AppColors.neutral200,
-            ),
-            child: ClipRRect(
-              borderRadius: AppRadius.mediumPlus,
-              child: _buildItemImage(singleItem.productImage),
-            ),
-          ),
+          _buildItemImage(singleItem.productImage),
           Positioned(
             bottom: -2.0,
             left: -2.0,
@@ -237,6 +209,24 @@ class _AddToCartBannerWidgetState extends State<_AddToCartBannerWidget>
     );
   }
 
+  Widget _buildItemImage(String? url) {
+    if (url != null && url.isNotEmpty) {
+      return SizedBox(
+        height: 50.0,
+        width: 50.0,
+        child: Image.network(
+          url,
+          fit: BoxFit.cover,
+          errorBuilder: (_, _, _) => const AppIconContainer(iconPath: AppAssets.galleryIcon),
+        ),
+      );
+    }
+    return const AppIconContainer(
+      iconPath: AppAssets.galleryIcon,
+      size: 50.0,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final isTabletLandscape = context.isTabletLandscape;
@@ -271,14 +261,14 @@ class _AddToCartBannerWidgetState extends State<_AddToCartBannerWidget>
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: AppColors.neutralBackgroundSurfaceColor(context),
               borderRadius: AppRadius.extraLarge4,
-              border: Border.all(color: AppColors.neutral200),
+              border: Border.all(color: AppColors.neutralBorderDefaultColor(context)),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.12),
+                  color: AppColors.primaryTintColor(context),
                   blurRadius: 20.0,
-                  offset: const Offset(0, 6),
+                  offset: const Offset(3.0, 3.0),
                 ),
               ],
             ),
@@ -289,15 +279,13 @@ class _AddToCartBannerWidgetState extends State<_AddToCartBannerWidget>
                 // Text details
                 Expanded(
                   child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: .start,
+                    mainAxisSize: .min,
                     children: [
                       Text(
                         titleText,
-                        style: const TextStyle(
-                          fontSize: 15,
+                        style: Theme.of(context).textTheme.bodyLarge!.copyWith(
                           fontWeight: FontWeight.bold,
-                          color: Colors.black87,
                         ),
                         textAlign: TextAlign.right,
                         maxLines: 1,
@@ -308,10 +296,8 @@ class _AddToCartBannerWidgetState extends State<_AddToCartBannerWidget>
                         'total_amount_currency'.tr(
                           args: [widget.formatter.format(totalPrice)],
                         ),
-                        style: const TextStyle(
-                          fontSize: 13,
-                          color: AppColors.neutral,
-                          fontWeight: FontWeight.w500,
+                        style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                          color: AppColors.tertiaryColor(context),
                         ),
                         textAlign: TextAlign.right,
                       ),
@@ -323,14 +309,14 @@ class _AddToCartBannerWidgetState extends State<_AddToCartBannerWidget>
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 10.0),
                     decoration: BoxDecoration(
-                      color: AppColors.primaryTint,
+                      color: AppColors.primaryTintColor(context),
                       borderRadius: AppRadius.extraLarge,
                     ),
                     child: Text(
                       'view_cart'.tr(),
-                      style: const TextStyle(
-                        color: AppColors.primary,
-                        fontWeight: FontWeight.bold,
+                      style: TextStyle(
+                        color: AppColors.primaryColor(context),
+                        fontWeight: .bold,
                         fontSize: 14,
                       ),
                     ),

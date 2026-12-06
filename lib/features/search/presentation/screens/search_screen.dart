@@ -128,7 +128,7 @@ class _SearchScreenState extends State<SearchScreen> {
             onSubmitted: (value) => _performSearch(value),
           ),
           subtitleWidget: const SizedBox(),
-          backgroundColor: AppColors.neutralBackground,
+          backgroundColor: AppColors.neutralBackgroundCanvasColor(context),
           safeAreaBottom: false,
           body: BlocBuilder<SearchBloc, BaseState<SearchResultEntity>>(
             builder: (context, state) {
@@ -242,10 +242,10 @@ class _SearchScreenState extends State<SearchScreen> {
           Expanded(
             child: Text(
               countText,
-              style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.neutral900,
-                  ),
+              style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                fontWeight: FontWeight.bold,
+                color: AppColors.textBodyColor(context),
+              ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
@@ -265,7 +265,7 @@ class _SearchScreenState extends State<SearchScreen> {
       children: [
         const SizedBox(height: 8),
         // Recent Searches
-        _buildSectionHeader('recent_searches'.tr(), AppAssets.activityIcon, iconColor: AppColors.neutral),
+        _buildSectionHeader('recent_searches'.tr(), AppAssets.activityIcon, iconColor: AppColors.tertiaryColor(context)),
         const SizedBox(height: 12),
         Wrap(
           spacing: 10,
@@ -307,10 +307,9 @@ class _SearchScreenState extends State<SearchScreen> {
         const SizedBox(width: 8),
         Text(
           title,
-          style: const TextStyle(
-            color: AppColors.neutral,
-            fontWeight: FontWeight.bold,
-            fontSize: 16,
+          style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+            fontWeight: .bold,
+            color: AppColors.textBodyColor(context),
           ),
         ),
       ],
@@ -326,17 +325,17 @@ class _SearchScreenState extends State<SearchScreen> {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: AppColors.neutralBackgroundSurfaceColor(context),
           borderRadius: AppRadius.extraLarge,
           border: Border.all(
-            color: AppColors.neutralBorderStrong,
+            color: AppColors.neutralBorderDefaultColor(context),
           )
         ),
         child: Text(
           label,
-          style: const TextStyle(
-            color: AppColors.neutral900,
-            fontWeight: FontWeight.w600,
+          style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+            fontWeight: .bold,
+            color: AppColors.textBodyColor(context),
           ),
         ),
       ),

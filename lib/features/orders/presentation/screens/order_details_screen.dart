@@ -37,12 +37,12 @@ class OrderDetailsScreen extends StatelessWidget {
     return BlocProvider<OrdersBloc>.value(
       value: sl<OrdersBloc>()..add(GetOrderDetailsEvent(orderNumber)),
       child: Scaffold(
-        backgroundColor: AppColors.neutralBackground,
+        backgroundColor: AppColors.neutralBackgroundCanvasColor(context),
         body: BlocBuilder<OrdersBloc, OrdersState>(
           builder: (context, state) {
             if (state.getOrderDetailsStatus == RequestStatus.loading) {
-              return const Scaffold(
-                backgroundColor: Color(0xFFF9F6F2),
+              return Scaffold(
+                backgroundColor: AppColors.neutralBackgroundCanvasColor(context),
                 body: Center(
                   child: CircularProgressIndicator(color: AppColors.primary500),
                 ),
@@ -52,7 +52,7 @@ class OrderDetailsScreen extends StatelessWidget {
             if (state.getOrderDetailsStatus == RequestStatus.error ||
                 state.orderDetails == null) {
               return Scaffold(
-                backgroundColor: AppColors.neutralBackground,
+                backgroundColor: AppColors.neutralBackgroundCanvasColor(context),
                 appBar: AppBar(
                   backgroundColor: Colors.transparent,
                   elevation: 0,
@@ -70,10 +70,9 @@ class OrderDetailsScreen extends StatelessWidget {
                       const SizedBox(height: 12.0),
                       Text(
                         'failed_to_load_order_details'.tr(),
-                        style: const TextStyle(
-                          fontSize: 16.0,
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.neutral900,
+                        style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                          fontWeight: .bold,
+                          color: AppColors.textBodyColor(context),
                         ),
                       ),
                       const SizedBox(height: 16.0),
@@ -208,7 +207,7 @@ class _OrderDetailsContent extends StatelessWidget {
     final bool isCompletedOrder = order.isCompleted && !isCancelled;
 
     return Scaffold(
-      backgroundColor: AppColors.neutralBackground,
+      backgroundColor: AppColors.neutralBackgroundCanvasColor(context),
       body: Column(
         children: [
           // Red Curved Header (Fixed)
@@ -236,20 +235,19 @@ class _OrderDetailsContent extends StatelessWidget {
           ),
         ],
       ),
-      bottomNavigationBar: isCompletedOrder
-          ? AppBottomContainer(
-              child: CustomButton(
-                text: 'order_again_button'.tr(),
-                icon: SvgPicture.asset(
-                  AppAssets.refreshIcon,
-                  colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),
-                  width: 20.0,
-                  height: 20.0,
-                ),
-                onPressed: () => ReorderPreviewBottomSheet.show(context, order),
-              ),
-            )
-          : null,
+      bottomNavigationBar: isCompletedOrder ? AppBottomContainer(
+        backgroundColor: AppColors.neutralBackgroundSurfaceColor(context),
+        child: CustomButton(
+          text: 'order_again_button'.tr(),
+          icon: SvgPicture.asset(
+            AppAssets.refreshIcon,
+            colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),
+            width: 20.0,
+            height: 20.0,
+          ),
+          onPressed: () => ReorderPreviewBottomSheet.show(context, order),
+        ),
+      ) : null,
     );
   }
 }

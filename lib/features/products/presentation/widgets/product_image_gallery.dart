@@ -6,6 +6,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:spenza/core/services/share_service.dart';
 import 'package:spenza/core/shared/entities/product_entity.dart';
+import 'package:spenza/core/widgets/app_icon_container.dart';
 import 'package:spenza/injection_locator.dart';
 import 'package:spenza/core/utils/app_assets.dart';
 import 'package:spenza/core/utils/app_size.dart';
@@ -17,7 +18,6 @@ import 'package:spenza/core/themes/app_radius.dart';
 import 'package:spenza/core/utils/responsive_utils.dart';
 import 'package:spenza/core/widgets/app_back_button.dart';
 import 'package:spenza/core/widgets/app_icon_placeholder.dart';
-import 'package:spenza/core/widgets/circle_action_button.dart';
 import 'package:spenza/core/widgets/favorite_button.dart';
 import 'package:spenza/core/widgets/shimmer_placeholder.dart';
 
@@ -113,7 +113,7 @@ class _ProductImageGalleryState extends State<ProductImageGallery> {
             height: 400.0,
             width: double.infinity,
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: AppColors.containerBoxBackgroundColor(context),
               borderRadius: AppRadius.overMedium,
               boxShadow: [
                 BoxShadow(
@@ -149,9 +149,9 @@ class _ProductImageGalleryState extends State<ProductImageGallery> {
                   ),
                   // Top Edge Vignette
                   Positioned(
-                    top: 0,
-                    left: 0,
-                    right: 0,
+                    top: 0.0,
+                    left: 0.0,
+                    right: 0.0,
                     height: 80.0,
                     child: IgnorePointer(
                       child: Container(
@@ -176,30 +176,34 @@ class _ProductImageGalleryState extends State<ProductImageGallery> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        const AppBackButton(
-                          backgroundColor: Colors.white,
+                        AppBackButton(
+                          backgroundColor: AppColors.neutralBackgroundSurfaceColor(context),
                           withShadow: true,
                         )
                             .animate()
                             .fadeIn(duration: 650.ms, delay: 200.ms)
                             .scale(
-                              begin: const Offset(0.4, 0.4),
-                              duration: 750.ms,
-                              curve: Curves.easeOutBack,
-                            ),
+                          begin: const Offset(0.4, 0.4),
+                          duration: 750.ms,
+                          curve: Curves.easeOutBack,
+                        ),
                         Row(
                           children: [
-                            CircleActionButton(
+                            AppIconContainer(
                               iconPath: AppAssets.shareIcon,
-                              onTap: _shareProduct,
+                              isCircle: true,
+                              size: 44.0,
+                              iconColor: AppColors.textBodyColor(context),
+                              backgroundColor: AppColors.neutralBackgroundSurfaceColor(context),
+                              onPressed: _shareProduct,
                             )
                                 .animate()
                                 .fadeIn(duration: 650.ms, delay: 350.ms)
                                 .scale(
-                                  begin: const Offset(0.4, 0.4),
-                                  duration: 750.ms,
-                                  curve: Curves.easeOutBack,
-                                ),
+                              begin: const Offset(0.4, 0.4),
+                              duration: 750.ms,
+                              curve: Curves.easeOutBack,
+                            ),
                             const SizedBox(width: 12),
                             BlocBuilder<FavoritesBloc, BaseState<List<ProductEntity>>>(
                               builder: (context, state) {
@@ -215,10 +219,10 @@ class _ProductImageGalleryState extends State<ProductImageGallery> {
                                 .animate()
                                 .fadeIn(duration: 650.ms, delay: 500.ms)
                                 .scale(
-                                  begin: const Offset(0.4, 0.4),
-                                  duration: 750.ms,
-                                  curve: Curves.easeOutBack,
-                                ),
+                              begin: const Offset(0.4, 0.4),
+                              duration: 750.ms,
+                              curve: Curves.easeOutBack,
+                            ),
                           ],
                         ),
                       ],
@@ -260,7 +264,7 @@ class _ProductImageGalleryState extends State<ProductImageGallery> {
                       bottom: 16.0,
                       right: 16.0,
                       child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                        padding: const .symmetric(horizontal: 16, vertical: 8),
                         decoration: BoxDecoration(
                           color: AppColors.primary,
                           borderRadius: AppRadius.large,
@@ -291,10 +295,10 @@ class _ProductImageGalleryState extends State<ProductImageGallery> {
               .animate()
               .fadeIn(duration: 800.ms)
               .scale(
-                begin: const Offset(0.95, 0.95),
-                duration: 800.ms,
-                curve: Curves.easeOutCubic,
-              ),
+            begin: const Offset(0.95, 0.95),
+            duration: 800.ms,
+            curve: Curves.easeOutCubic,
+          ),
 
           const SizedBox(height: 16.0),
 
@@ -327,21 +331,19 @@ class _ProductImageGalleryState extends State<ProductImageGallery> {
                           color: isSelected ? AppColors.secondary : AppColors.fillColor,
                           width: isSelected ? 2.5 : 1.5,
                         ),
-                        boxShadow: isSelected
-                            ? [
-                                BoxShadow(
-                                  color: AppColors.secondary.withValues(alpha: 0.25),
-                                  blurRadius: 10,
-                                  offset: const Offset(0, 4),
-                                )
-                              ]
-                            : [
-                                BoxShadow(
-                                  color: Colors.black.withValues(alpha: 0.03),
-                                  blurRadius: 4,
-                                  offset: const Offset(0, 2),
-                                ),
-                              ],
+                        boxShadow: isSelected ? [
+                          BoxShadow(
+                            color: AppColors.secondary.withValues(alpha: 0.25),
+                            blurRadius: 10.0,
+                            offset: const Offset(0.0, 4.0),
+                          )
+                        ] : [
+                          BoxShadow(
+                            color: Colors.black.withValues(alpha: 0.03),
+                            blurRadius: 4.0,
+                            offset: const Offset(0.0, 2.0),
+                          ),
+                        ],
                       ),
                       child: Stack(
                         alignment: Alignment.center,
@@ -368,10 +370,10 @@ class _ProductImageGalleryState extends State<ProductImageGallery> {
                     .animate()
                     .fadeIn(delay: (350 + index * 120).ms, duration: 700.ms)
                     .scale(
-                      begin: const Offset(0.5, 0.5),
-                      duration: 700.ms,
-                      curve: Curves.easeOutBack,
-                    );
+                  begin: const Offset(0.5, 0.5),
+                  duration: 700.ms,
+                  curve: Curves.easeOutBack,
+                );
               },
             ),
           ),
@@ -390,12 +392,12 @@ class _ProductImageGalleryState extends State<ProductImageGallery> {
           height: 340.0,
           width: double.infinity,
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: AppColors.containerBoxBackgroundColor(context),
             boxShadow: [
               BoxShadow(
                 color: Colors.black.withValues(alpha: 0.04),
-                blurRadius: 20,
-                offset: const Offset(0, 10),
+                blurRadius: 20.0,
+                offset: const Offset(0.0, 10.0),
               ),
             ],
           ),
@@ -426,9 +428,9 @@ class _ProductImageGalleryState extends State<ProductImageGallery> {
                   ),
                   // Top Edge Shading / Vignette Overlay
                   Positioned(
-                    top: 0,
-                    left: 0,
-                    right: 0,
+                    top: 0.0,
+                    left: 0.0,
+                    right: 0.0,
                     height: context.height * 0.15,
                     child: IgnorePointer(
                       child: Container(
@@ -451,35 +453,39 @@ class _ProductImageGalleryState extends State<ProductImageGallery> {
               // Controls (Back, Share, Favorite)
               Positioned(
                 top: context.screenPadding.top + 16,
-                left: 16,
-                right: 16,
+                left: 16.0,
+                right: 16.0,
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const AppBackButton(
-                      backgroundColor: Colors.white,
+                    AppBackButton(
                       withShadow: true,
+                      backgroundColor: AppColors.neutralBackgroundSurfaceColor(context),
                     )
                         .animate()
                         .fadeIn(duration: 650.ms, delay: 200.ms)
                         .scale(
-                          begin: const Offset(0.4, 0.4),
-                          duration: 750.ms,
-                          curve: Curves.easeOutBack,
-                        ),
+                      begin: const Offset(0.4, 0.4),
+                      duration: 750.ms,
+                      curve: Curves.easeOutBack,
+                    ),
                     Row(
                       children: [
-                        CircleActionButton(
+                        AppIconContainer(
                           iconPath: AppAssets.shareIcon,
-                          onTap: _shareProduct,
+                          onPressed: _shareProduct,
+                          isCircle: true,
+                          size: 44.0,
+                          iconColor: AppColors.textBodyColor(context),
+                          backgroundColor: AppColors.neutralBackgroundSurfaceColor(context),
                         )
                             .animate()
                             .fadeIn(duration: 650.ms, delay: 350.ms)
                             .scale(
-                              begin: const Offset(0.4, 0.4),
-                              duration: 750.ms,
-                              curve: Curves.easeOutBack,
-                            ),
+                          begin: const Offset(0.4, 0.4),
+                          duration: 750.ms,
+                          curve: Curves.easeOutBack,
+                        ),
                         const SizedBox(width: 12),
                         BlocBuilder<FavoritesBloc, BaseState<List<ProductEntity>>>(
                           builder: (context, state) {
@@ -489,16 +495,18 @@ class _ProductImageGalleryState extends State<ProductImageGallery> {
                               onFavoriteChanged: (isFav) {
                                 context.read<FavoritesBloc>().add(ToggleFavoriteEvent(widget.product));
                               },
+                              size: 44.0,
+                              iconSize: 22.0,
                             );
                           },
                         )
                             .animate()
                             .fadeIn(duration: 650.ms, delay: 500.ms)
                             .scale(
-                              begin: const Offset(0.4, 0.4),
-                              duration: 750.ms,
-                              curve: Curves.easeOutBack,
-                            ),
+                          begin: const Offset(0.4, 0.4),
+                          duration: 750.ms,
+                          curve: Curves.easeOutBack,
+                        ),
                       ],
                     ),
                   ],
@@ -573,17 +581,17 @@ class _ProductImageGalleryState extends State<ProductImageGallery> {
             .animate()
             .fadeIn(duration: 800.ms)
             .scale(
-              begin: const Offset(0.95, 0.95),
-              duration: 800.ms,
-              curve: Curves.easeOutCubic,
-            ),
+          begin: const Offset(0.95, 0.95),
+          duration: 800.ms,
+          curve: Curves.easeOutCubic,
+        ),
 
         // Overlapping Details Card with Top Corners Radius overlaying above the image
         Transform.translate(
           offset: const Offset(0.0, -28.0),
           child: Container(
-            decoration: const BoxDecoration(
-              color: AppColors.neutralBackground,
+            decoration: BoxDecoration(
+              color: AppColors.neutralBackgroundCanvasColor(context),
               borderRadius: BorderRadius.vertical(
                 top: Radius.circular(28.0),
               ),
@@ -615,27 +623,27 @@ class _ProductImageGalleryState extends State<ProductImageGallery> {
                             width: 60.0,
                             height: 60.0,
                             decoration: BoxDecoration(
-                              color: isSelected ? AppColors.secondary.withValues(alpha: 0.1) : Colors.white,
+                              color: isSelected ? AppColors.secondaryTintColor(context) : AppColors.neutralBackgroundSurfaceColor(context),
                               borderRadius: AppRadius.large,
-                              border: Border.all(
-                                color: isSelected ? AppColors.secondary : AppColors.fillColor,
-                                width: isSelected ? 2.5 : 1.5,
-                              ),
+                              border: isSelected ? Border.all(
+                                color: AppColors.secondaryColor(context),
+                                width: 1.0,
+                              ) : null,
                               boxShadow: isSelected
                                   ? [
-                                      BoxShadow(
-                                        color: AppColors.secondary.withValues(alpha: 0.25),
-                                        blurRadius: 10,
-                                        offset: const Offset(0, 4),
-                                      )
-                                    ]
+                                BoxShadow(
+                                  color: AppColors.secondary.withValues(alpha: 0.25),
+                                  blurRadius: 10,
+                                  offset: const Offset(0, 4),
+                                )
+                              ]
                                   : [
-                                      BoxShadow(
-                                        color: Colors.black.withValues(alpha: 0.03),
-                                        blurRadius: 4,
-                                        offset: const Offset(0, 2),
-                                      ),
-                                    ],
+                                BoxShadow(
+                                  color: Colors.black.withValues(alpha: 0.03),
+                                  blurRadius: 4,
+                                  offset: const Offset(0, 2),
+                                ),
+                              ],
                             ),
                             child: Stack(
                               alignment: Alignment.center,
@@ -662,10 +670,10 @@ class _ProductImageGalleryState extends State<ProductImageGallery> {
                           .animate()
                           .fadeIn(delay: (350 + index * 120).ms, duration: 700.ms)
                           .scale(
-                            begin: const Offset(0.5, 0.5),
-                            duration: 700.ms,
-                            curve: Curves.easeOutBack,
-                          );
+                        begin: const Offset(0.5, 0.5),
+                        duration: 700.ms,
+                        curve: Curves.easeOutBack,
+                      );
                     },
                   ),
                 ),
@@ -696,33 +704,43 @@ class _ProductImageGalleryState extends State<ProductImageGallery> {
       ) : const AppIconPlaceholder(size: 150);
     } else if (item.type == GalleryItemType.video) {
       return Container(
-        color: AppColors.neutral200,
+        color: AppColors.containerBoxBackgroundColor(context),
         child: Center(
           child: Column(
-            mainAxisSize: MainAxisSize.min,
+            mainAxisSize: .min,
             children: [
-              const Icon(Icons.play_circle_outline_rounded, size: 80, color: AppColors.secondary)
+              Icon(Icons.play_circle_outline_rounded, size: 80.0, color: AppColors.secondaryColor(context))
                   .animate(onPlay: (controller) => controller.repeat(reverse: true))
                   .scaleXY(begin: 1.0, end: 1.1, duration: 1500.ms, curve: Curves.easeInOut),
-              const SizedBox(height: 12),
-              Text('play_video'.tr(), style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.secondary)),
+              const SizedBox(height: 12.0),
+              Text(
+                'play_video'.tr(),
+                style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                  color: AppColors.secondaryColor(context),
+                ),
+              ),
             ],
           ),
         ),
       );
     } else {
       return Container(
-        color: AppColors.neutral200,
+        color: AppColors.containerBoxBackgroundColor(context),
         child: Center(
           child: Column(
-            mainAxisSize: MainAxisSize.min,
+            mainAxisSize: .min,
             children: [
-              const Icon(Icons.view_in_ar_rounded, size: 80, color: AppColors.secondary)
+              Icon(Icons.view_in_ar_rounded, size: 80.0, color: AppColors.secondaryColor(context))
                   .animate(onPlay: (controller) => controller.repeat(reverse: true))
                   .scaleXY(begin: 1.0, end: 1.1, duration: 1500.ms, curve: Curves.easeInOut)
                   .shimmer(delay: 1000.ms, duration: 2000.ms),
-              const SizedBox(height: 12),
-              Text('view_3d'.tr(), style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.secondary)),
+              const SizedBox(height: 12.0),
+              Text(
+                'view_3d'.tr(),
+                style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                  color: AppColors.secondaryColor(context),
+                ),
+              ),
             ],
           ),
         ),
@@ -745,8 +763,8 @@ class _ProductImageGalleryState extends State<ProductImageGallery> {
     }
     return Icon(
       iconData,
-      color: isSelected ? AppColors.secondary : AppColors.neutral,
-      size: 32,
+      color: isSelected ? AppColors.secondaryColor(context) : AppColors.textBodyColor(context),
+      size: 32.0,
     ).animate(target: isSelected ? 1 : 0).scaleXY(begin: 1.0, end: 1.15, duration: 300.ms, curve: Curves.easeOutBack);
   }
 }

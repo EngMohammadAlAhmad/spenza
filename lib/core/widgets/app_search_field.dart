@@ -83,12 +83,12 @@ class _AppSearchFieldState extends State<AppSearchField> {
           ),
         ),
       ),
-      suffixIcon: widget.onSubmitted != null
+      /*suffixIcon: widget.onSubmitted != null
           ? IconButton(
               icon: Icon(Icons.search, color: AppColors.secondaryTextColor(context)),
               onPressed: _triggerSearch,
             )
-          : null,
+          : null,*/
       hintText: widget.hintText ?? 'search_placeholder'.tr(),
       onChanged: widget.onChanged,
       horizontalContentPadding: 16.0,

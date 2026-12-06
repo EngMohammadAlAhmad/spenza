@@ -42,7 +42,7 @@ class OrderDetailsStepperCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 20.0),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.neutralBackgroundSurfaceColor(context),
         borderRadius: AppRadius.upMedium,
         boxShadow: [
           BoxShadow(
@@ -57,7 +57,7 @@ class OrderDetailsStepperCard extends StatelessWidget {
           final totalWidth = constraints.maxWidth;
           final stepCount = stages.length;
           final slotWidth = totalWidth / stepCount;
-          final halfSlotWidth = slotWidth / 2;
+          final halfSlotWidth = slotWidth / 2.0;
 
           return Column(
             mainAxisSize: MainAxisSize.min,
@@ -67,21 +67,18 @@ class OrderDetailsStepperCard extends StatelessWidget {
               if (_isCancelled) ...[
                 Text(
                   'order_cancelled_title'.tr(),
-                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        fontWeight: FontWeight.w800,
-                        color: AppColors.neutral900,
-                        fontSize: 20.0,
-                      ),
+                  style: Theme.of(context).textTheme.titleLarge!.copyWith(
+                    fontWeight: .w800,
+                    color: AppColors.textBodyColor(context),
+                  ),
                 ),
                 const SizedBox(height: 4.0),
                 Text(
                   tracking?.message.isNotEmpty == true
                       ? tracking!.message
                       : 'order_cancelled_desc'.tr(),
-                  style: const TextStyle(
-                    fontSize: 13.0,
-                    color: AppColors.textSecondary,
-                    height: 1.4,
+                  style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                    color: AppColors.tertiaryColor(context),
                   ),
                 ),
                 const SizedBox(height: 20.0),
@@ -119,7 +116,7 @@ class OrderDetailsStepperCard extends StatelessWidget {
                         final stage = entry.value;
                         return Expanded(
                           child: Center(
-                            child: _buildStepNode(stage)
+                            child: _buildStepNode(context, stage)
                                 .animate(delay: (250 + index * 320).ms)
                                 .fadeIn(duration: 400.ms)
                                 .scale(
@@ -148,13 +145,13 @@ class OrderDetailsStepperCard extends StatelessWidget {
 
                   Color titleColor;
                   if (isCancelledStage) {
-                    titleColor = const Color(0xFFDC2626);
+                    titleColor = AppColors.error;
                   } else if (stage.isCurrent) {
-                    titleColor = const Color(0xFFC74436);
+                    titleColor = AppColors.primaryColor(context);
                   } else if (stage.isReached) {
-                    titleColor = AppColors.neutral900;
+                    titleColor = AppColors.textPrimaryColor(context);
                   } else {
-                    titleColor = AppColors.textSecondary;
+                    titleColor = AppColors.textPrimaryColor(context);
                   }
 
                   return Expanded(
@@ -163,11 +160,10 @@ class OrderDetailsStepperCard extends StatelessWidget {
                       children: [
                         Text(
                           stage.title,
-                          style: TextStyle(
-                            fontSize: 13.0,
+                          style: Theme.of(context).textTheme.bodySmall!.copyWith(
                             fontWeight: stage.isCurrent || stage.isReached || isCancelledStage
-                                ? FontWeight.bold
-                                : FontWeight.w600,
+                                ? .w800
+                                : .bold,
                             color: titleColor,
                           ),
                           textAlign: TextAlign.center,
@@ -178,12 +174,11 @@ class OrderDetailsStepperCard extends StatelessWidget {
                           const SizedBox(height: 3.0),
                           Text(
                             stage.description,
-                            style: const TextStyle(
-                              fontSize: 11.0,
-                              color: AppColors.textSecondary,
+                            style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                              color: AppColors.tertiaryColor(context),
                             ),
                             textAlign: TextAlign.center,
-                            maxLines: 2,
+                            maxLines: 3,
                             overflow: TextOverflow.ellipsis,
                           ),
                         ],
@@ -205,18 +200,15 @@ class OrderDetailsStepperCard extends StatelessWidget {
                   width: double.infinity,
                   padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 14.0),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFFFF0F0),
-                    borderRadius: BorderRadius.circular(16.0),
-                    border: Border.all(
-                      color: const Color(0xFFFEE2E2),
-                      width: 1.0,
-                    ),
+                    color: AppColors.alert.withValues(alpha: 0.1) ,
+                    borderRadius: AppRadius.overMedium,
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Row(
+                        spacing: 10.0,
                         children: [
                           Container(
                             width: 22.0,
@@ -224,7 +216,7 @@ class OrderDetailsStepperCard extends StatelessWidget {
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
                               border: Border.all(
-                                color: const Color(0xFFDC2626),
+                                color: AppColors.error,
                                 width: 1.5,
                               ),
                             ),
@@ -232,17 +224,15 @@ class OrderDetailsStepperCard extends StatelessWidget {
                             child: const Icon(
                               Icons.close_rounded,
                               size: 14.0,
-                              color: Color(0xFFDC2626),
+                              color: AppColors.error,
                             ),
                           ),
-                          const SizedBox(width: 8.0),
                           Expanded(
                             child: Text(
                               _getRejectionReasonTitle(),
-                              style: const TextStyle(
-                                fontSize: 14.0,
-                                fontWeight: FontWeight.bold,
-                                color: Color(0xFFDC2626),
+                              style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                                fontWeight: .bold,
+                                color: AppColors.error,
                               ),
                             ),
                           ),
@@ -283,14 +273,14 @@ class OrderDetailsStepperCard extends StatelessWidget {
       final isRtl = Directionality.of(context) == TextDirection.rtl;
       return Container(
         height: 8.0,
-        decoration: const BoxDecoration(
-          color: Color(0xFFC74436),
+        decoration: BoxDecoration(
+          color: AppColors.primaryColor(context),
         ),
         child: Image.asset(
           AppAssets.stripes,
           repeat: ImageRepeat.repeat,
           fit: BoxFit.cover,
-          opacity: const AlwaysStoppedAnimation(0.35),
+          opacity: const AlwaysStoppedAnimation(0.9),
         ),
       ).animate(delay: (250 + index * 320 + 140).ms).fadeIn(duration: 250.ms).scaleX(
             begin: 0.0,
@@ -302,24 +292,24 @@ class OrderDetailsStepperCard extends StatelessWidget {
     } else {
       return Container(
         height: 8.0,
-        color: const Color(0xFFEFECE8),
+        color: AppColors.neutralBorderDefaultColor(context),
       );
     }
   }
 
-  Widget _buildStepNode(OrderTrackingStageEntity stage) {
+  Widget _buildStepNode(BuildContext context, OrderTrackingStageEntity stage) {
     if (stage.key == 'cancelled' || stage.isCurrent) {
       final isCancelledNode = stage.key == 'cancelled';
       return _ActivePulseNode(
         stageKey: stage.key,
-        color: isCancelledNode ? const Color(0xFFDC2626) : const Color(0xFFC74436),
+        color: isCancelledNode ? AppColors.error : AppColors.primaryColor(context),
       );
     } else if (stage.isReached) {
       return Container(
         width: 30.0,
         height: 30.0,
-        decoration: const BoxDecoration(
-          color: Color(0xFFC74436),
+        decoration: BoxDecoration(
+          color: AppColors.primaryBold,
           shape: BoxShape.circle,
         ),
         alignment: Alignment.center,
@@ -334,11 +324,11 @@ class OrderDetailsStepperCard extends StatelessWidget {
         width: 30.0,
         height: 30.0,
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: AppColors.neutralBackgroundSurfaceColor(context),
           shape: BoxShape.circle,
           border: Border.all(
-            color: const Color(0xFFE2DDD8),
-            width: 2.0,
+            color: AppColors.neutralBorderStrongColor(context),
+            width: 1.5,
           ),
         ),
         alignment: Alignment.center,

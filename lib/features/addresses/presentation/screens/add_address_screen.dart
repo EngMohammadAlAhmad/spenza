@@ -11,6 +11,7 @@ import 'package:spenza/core/themes/app_radius.dart';
 import 'package:spenza/core/utils/app_assets.dart';
 import 'package:spenza/core/utils/responsive_utils.dart';
 import 'package:spenza/core/widgets/app_bottom_container.dart';
+import 'package:spenza/core/widgets/app_icon_container.dart';
 import 'package:spenza/core/widgets/app_scaffold.dart';
 import 'package:spenza/core/widgets/custom_button.dart';
 import 'package:spenza/core/widgets/custom_text_field.dart';
@@ -205,6 +206,7 @@ class _AddAddressViewState extends State<_AddAddressView> {
       ],
       child: AppScaffold(
         title: isEditing ? 'edit_address'.tr() : 'new_address'.tr(),
+        backgroundColor: AppColors.neutralBackgroundCanvasColor(context),
         body: Column(
           children: [
             // Form Scrollable Body
@@ -250,10 +252,9 @@ class _AddAddressViewState extends State<_AddAddressView> {
                         // 1. Address Type Selector
                         Text(
                           'address_type'.tr(),
-                          style: const TextStyle(
-                            fontSize: 15.0,
-                            fontWeight: FontWeight.bold,
-                            color: AppColors.neutral900,
+                          style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                            fontWeight: .bold,
+                            color: AppColors.textBodyColor(context),
                           ),
                         ),
                         const SizedBox(height: 10.0),
@@ -291,19 +292,17 @@ class _AddAddressViewState extends State<_AddAddressView> {
                                 children: [
                                   Text(
                                     'governorate'.tr(),
-                                    style: const TextStyle(
-                                      fontSize: 15.0,
-                                      fontWeight: FontWeight.bold,
-                                      color: AppColors.neutral900,
+                                    style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                                      fontWeight: .bold,
+                                      color: AppColors.textBodyColor(context),
                                     ),
                                   ),
                                   const SizedBox(height: 8.0),
                                   Container(
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 14.0),
-                                    height: 48,
+                                    padding: const EdgeInsets.symmetric(horizontal: 14.0),
+                                    height: 48.0,
                                     decoration: BoxDecoration(
-                                      color: Colors.white,
+                                      color: AppColors.neutralBackgroundSurfaceColor(context),
                                       borderRadius: AppRadius.overMedium,
                                     ),
                                     child: isLoadingLocations
@@ -318,9 +317,8 @@ class _AddAddressViewState extends State<_AddAddressView> {
                                               isExpanded: true,
                                               hint: Text(
                                                 'select_governorate'.tr(),
-                                                style: const TextStyle(
-                                                  fontSize: 14.0,
-                                                  color: AppColors.neutral,
+                                                style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                                                  color: AppColors.textBodyColor(context),
                                                 ),
                                               ),
                                               icon: const Icon(
@@ -332,10 +330,8 @@ class _AddAddressViewState extends State<_AddAddressView> {
                                                   value: gov,
                                                   child: Text(
                                                     gov.name,
-                                                    style: const TextStyle(
-                                                      fontSize: 14.0,
-                                                      fontWeight: FontWeight.w500,
-                                                      color: AppColors.neutral900,
+                                                    style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                                                      color: AppColors.textBodyColor(context),
                                                     ),
                                                   ),
                                                 );
@@ -365,19 +361,17 @@ class _AddAddressViewState extends State<_AddAddressView> {
                                 children: [
                                   Text(
                                     'area'.tr(),
-                                    style: const TextStyle(
-                                      fontSize: 15.0,
-                                      fontWeight: FontWeight.bold,
-                                      color: AppColors.neutral900,
+                                    style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                                      fontWeight: .bold,
+                                      color: AppColors.textBodyColor(context),
                                     ),
                                   ),
                                   const SizedBox(height: 8.0),
                                   Container(
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 14.0),
-                                    height: 48,
+                                    padding: const EdgeInsets.symmetric(horizontal: 14.0),
+                                    height: 48.0,
                                     decoration: BoxDecoration(
-                                      color: Colors.white,
+                                      color: AppColors.neutralBackgroundSurfaceColor(context),
                                       borderRadius: AppRadius.overMedium,
                                     ),
                                     child: isLoadingLocations
@@ -392,9 +386,8 @@ class _AddAddressViewState extends State<_AddAddressView> {
                                               isExpanded: true,
                                               hint: Text(
                                                 'select_area'.tr(),
-                                                style: const TextStyle(
-                                                  fontSize: 14.0,
-                                                  color: AppColors.neutral,
+                                                style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                                                  color: AppColors.textBodyColor(context),
                                                 ),
                                               ),
                                               icon: const Icon(
@@ -407,10 +400,8 @@ class _AddAddressViewState extends State<_AddAddressView> {
                                                   value: city,
                                                   child: Text(
                                                     city.name,
-                                                    style: const TextStyle(
-                                                      fontSize: 14.0,
-                                                      fontWeight: FontWeight.w500,
-                                                      color: AppColors.neutral900,
+                                                    style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                                                      color: AppColors.textBodyColor(context),
                                                     ),
                                                   ),
                                                 );
@@ -435,17 +426,17 @@ class _AddAddressViewState extends State<_AddAddressView> {
                         // 3. Address Details Fields (Street, Building, Floor)
                         Text(
                           'address_details'.tr(),
-                          style: const TextStyle(
-                            fontSize: 15.0,
-                            fontWeight: FontWeight.bold,
-                            color: AppColors.neutral900,
+                          style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                            fontWeight: .bold,
+                            color: AppColors.textBodyColor(context),
                           ),
                         ),
                         const SizedBox(height: 8.0),
                         CustomTextField(
                           controller: _streetController,
                           hintText: 'street_example'.tr(),
-                          fillColor: Colors.white,
+                          fillColor: AppColors.neutralBackgroundSurfaceColor(context),
+                          borderColor: AppColors.neutralBorderDefaultColor(context),
                           validator: (val) {
                             if (val == null || val.trim().isEmpty) {
                               return 'street_validation'.tr();
@@ -460,7 +451,8 @@ class _AddAddressViewState extends State<_AddAddressView> {
                               child: CustomTextField(
                                 controller: _buildingController,
                                 hintText: 'building_example'.tr(),
-                                fillColor: Colors.white,
+                                fillColor: AppColors.neutralBackgroundSurfaceColor(context),
+                                borderColor: AppColors.neutralBorderDefaultColor(context),
                               ),
                             ),
                             const SizedBox(width: 12.0),
@@ -468,7 +460,8 @@ class _AddAddressViewState extends State<_AddAddressView> {
                               child: CustomTextField(
                                 controller: _floorController,
                                 hintText: 'floor_example'.tr(),
-                                fillColor: Colors.white,
+                                fillColor: AppColors.neutralBackgroundSurfaceColor(context),
+                                borderColor: AppColors.neutralBorderDefaultColor(context),
                               ),
                             ),
                           ],
@@ -476,9 +469,8 @@ class _AddAddressViewState extends State<_AddAddressView> {
                         const SizedBox(height: 4.0),
                         Text(
                           'address_helper_text'.tr(),
-                          style: const TextStyle(
-                            fontSize: 12.0,
-                            color: AppColors.neutral,
+                          style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                            color: AppColors.tertiaryColor(context),
                           ),
                         ),
                       ],
@@ -492,10 +484,9 @@ class _AddAddressViewState extends State<_AddAddressView> {
                         // 4. Delivery Phone Field
                         Text(
                           'delivery_phone_number'.tr(),
-                          style: const TextStyle(
-                            fontSize: 15.0,
-                            fontWeight: FontWeight.bold,
-                            color: AppColors.neutral900,
+                          style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                            fontWeight: .bold,
+                            color: AppColors.textBodyColor(context),
                           ),
                         ),
                         const SizedBox(height: 8.0),
@@ -504,8 +495,8 @@ class _AddAddressViewState extends State<_AddAddressView> {
                           child: CustomTextField(
                             controller: _phoneController,
                             style: Theme.of(context).textTheme.bodyLarge!.copyWith(
-                                  color: AppColors.neutral900,
-                                ),
+                              color: AppColors.neutral900,
+                            ),
                             inputFormatters: [
                               FilteringTextInputFormatter.digitsOnly,
                               _PhoneInputFormatter(),
@@ -518,30 +509,25 @@ class _AddAddressViewState extends State<_AddAddressView> {
                                 const SizedBox(width: 8.0),
                                 Text(
                                   '+963',
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .bodyMedium!
-                                      .copyWith(
-                                        color: AppColors.neutral700,
-                                        fontWeight: FontWeight.bold,
-                                      ),
+                                  style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                                    color: AppColors.tertiaryColor(context),
+                                    fontWeight: .bold,
+                                  ),
                                 ),
                                 SizedBox(
                                   width: 25.0,
                                   height: 24.0,
                                   child: VerticalDivider(
-                                    color: AppColors.primaryLight
-                                        .withValues(alpha: 0.5),
+                                    color: AppColors.primaryLight.withValues(alpha: 0.5),
                                   ),
                                 ),
                               ],
                             ),
                             textDirection: TextDirection.ltr,
                             forPhone: true,
-                            borderColor: AppColors.primaryLight
-                                .withValues(alpha: 0.5),
+                            borderColor: AppColors.neutralBorderDefaultColor(context),
                             hintText: '9xx xxx xxx',
-                            fillColor: Colors.white,
+                            fillColor: AppColors.neutralBackgroundSurfaceColor(context),
                             validator: (val) {
                               if (val == null || val.trim().isEmpty) {
                                 return 'phone_validation'.tr();
@@ -563,20 +549,19 @@ class _AddAddressViewState extends State<_AddAddressView> {
                             vertical: 12.0,
                           ),
                           decoration: BoxDecoration(
-                            color: Colors.white,
+                            color: AppColors.neutralBackgroundSurfaceColor(context),
                             borderRadius: AppRadius.upMedium,
                           ),
                           child: Row(
                             children: [
-                              SvgPicture.asset(AppAssets.homeIcon2),
+                              AppIconContainer(
+                                iconPath: AppAssets.homeIcon2,
+                              ),
                               const SizedBox(width: 10.0),
                               Expanded(
                                 child: Text(
                                   'set_as_default_checkbox'.tr(),
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .bodyLarge!
-                                      .copyWith(
+                                  style: Theme.of(context).textTheme.bodyLarge!.copyWith(
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
@@ -584,6 +569,7 @@ class _AddAddressViewState extends State<_AddAddressView> {
                               CupertinoSwitch(
                                 value: _isDefault,
                                 activeTrackColor: AppColors.primary500,
+                                thumbColor: AppColors.neutralBackgroundColor(context),
                                 onChanged: (val) {
                                   setState(() => _isDefault = val);
                                 },
@@ -599,42 +585,34 @@ class _AddAddressViewState extends State<_AddAddressView> {
                           Container(
                             padding: const EdgeInsets.all(16.0),
                             decoration: BoxDecoration(
-                              color: const Color(0xFFE8F5E9),
+                              color: AppColors.successBackground,
                               borderRadius: AppRadius.upMedium,
-                              border: Border.all(
-                                color: const Color(0xFFC8E6C9),
-                                width: 1.0,
-                              ),
                             ),
                             child: Row(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 const Icon(
-                                  Icons.check_circle_rounded,
-                                  color: Color(0xFF2E7D32),
+                                  Icons.check_circle_outlined,
+                                  color: AppColors.successForeground,
                                   size: 22.0,
                                 ),
                                 const SizedBox(width: 12.0),
                                 Expanded(
                                   child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
+                                    crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
                                       Text(
                                         'we_deliver_to'.tr(args: [_selectedGovernorate!.name, _selectedCity!.name]),
-                                        style: const TextStyle(
-                                          fontSize: 15.0,
-                                          fontWeight: FontWeight.bold,
-                                          color: Color(0xFF1B5E20),
+                                        style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                                          color: AppColors.successForeground,
+                                          fontWeight: .bold,
                                         ),
                                       ),
                                       const SizedBox(height: 4.0),
                                       Text(
                                         'delivery_info_text'.tr(args: ['${_selectedCity!.deliveryPrice}']),
-                                        style: const TextStyle(
-                                          fontSize: 13.0,
-                                          color: Color(0xFF2E7D32),
-                                          height: 1.3,
+                                        style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                                          color: AppColors.textBodyColor(context),
                                         ),
                                       ),
                                     ],
@@ -697,6 +675,7 @@ class _AddAddressViewState extends State<_AddAddressView> {
                     ? state.updateAddressStatus == RequestStatus.loading
                     : state.addAddressStatus == RequestStatus.loading;
                 return AppBottomContainer(
+                  backgroundColor: AppColors.neutralBackgroundSurfaceColor(context),
                   child: CustomButton(
                     text: isEditing ? 'edit_address'.tr() : 'save_address'.tr(),
                     height: 48.0,
@@ -733,12 +712,12 @@ class _TypeChip extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 10.0, horizontal: 16.0),
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.neutralBackgroundInverse : Colors.white,
+          color: isSelected ? AppColors.textPrimaryColor(context) : AppColors.neutralBackgroundSurfaceColor(context),
           borderRadius: AppRadius.extra4Large,
           border: Border.all(
             color: isSelected
                 ? Colors.transparent
-                : AppColors.neutralBorderDefault,
+                : AppColors.neutralBorderDefaultColor(context),
             width: 1.0,
           ),
         ),
@@ -747,7 +726,7 @@ class _TypeChip extends StatelessWidget {
           style: TextStyle(
             fontSize: 14.0,
             fontWeight: FontWeight.bold,
-            color: isSelected ? Colors.white : AppColors.neutral900,
+            color: isSelected ? AppColors.neutralBackgroundColor(context) : AppColors.textBodyColor(context),
           ),
         ),
       ),

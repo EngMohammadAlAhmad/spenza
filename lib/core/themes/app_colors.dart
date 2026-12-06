@@ -19,6 +19,7 @@ class AppColors {
   static const Color neutralBackgroundCanvasDark = Color(0xFF151414);
 
   static const Color neutralBorderStrong = Color(0xFFDDD8D2);
+  static const Color neutralBorderStrongDark = Color(0xFF45423F);
   static const Color neutral700 = Color(0xFF555555);
   static const Color neutral900 = Color(0xFF444444);
 
@@ -64,6 +65,8 @@ class AppColors {
   static const Color successLight = Color(0xFF10B981);
   static const Color successDark = Color(0xFF34D399);
   static const Color successForeground = Color(0xFF0F5C3B);
+  static const Color successBackground = Color(0x1A1FC16B);
+  static const Color successBackgroundDark = Color(0x1A1FC16B);
 
   // Warning
   static const Color warningLight = Color(0xFFF59E0B);
@@ -82,6 +85,7 @@ class AppColors {
   static const Color borderDark = Color(0xFF383634);
 
   // Disabled
+  static const Color disabledText = Color(0xFF66625F);
   static const Color disabledLight = Color(0xFFCBD5E1);
   static const Color disabledDark = Color(0xFF475569);
 
@@ -136,6 +140,9 @@ class AppColors {
 
   static Color neutralBackgroundColor(BuildContext context) {
     return isDarkMode(context) ? neutralBackgroundDark : neutralBackground;
+  }
+  static Color neutralBorderStrongColor(BuildContext context) {
+    return isDarkMode(context) ? neutralBorderStrongDark : neutralBorderStrong;
   }
   static Color neutralBorderDefaultColor(BuildContext context) {
     return isDarkMode(context) ? neutralBackgroundDark : neutralBorderDefault;
@@ -209,8 +216,16 @@ class AppColors {
     return isDarkMode(context) ? successDark : successLight;
   }
 
+  static Color successForegroundColor(BuildContext context) {
+    return isDarkMode(context) ? successDark : successForeground;
+  }
+
+  static Color successBackgroundColor(BuildContext context) {
+    return isDarkMode(context) ? successBackgroundDark : successBackground;
+  }
+
   static Color getWarningColor(BuildContext context) {
-    return isDarkMode(context) ? warningDark : warningLight;
+    return isDarkMode(context) ? warningAlert : warningLight;
   }
 
   static Color dragHandleColor(BuildContext context) {

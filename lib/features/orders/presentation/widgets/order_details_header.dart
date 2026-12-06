@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:spenza/core/themes/app_colors.dart';
 import 'package:spenza/core/themes/app_radius.dart';
 import 'package:spenza/core/utils/app_assets.dart';
 import 'package:spenza/core/utils/app_size.dart';
@@ -59,7 +60,7 @@ class OrderDetailsHeader extends StatelessWidget {
             width: 52.0,
             height: 52.0,
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: AppColors.neutralBackgroundSurfaceColor(context),
               borderRadius: AppRadius.overMedium,
               boxShadow: [
                 BoxShadow(

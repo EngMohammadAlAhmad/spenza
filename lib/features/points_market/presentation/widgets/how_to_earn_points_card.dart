@@ -1,10 +1,10 @@
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:spenza/core/themes/app_colors.dart';
 import 'package:spenza/core/themes/app_radius.dart';
 import 'package:spenza/core/utils/app_assets.dart';
+import 'package:spenza/core/widgets/app_icon_container.dart';
 
 class HowToEarnPointsCard extends StatelessWidget {
   const HowToEarnPointsCard({super.key});
@@ -17,7 +17,7 @@ class HowToEarnPointsCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(18.0),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.neutralBackgroundSurfaceColor(context),
         borderRadius: AppRadius.largePlus,
         boxShadow: [
           BoxShadow(
@@ -50,8 +50,9 @@ class HowToEarnPointsCard extends StatelessWidget {
                 flex: 3,
                 child: _buildStepItem(
                   context,
-                  iconPath: AppAssets.productsIconBig,
+                  iconPath: AppAssets.cartIcon,
                   label: 'step_place_order'.tr(),
+                  applyIconColor: true,
                 )
                     .animate()
                     .fadeIn(delay: 200.ms, duration: 450.ms)
@@ -65,6 +66,7 @@ class HowToEarnPointsCard extends StatelessWidget {
               // Divider line 1
               Expanded(
                 child: _buildDivider(
+                  context,
                   delayMs: 550,
                   isRtl: isRtl,
                 ),
@@ -75,8 +77,9 @@ class HowToEarnPointsCard extends StatelessWidget {
                 flex: 3,
                 child: _buildStepItem(
                   context,
-                  iconPath: AppAssets.orderArrivedIcon,
+                  iconPath: AppAssets.packageCheckIcon,
                   label: 'step_order_arrives'.tr(),
+                  applyIconColor: true,
                 )
                     .animate()
                     .fadeIn(delay: 900.ms, duration: 450.ms)
@@ -90,6 +93,7 @@ class HowToEarnPointsCard extends StatelessWidget {
               // Divider line 2
               Expanded(
                 child: _buildDivider(
+                  context,
                   delayMs: 1250,
                   isRtl: isRtl,
                 ),
@@ -98,10 +102,17 @@ class HowToEarnPointsCard extends StatelessWidget {
               // Step 3: Earn points
               Expanded(
                 flex: 3,
-                child: _buildStep3Item(
+                child: _buildStepItem(
+                  context,
+                  iconPath: AppAssets.logoSmall,
+                  label: 'step_points_added'.tr(),
+                  applyIconColor: false,
+                  backgroundColor: AppColors.secondaryTintColor(context),
+                )
+                /*child: _buildStep3Item(
                   iconPath: AppAssets.appIconPrimary,
                   label: 'step_points_added'.tr(),
-                )
+                )*/
                     .animate()
                     .fadeIn(delay: 1600.ms, duration: 500.ms)
                     .scale(
@@ -138,14 +149,21 @@ class HowToEarnPointsCard extends StatelessWidget {
   Widget _buildStepItem(BuildContext context, {
     required String iconPath,
     required String label,
+    required bool applyIconColor,
+    Color? backgroundColor,
   }) {
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Center(
-          child: SvgPicture.asset(
-            iconPath,
+          child: AppIconContainer(
+            iconPath: iconPath,
+            size: 44.0,
+            iconSize: 22.0,
+            borderRadius: AppRadius.mediumPlus,
+            applyIconColor: applyIconColor,
+            backgroundColor: backgroundColor,
           ),
         ),
         const SizedBox(height: 8.0),
@@ -154,51 +172,14 @@ class HowToEarnPointsCard extends StatelessWidget {
           textAlign: TextAlign.center,
           style: Theme.of(context).textTheme.bodySmall!.copyWith(
             fontWeight: .bold,
-            color: AppColors.textBody,
+            color: AppColors.textBodyColor(context),
           ),
         ),
       ],
     );
   }
 
-  Widget _buildStep3Item({
-    required String iconPath,
-    required String label,
-  }) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        Center(
-          child: SvgPicture.asset(
-            iconPath,
-          )
-              .animate(
-                delay: 2100.ms,
-                onPlay: (controller) => controller.repeat(reverse: true),
-              )
-              .scaleXY(
-                begin: 1.0,
-                end: 1.1,
-                duration: 1200.ms,
-                curve: Curves.easeInOut,
-              ),
-        ),
-        const SizedBox(height: 8.0),
-        Text(
-          label,
-          textAlign: TextAlign.center,
-          style: const TextStyle(
-            fontSize: 12,
-            color: Colors.black87,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildDivider({
+  Widget _buildDivider(BuildContext context, {
     required int delayMs,
     required bool isRtl,
   }) {
@@ -210,7 +191,7 @@ class HowToEarnPointsCard extends StatelessWidget {
           child: Container(
             height: 3.0,
             decoration: BoxDecoration(
-              color: AppColors.neutralBorderStrong,
+              color: AppColors.neutralBorderStrongColor(context),
               borderRadius: BorderRadius.circular(2.0),
             ),
           )

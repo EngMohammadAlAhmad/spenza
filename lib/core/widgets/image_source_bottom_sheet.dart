@@ -2,6 +2,8 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:spenza/core/themes/app_colors.dart';
 import 'package:spenza/core/themes/app_radius.dart';
+import 'package:spenza/core/utils/app_assets.dart';
+import 'package:spenza/core/widgets/app_icon_container.dart';
 
 /// Reusable pure UI widget for the image source picker bottom sheet.
 /// Contains design and UI layout only with callbacks for interactions.
@@ -52,8 +54,8 @@ class ImageSourceBottomSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(
-        color: Colors.white,
+      decoration: BoxDecoration(
+        color: AppColors.neutralBackgroundCanvasColor(context),
         borderRadius: BorderRadius.vertical(top: Radius.circular(28.0)),
       ),
       child: SafeArea(
@@ -70,12 +72,24 @@ class ImageSourceBottomSheet extends StatelessWidget {
                   width: 40.0,
                   height: 4.0,
                   decoration: BoxDecoration(
-                    color: Colors.grey.shade300,
+                    color: AppColors.neutralBorderDefaultColor(context),
                     borderRadius: AppRadius.micro,
                   ),
                 ),
               ),
               const SizedBox(height: 16.0),
+
+              Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: GestureDetector(
+                  onTap: onCloseTap ?? () => Navigator.pop(context),
+                  child: const Icon(
+                    Icons.close_rounded,
+                    size: 22.0,
+                    color: AppColors.neutral700,
+                  ),
+                ),
+              ),
 
               // Title Header Row
               Row(
@@ -84,95 +98,69 @@ class ImageSourceBottomSheet extends StatelessWidget {
                   Expanded(
                     child: Text(
                       title ?? 'upload_transfer_receipt'.tr(),
-                      style: const TextStyle(
-                        fontSize: 18.0,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.neutral900,
+                      style: Theme.of(context).textTheme.headlineSmall!.copyWith(
+                        fontWeight: .bold,
                       ),
-                    ),
-                  ),
-                  GestureDetector(
-                    onTap: onCloseTap ?? () => Navigator.pop(context),
-                    child: const Icon(
-                      Icons.close_rounded,
-                      size: 22.0,
-                      color: AppColors.neutral700,
                     ),
                   ),
                 ],
               ),
-              const SizedBox(height: 4.0),
+              const SizedBox(height: 10.0),
               Text(
                 subtitle ?? 'grant_camera_gallery_permission'.tr(),
-                style: const TextStyle(
-                  fontSize: 13.0,
-                  color: AppColors.neutral,
+                style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                  color: AppColors.textBodyColor(context),
                 ),
               ),
-              const SizedBox(height: 20.0),
 
               // Option 1: Camera
               ListTile(
                 contentPadding: const EdgeInsets.symmetric(horizontal: 8.0),
                 shape: RoundedRectangleBorder(borderRadius: AppRadius.medium),
-                leading: Container(
-                  padding: const EdgeInsets.all(10),
-                  decoration: BoxDecoration(
-                    color: AppColors.thirdAccent,
-                    borderRadius: AppRadius.medium,
-                  ),
-                  child: const Icon(
-                    Icons.camera_alt_rounded,
-                    color: AppColors.blue,
-                  ),
+                leading: AppIconContainer(
+                  iconPath: AppAssets.cameraIcon,
+                  size: 44.0,
+                  backgroundColor: AppColors.cardBackgroundColor(context),
                 ),
                 title: Text(
                   'take_photo_camera'.tr(),
-                  style: const TextStyle(
-                    fontSize: 15.0,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.neutral900,
+                  style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                    fontWeight: .bold,
+                    color: AppColors.textBodyColor(context),
                   ),
                 ),
                 subtitle: Text(
                   'take_photo_directly'.tr(),
-                  style: const TextStyle(
-                    fontSize: 12.0,
-                    color: AppColors.neutral,
+                  style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                    fontWeight: .bold,
+                    color: AppColors.tertiaryColor(context),
                   ),
                 ),
                 onTap: onCameraTap,
               ),
-              const Divider(height: 16, indent: 8, endIndent: 8),
+              const Divider(height: 16.0, indent: 8.0, endIndent: 8.0),
 
               // Option 2: Gallery
               ListTile(
                 contentPadding: const EdgeInsets.symmetric(horizontal: 8.0),
                 shape: RoundedRectangleBorder(borderRadius: AppRadius.medium),
-                leading: Container(
-                  padding: const EdgeInsets.all(10),
-                  decoration: BoxDecoration(
-                    color: AppColors.thirdAccent,
-                    borderRadius: AppRadius.medium,
-                  ),
-                  child: const Icon(
-                    Icons.photo_library_rounded,
-                    color: AppColors.blue,
-                  ),
+                leading: AppIconContainer(
+                  iconPath: AppAssets.galleryIcon,
+                  size: 44.0,
+                  backgroundColor: AppColors.cardBackgroundColor(context),
                 ),
                 title: Text(
                   'choose_from_gallery'.tr(),
-                  style: const TextStyle(
-                    fontSize: 15.0,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.neutral900,
+                  style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                    fontWeight: .bold,
+                    color: AppColors.textBodyColor(context),
                   ),
                 ),
                 subtitle: Text(
                   'choose_image_file'.tr(),
-                  style: const TextStyle(
-                    fontSize: 12.0,
-                    color: AppColors.neutral,
+                  style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                    fontWeight: .bold,
+                    color: AppColors.tertiaryColor(context),
                   ),
                 ),
                 onTap: onGalleryTap,

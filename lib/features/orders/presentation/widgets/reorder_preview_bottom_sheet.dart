@@ -144,9 +144,9 @@ class _ReorderPreviewBottomSheetState
                   Text(
                     'order_again'.tr(),
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.neutral900,
-                        ),
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.neutral900,
+                    ),
                   ),
                   IconButton(
                     icon: const Icon(Icons.close_rounded, color: AppColors.neutral900),

@@ -8,7 +8,7 @@ class AppAssets {
   static const String translations = 'assets/translations';
 
   // SVG Images
-  static const String appIconPrimary = '$_images/app_icon_primary.svg';
+  //static const String appIconPrimary = '$_images/app_icon_primary.svg';
   static const String cartEmpty = '$_images/cart_empty.svg';
   static const String containerBackground = '$_images/container_background.svg';
   static const String enterpriseIllustration = '$_images/enterprise_illustration.svg';
@@ -83,7 +83,7 @@ class AppAssets {
   static const String notificationsIcon = '$_icons/notifications_icon.svg';
   static const String offersAndDiscountsIcon = '$_icons/offers_and_discounts_icon.svg';
   static const String orderAgainIcon = '$_icons/order_again_icon.svg';
-  static const String orderArrivedIcon = '$_icons/order_arrived_icon.svg';
+  //static const String orderArrivedIcon = '$_icons/order_arrived_icon.svg';
   static const String ordersIcon = '$_icons/orders_icon.svg';
   static const String ordersScreenIcon = '$_icons/orders_screen_icon.svg';
   static const String ordersSelected = '$_icons/orders_selected.svg';
@@ -96,7 +96,7 @@ class AppAssets {
   static const String priceFromTopIcon = '$_icons/price_from_top_icon.svg';
   static const String preparingIcon = '$_icons/preparing_icon.svg';
   static const String productIcon = '$_icons/product_icon.svg';
-  static const String productsIconBig = '$_icons/products_icon_big.svg';
+  //static const String productsIconBig = '$_icons/products_icon_big.svg';
   static const String rateIcon = '$_icons/rate_icon.svg';
   static const String refreshIcon = '$_icons/refresh_icon.svg';
   static const String removeIcon = '$_icons/remove_icon.svg';

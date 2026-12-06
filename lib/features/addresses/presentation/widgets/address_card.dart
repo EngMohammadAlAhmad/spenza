@@ -24,7 +24,7 @@ class AddressCard extends StatelessWidget {
       width: double.infinity,
       margin: const EdgeInsets.only(bottom: 12.0),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.neutralBackgroundSurfaceColor(context),
         borderRadius: AppRadius.upMedium,
         boxShadow: const [
           BoxShadow(
@@ -50,29 +50,23 @@ class AddressCard extends StatelessWidget {
                       Text(
                         address.fullTitle,
                         style: Theme.of(context).textTheme.titleMedium!.copyWith(
-                              fontWeight: FontWeight.bold,
-                              color: AppColors.neutral900,
-                            ),
+                          fontWeight: .bold,
+                        ),
                         maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
+                        overflow: .ellipsis,
                       ),
                       if (address.isDefault) ...[
                         const SizedBox(width: 8.0),
                         Container(
-                          padding: const EdgeInsets.symmetric(
+                          padding: const .symmetric(
                             horizontal: 10.0,
                             vertical: 3.0,
                           ),
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFFDE8E8),
-                            borderRadius: AppRadius.medium,
-                          ),
                           child: Text(
                             'default_badge'.tr(),
-                            style: const TextStyle(
-                              color: AppColors.primary500,
-                              fontSize: 12.0,
-                              fontWeight: FontWeight.bold,
+                            style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                              fontWeight: .bold,
+                              color: AppColors.primaryColor(context),
                             ),
                           ),
                         ),
@@ -86,9 +80,8 @@ class AddressCard extends StatelessWidget {
                     Text(
                       address.fullAddressLine,
                       style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                            color: AppColors.neutral,
-                            height: 1.3,
-                          ),
+                        color: AppColors.textBodyColor(context),
+                      ),
                     ),
                   const SizedBox(height: 6.0),
 
@@ -97,9 +90,8 @@ class AddressCard extends StatelessWidget {
                     Text(
                       address.formattedPhone,
                       style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                            color: AppColors.neutral,
-                            fontWeight: FontWeight.w500,
-                          ),
+                        color: AppColors.tertiaryColor(context),
+                      ),
                     ),
                 ],
               ),

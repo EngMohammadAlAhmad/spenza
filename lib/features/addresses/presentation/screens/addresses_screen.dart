@@ -85,6 +85,7 @@ class _AddressesViewState extends State<_AddressesView> {
       child: AppScaffold(
         title: 'my_addresses'.tr(),
         safeAreaBottom: false,
+        backgroundColor: AppColors.neutralBackgroundCanvasColor(context),
         body: Column(
           children: [
             // Scrollable Addresses List / Grid
@@ -218,6 +219,7 @@ class _AddressesViewState extends State<_AddressesView> {
             // Bottom Sticky Add Address Button using AppBottomContainer
             AppBottomContainer(
               padding: const EdgeInsets.fromLTRB(16.0, 12.0, 16.0, 0.0),
+              backgroundColor: AppColors.neutralBackgroundSurfaceColor(context),
               child: CustomButton(
                 text: 'add_new_address'.tr(),
                 icon: const Icon(Icons.add),

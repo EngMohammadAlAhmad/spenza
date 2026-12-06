@@ -75,20 +75,13 @@ class _BankTransferReceiptScreenState
       lastDate: now,
       builder: (context, child) {
         return Theme(
-          data: Theme.of(context).copyWith(
-            colorScheme: const ColorScheme.light(
-              primary: Color(0xFFC74436),
-              onPrimary: Colors.white,
-              onSurface: AppColors.neutral900,
-            ),
-          ),
+          data: Theme.of(context),
           child: child!,
         );
       },
     );
     if (picked != null) {
-      final formatted =
-          '${picked.year}-${picked.month.toString().padLeft(2, '0')}-${picked.day.toString().padLeft(2, '0')}';
+      final formatted = '${picked.year}-${picked.month.toString().padLeft(2, '0')}-${picked.day.toString().padLeft(2, '0')}';
       setState(() {
         _transferredAtController.text = formatted;
       });
@@ -245,7 +238,7 @@ class _BankTransferReceiptScreenState
       width: double.infinity,
       padding: const EdgeInsets.all(16.0),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.neutralBackgroundSurfaceColor(context),
         borderRadius: AppRadius.large,
         boxShadow: [
           BoxShadow(
@@ -268,10 +261,10 @@ class _BankTransferReceiptScreenState
                       width: double.infinity,
                       height: 200.0,
                       decoration: BoxDecoration(
-                        color: const Color(0xFFF9FAFB),
+                        color: AppColors.neutralBackgroundSurfaceColor(context),
                         borderRadius: AppRadius.overMedium,
                         border: Border.all(
-                          color: const Color(0xFFE5E7EB),
+                          color: AppColors.neutralBorderStrongColor(context),
                           width: 1.5,
                         ),
                       ),
@@ -281,31 +274,28 @@ class _BankTransferReceiptScreenState
                           Container(
                             padding: const EdgeInsets.all(14.0),
                             decoration: BoxDecoration(
-                              color: AppColors.blueAccent.withValues(alpha: 0.5),
+                              color: AppColors.neutralBackgroundColor(context),
                               borderRadius: AppRadius.overMedium,
                             ),
-                            child: const Icon(
+                            child: Icon(
                               Icons.file_upload_outlined,
                               size: 32.0,
-                              color: Color(0xFF4338CA),
+                              color: AppColors.primaryColor(context),
                             ),
                           ),
                           const SizedBox(height: 12.0),
                           Text(
                             'upload_transfer_receipt'.tr(),
-                            style: const TextStyle(
-                              fontSize: 15.0,
-                              fontWeight: FontWeight.bold,
-                              color: AppColors.neutral900,
+                            style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                              fontWeight: .bold,
+                              color: AppColors.textBodyColor(context),
                             ),
                           ),
                           const SizedBox(height: 4.0),
                           Text(
                             'tap_to_upload_receipt_desc'.tr(),
-                            style: const TextStyle(
-                              fontSize: 12.0,
-                              color: AppColors.neutral,
-                              height: 1.3,
+                            style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                              color: AppColors.tertiaryColor(context),
                             ),
                             textAlign: TextAlign.center,
                           ),
@@ -326,13 +316,12 @@ class _BankTransferReceiptScreenState
                       ),
                     ),
                     Positioned(
-                      top: 10,
-                      left: 10,
+                      top: 10.0,
+                      left: 10.0,
                       child: GestureDetector(
                         onTap: _showImageSourcePicker,
                         child: Container(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 10, vertical: 6),
+                          padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 6.0),
                           decoration: BoxDecoration(
                             color: Colors.black.withValues(alpha: 0.65),
                             borderRadius: AppRadius.medium,
@@ -340,15 +329,13 @@ class _BankTransferReceiptScreenState
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              const Icon(Icons.refresh_rounded,
-                                  color: Colors.white, size: 16),
+                              const Icon(Icons.refresh_rounded, color: Colors.white, size: 16),
                               const SizedBox(width: 4),
                               Text(
                                 'change'.tr(),
-                                style: const TextStyle(
+                                style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                                  fontWeight: .bold,
                                   color: Colors.white,
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.bold,
                                 ),
                               ),
                             ],
@@ -370,10 +357,9 @@ class _BankTransferReceiptScreenState
                   _receiptFile != null
                       ? 'replace_image'.tr()
                       : 'upload_image'.tr(),
-                  style: const TextStyle(
-                    fontSize: 13.5,
-                    fontWeight: FontWeight.bold,
-                    color: Color(0xFFC74436),
+                  style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                    fontWeight: .bold,
+                    color: AppColors.primaryColor(context),
                   ),
                 ),
               ),
@@ -382,17 +368,15 @@ class _BankTransferReceiptScreenState
                   children: [
                     Text(
                       'receipt_ready'.tr(),
-                      style: const TextStyle(
-                        fontSize: 13.5,
-                        color: AppColors.neutral700,
-                        fontWeight: FontWeight.w500,
+                      style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                        color: AppColors.textBodyColor(context),
                       ),
                     ),
                     const SizedBox(width: 6.0),
-                    const Icon(
+                    Icon(
                       Icons.check_circle_rounded,
                       size: 20.0,
-                      color: Color(0xFF16A34A),
+                      color: AppColors.successLight,
                     ),
                   ],
                 ),
@@ -416,26 +400,25 @@ class _BankTransferReceiptScreenState
               padding: const EdgeInsets.only(right: 4.0, bottom: 8.0),
               child: Text(
                 'transfer_number_optional'.tr(),
-                style: const TextStyle(
-                  fontSize: 14.0,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.neutral900,
+                style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                  fontWeight: .bold,
+                  color: AppColors.textBodyColor(context),
                 ),
               ),
             ),
             CustomTextField(
               controller: _referenceController,
               hintText: 'enter_transfer_number'.tr(),
-              fillColor: Colors.white,
+              fillColor: AppColors.neutralBackgroundColor(context),
+              borderColor: AppColors.neutralBorderStrongColor(context),
               keyboardType: TextInputType.text,
             ),
             Padding(
               padding: const EdgeInsets.only(top: 6.0, right: 4.0),
               child: Text(
                 'speeds_up_review'.tr(),
-                style: const TextStyle(
-                  fontSize: 12.0,
-                  color: AppColors.neutral,
+                style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                  color: AppColors.tertiaryColor(context),
                 ),
               ),
             ),
@@ -450,19 +433,18 @@ class _BankTransferReceiptScreenState
               padding: const EdgeInsets.only(right: 4.0, bottom: 8.0),
               child: Text(
                 'amount_optional'.tr(),
-                style: const TextStyle(
-                  fontSize: 14.0,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.neutral900,
+                style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                  fontWeight: .bold,
+                  color: AppColors.textBodyColor(context),
                 ),
               ),
             ),
             CustomTextField(
               controller: _amountController,
               hintText: 'enter_transferred_amount'.tr(),
-              fillColor: Colors.white,
-              keyboardType:
-                  const TextInputType.numberWithOptions(decimal: true),
+              fillColor: AppColors.neutralBackgroundColor(context),
+              borderColor: AppColors.neutralBorderStrongColor(context),
+              keyboardType: const TextInputType.numberWithOptions(decimal: true),
               inputFormatters: [
                 FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d*$')),
               ],
@@ -478,22 +460,22 @@ class _BankTransferReceiptScreenState
               padding: const EdgeInsets.only(right: 4.0, bottom: 8.0),
               child: Text(
                 'transferred_date_optional'.tr(),
-                style: const TextStyle(
-                  fontSize: 14.0,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.neutral900,
+                style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                  fontWeight: .bold,
+                  color: AppColors.textBodyColor(context),
                 ),
               ),
             ),
             CustomTextField(
               controller: _transferredAtController,
               hintText: 'select_transfer_date'.tr(),
-              fillColor: Colors.white,
+              fillColor: AppColors.neutralBackgroundColor(context),
+              borderColor: AppColors.neutralBorderStrongColor(context),
               readOnly: true,
               onTap: _selectTransferredDate,
-              suffixIcon: const Icon(
+              suffixIcon: Icon(
                 Icons.calendar_month_outlined,
-                color: AppColors.primary,
+                color: AppColors.primaryColor(context),
                 size: 20.0,
               ),
             ),
@@ -508,17 +490,17 @@ class _BankTransferReceiptScreenState
               padding: const EdgeInsets.only(right: 4.0, bottom: 8.0),
               child: Text(
                 'note_optional'.tr(),
-                style: const TextStyle(
-                  fontSize: 14.0,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.neutral900,
+                style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                  fontWeight: .bold,
+                  color: AppColors.textBodyColor(context),
                 ),
               ),
             ),
             CustomTextField(
               controller: _noteController,
               hintText: 'add_note_about_transfer'.tr(),
-              fillColor: Colors.white,
+              fillColor: AppColors.neutralBackgroundColor(context),
+              borderColor: AppColors.neutralBorderStrongColor(context),
               maxLines: 3,
             ),
           ],
@@ -532,7 +514,7 @@ class _BankTransferReceiptScreenState
       width: double.infinity,
       padding: const EdgeInsets.all(16.0),
       decoration: BoxDecoration(
-        color: const Color(0xFFEEF2FF),
+        color: AppColors.thirdAccentColor(context),
         borderRadius: AppRadius.upMedium,
       ),
       child: Row(
@@ -550,19 +532,15 @@ class _BankTransferReceiptScreenState
               children: [
                 Text(
                   'confirm_before_sending'.tr(),
-                  style: const TextStyle(
-                    fontSize: 16.0,
-                    fontWeight: FontWeight.bold,
-                    color: Color(0xFF1E1B4B),
+                  style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                    fontWeight: .bold,
                   ),
                 ),
                 const SizedBox(height: 4.0),
                 Text(
                   'receipt_requirements_notice'.tr(),
-                  style: const TextStyle(
-                    fontSize: 14.0,
-                    color: AppColors.textBody,
-                    height: 1.3,
+                  style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                    color: AppColors.textBodyColor(context),
                   ),
                 ),
               ],
@@ -617,15 +595,14 @@ class _BankTransferReceiptScreenState
     }
 
     return Scaffold(
-      backgroundColor: AppColors.neutralBackground,
+      backgroundColor: AppColors.neutralBackgroundCanvasColor(context),
       body: Column(
         children: [
           // 1. Header
           AppHeader(
             title: 'transfer_receipt'.tr(),
             subtitle: 'order_hash'.tr(args: [widget.orderNumber]),
-            borderRadius:
-                const BorderRadius.vertical(bottom: Radius.circular(28.0)),
+            borderRadius: const BorderRadius.vertical(bottom: Radius.circular(28.0)),
             onBackPressed: () {
               if (context.canPop()) {
                 context.pop();
@@ -651,7 +628,8 @@ class _BankTransferReceiptScreenState
 
       // 3. Fixed Bottom Button using AppBottomContainer
       bottomNavigationBar: AppBottomContainer(
-        padding: const EdgeInsets.fromLTRB(16.0, 12.0, 16.0, 0.0),
+        padding: const .fromLTRB(16.0, 12.0, 16.0, 0.0),
+        backgroundColor: AppColors.neutralBackgroundSurfaceColor(context),
         child: CustomButton(
           text: 'send_receipt'.tr(),
           height: 52.0,

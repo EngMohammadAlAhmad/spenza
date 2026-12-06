@@ -66,88 +66,85 @@ class ProductDetailsBottomBar extends StatelessWidget {
     final isTabletLandscape = context.isTabletLandscape;
 
     Widget buildTotalWidget() => _AnimatedTotalWidget(
-          totalPrice: totalPrice.toInt(),
-          quantity: state.quantity,
-          unitTitle: unitTitle,
-          formatter: formatter,
-        );
+      totalPrice: totalPrice.toInt(),
+      quantity: state.quantity,
+      unitTitle: unitTitle,
+      formatter: formatter,
+    );
 
     Widget buildAddToCartButton() => CustomButton(
-          text: isOutOfStock ? 'out_of_stock'.tr() : 'add_to_cart'.tr(),
-          height: 52.0,
-          icon: SvgPicture.asset(
-            AppAssets.cartIcon,
-            colorFilter: .mode(Colors.white, .srcIn),
-            width: 20,
-            height: 20,
-          ),
-          onPressed: isOutOfStock
-              ? null
-              : () {
-                  final isLoggedIn = di.sl<CacheHelper>().getAuthToken().isNotEmpty;
-                  if (!isLoggedIn) {
-                    SnackbarService.showAuthRequired(context);
-                    return;
-                  }
+      text: isOutOfStock ? 'out_of_stock'.tr() : 'add_to_cart'.tr(),
+      height: 52.0,
+      icon: SvgPicture.asset(
+        AppAssets.cartIcon,
+        colorFilter: .mode(Colors.white, .srcIn),
+        width: 20,
+        height: 20,
+      ),
+      onPressed: isOutOfStock ? null : () {
+        final isLoggedIn = di.sl<CacheHelper>().getAuthToken().isNotEmpty;
+        if (!isLoggedIn) {
+          SnackbarService.showAuthRequired(context);
+          return;
+        }
 
-                  final int? variantId = selectedVariant?.id ??
-                      (product.defaultVariantId > 0
-                          ? product.defaultVariantId
-                          : (product.variants.isNotEmpty ? product.variants.first.id : null));
+        final int? variantId = selectedVariant?.id ??
+            (product.defaultVariantId > 0
+                ? product.defaultVariantId
+                : (product.variants.isNotEmpty ? product.variants.first.id : null));
 
-                  final cartItem = CartItemEntity(
-                    productId: product.id,
-                    productTitle: product.title,
-                    productImage: product.mainImage,
-                    unitPrice: unitPrice,
-                    originalPrice: product.price,
-                    quantity: state.quantity,
-                    unitId: selectedUnit?.id ?? 0,
-                    unitTitle: unitTitle,
-                    variantId: variantId,
-                    variantLabel: selectedVariant?.label,
-                  );
-
-                  context.read<CartBloc>().add(AddToCartEvent(cartItem));
-                  AddToCartSnackBar.show(context, item: cartItem);
-
-                  if (onAddToCart != null) {
-                    onAddToCart!();
-                  }
-                },
+        final cartItem = CartItemEntity(
+          productId: product.id,
+          productTitle: product.title,
+          productImage: product.mainImage,
+          unitPrice: unitPrice,
+          originalPrice: product.price,
+          quantity: state.quantity,
+          unitId: selectedUnit?.id ?? 0,
+          unitTitle: unitTitle,
+          variantId: variantId,
+          variantLabel: selectedVariant?.label,
         );
+
+        context.read<CartBloc>().add(AddToCartEvent(cartItem));
+        AddToCartSnackBar.show(context, item: cartItem);
+
+        if (onAddToCart != null) {
+          onAddToCart!();
+        }
+      },
+    );
 
     return AppBottomContainer(
       maxContentWidth: 550.0,
-      child: isTabletLandscape
-          ? Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Flexible(
-                  child: buildTotalWidget(),
-                ),
-                const SizedBox(width: 24.0),
-                Flexible(
-                  child: SizedBox(
-                    width: 320.0,
-                    child: buildAddToCartButton(),
-                  ),
-                ),
-              ],
-            )
-          : Row(
-              children: [
-                Expanded(
-                  flex: 2,
-                  child: buildTotalWidget(),
-                ),
-                const SizedBox(width: 16.0),
-                Expanded(
-                  flex: 3,
-                  child: buildAddToCartButton(),
-                ),
-              ],
+      backgroundColor: AppColors.neutralBackgroundSurfaceColor(context),
+      child: isTabletLandscape ? Row(
+        mainAxisSize: .min,
+        children: [
+          Flexible(
+            child: buildTotalWidget(),
+          ),
+          const SizedBox(width: 24.0),
+          Flexible(
+            child: SizedBox(
+              width: 320.0,
+              child: buildAddToCartButton(),
             ),
+          ),
+        ],
+      ) : Row(
+        children: [
+          Expanded(
+            flex: 2,
+            child: buildTotalWidget(),
+          ),
+          const SizedBox(width: 16.0),
+          Expanded(
+            flex: 3,
+            child: buildAddToCartButton(),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -189,10 +186,8 @@ class _AnimatedTotalWidget extends StatelessWidget {
           child: Text(
             'total_unit_format'.tr(args: ['$quantity', unitTitle]),
             key: ValueKey('$quantity-$unitTitle'),
-            style: const TextStyle(
-              fontSize: 13.0,
-              color: AppColors.neutral,
-              fontWeight: FontWeight.w500,
+            style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+              color: AppColors.tertiaryColor(context),
             ),
           ),
         ),
@@ -220,11 +215,9 @@ class _AnimatedTotalWidget extends StatelessWidget {
           child: Text(
             '${formatter.format(totalPrice)} ${'sp_currency'.tr()}',
             key: ValueKey(totalPrice),
-            style: const TextStyle(
-              fontSize: 22.0,
-              fontWeight: FontWeight.w900,
-              color: Colors.black87,
-              height: 1.1,
+            style: Theme.of(context).textTheme.headlineSmall!.copyWith(
+              fontWeight: .w800,
+              color: AppColors.textPrimaryColor(context),
             ),
           ),
         ),

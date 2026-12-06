@@ -22,10 +22,10 @@ class ProductQuantitySection extends StatelessWidget {
     return Container(
       height: 64.0,
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(vertical: 4.0, horizontal: 16.0),
+      padding: const .symmetric(vertical: 4.0, horizontal: 16.0),
       decoration: BoxDecoration(
         borderRadius: AppRadius.large,
-        color: Colors.white,
+        color: AppColors.neutralBackgroundSurfaceColor(context),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -37,16 +37,17 @@ class ProductQuantitySection extends StatelessWidget {
             children: [
               Text(
                 'quantity'.tr(),
-                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                style: Theme.of(context).textTheme.bodyLarge!.copyWith(
                   fontWeight: FontWeight.w800,
+                  color: AppColors.textPrimaryColor(context),
                 ),
               ),
               if (maxQty > 0) ...[
                 const SizedBox(height: 3.0),
                 Text(
                   'max_qty_per_order'.tr(args: ['$maxQty', unitTitle]),
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: AppColors.tertiary,
+                  style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                    color: AppColors.tertiaryColor(context),
                   ),
                 ),
               ],
@@ -84,7 +85,7 @@ class ProductQuantitySelector extends StatelessWidget {
       height: 48.0,
       padding: const EdgeInsets.all(4.0),
       decoration: BoxDecoration(
-        color: AppColors.neutralBackground,
+        color: AppColors.neutralBackgroundColor(context),
         borderRadius: BorderRadius.circular(28.0),
       ),
       child: Directionality(
@@ -99,7 +100,7 @@ class ProductQuantitySelector extends StatelessWidget {
                 width: 40.0,
                 height: 40.0,
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: AppColors.neutralBackgroundSurfaceColor(context),
                   shape: BoxShape.circle,
                   boxShadow: [
                     BoxShadow(
@@ -112,7 +113,7 @@ class ProductQuantitySelector extends StatelessWidget {
                 child: Icon(
                   Icons.remove,
                   size: 24.0,
-                  color: canDecrease ? Colors.black87 : AppColors.neutral.withValues(alpha: 0.4),
+                  color: canDecrease ? AppColors.textBodyColor(context) : AppColors.disabledText,
                 ),
               ),
             ),
@@ -122,8 +123,9 @@ class ProductQuantitySelector extends StatelessWidget {
               alignment: Alignment.center,
               child: AnimatedFlipCounter(
                 value: quantity,
-                style: Theme.of(context).textTheme.titleMedium!.copyWith(
-                  fontWeight: FontWeight.bold,
+                style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                  fontWeight: .bold,
+                  color: AppColors.textPrimaryColor(context),
                 ),
               ),
             ),
@@ -134,7 +136,7 @@ class ProductQuantitySelector extends StatelessWidget {
                 width: 40.0,
                 height: 40.0,
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: AppColors.neutralBackgroundSurfaceColor(context),
                   shape: BoxShape.circle,
                   boxShadow: [
                     BoxShadow(
@@ -147,7 +149,7 @@ class ProductQuantitySelector extends StatelessWidget {
                 child: Icon(
                   Icons.add,
                   size: 24.0,
-                  color: canIncrease ? Colors.black87 : AppColors.neutral.withValues(alpha: 0.4),
+                  color: canIncrease ? AppColors.textBodyColor(context) : AppColors.disabledText,
                 ),
               ),
             ),

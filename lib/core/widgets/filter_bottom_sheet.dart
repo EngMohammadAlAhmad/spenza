@@ -1,4 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:spenza/core/themes/app_colors.dart';
@@ -90,6 +91,11 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
   void _onApply() {
     final double? minPrice = double.tryParse(_minPriceController.text.trim());
     final double? maxPrice = double.tryParse(_maxPriceController.text.trim());
+
+    if (minPrice == null && maxPrice == null && !_inStock) {
+      return;
+    }
+
     final int inStockValue = _inStock ? 1 : 0;
 
     Navigator.pop(
@@ -108,8 +114,8 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
       onTap: () => FocusScope.of(context).unfocus(),
       behavior: HitTestBehavior.opaque,
       child: Container(
-        decoration: const BoxDecoration(
-        color: AppColors.neutralBackground,
+        decoration: BoxDecoration(
+        color: AppColors.neutralBackgroundCanvasColor(context),
         borderRadius: BorderRadius.vertical(top: Radius.circular(28.0)),
       ),
       padding: EdgeInsets.only(
@@ -129,8 +135,19 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
                   width: 40.0,
                   height: 4.0,
                   decoration: BoxDecoration(
-                    color: AppColors.grey.withValues(alpha: 0.5),
+                    color: AppColors.neutralBorderDefaultColor(context),
                     borderRadius: AppRadius.micro,
+                  ),
+                ),
+              ),
+              Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: GestureDetector(
+                  onTap: () => Navigator.pop(context),
+                  child: const Icon(
+                    Icons.close_rounded,
+                    size: 24.0,
+                    color: AppColors.neutral700,
                   ),
                 ),
               ),
@@ -142,17 +159,8 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
                 children: [
                   Text(
                     'filter'.tr(),
-                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                          fontWeight: FontWeight.bold,
-                          color: Colors.black,
-                        ),
-                  ),
-                  GestureDetector(
-                    onTap: () => Navigator.pop(context),
-                    child: const Icon(
-                      Icons.close_rounded,
-                      size: 24.0,
-                      color: Colors.black87,
+                    style: Theme.of(context).textTheme.headlineSmall!.copyWith(
+                      fontWeight: FontWeight.w800,
                     ),
                   ),
                 ],
@@ -162,10 +170,9 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
               // Section: Price in Lira
               Text(
                 'price_in_lira'.tr(),
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
-                      color: Colors.black,
-                    ),
+                style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
               ),
               const SizedBox(height: 12.0),
 
@@ -177,10 +184,10 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
                     child: CustomTextField(
                       controller: _minPriceController,
                       label: 'from'.tr(),
-                      labelStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            color: AppColors.textBody,
-                            fontWeight: FontWeight.bold,
-                          ),
+                      labelStyle: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                        color: AppColors.textBodyColor(context),
+                        fontWeight: FontWeight.bold,
+                      ),
                       hintText: '10,000',
                       hintStyle: const TextStyle(
                         color: AppColors.grey,
@@ -188,8 +195,8 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
                       ),
                       keyboardType: TextInputType.number,
                       forPrice: true,
-                      fillColor: Colors.white,
-                      borderColor: AppColors.neutralBorderDefault,
+                      fillColor: AppColors.neutralBackgroundSurfaceColor(context),
+                      borderColor: AppColors.neutralBorderDefaultColor(context),
                       style: const TextStyle(fontWeight: FontWeight.bold),
                     ),
                   ),
@@ -199,10 +206,10 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
                     child: CustomTextField(
                       controller: _maxPriceController,
                       label: 'to'.tr(),
-                      labelStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            color: AppColors.textBody,
-                            fontWeight: FontWeight.bold,
-                          ),
+                      labelStyle: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                        color: AppColors.textBodyColor(context),
+                        fontWeight: FontWeight.bold,
+                      ),
                       hintText: '50,000',
                       hintStyle: const TextStyle(
                         color: AppColors.grey,
@@ -210,8 +217,8 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
                       ),
                       keyboardType: TextInputType.number,
                       forPrice: true,
-                      fillColor: Colors.white,
-                      borderColor: AppColors.neutralBorderDefault,
+                      fillColor: AppColors.neutralBackgroundSurfaceColor(context),
+                      borderColor: AppColors.neutralBorderDefaultColor(context),
                       style: const TextStyle(fontWeight: FontWeight.bold),
                     ),
                   ),
@@ -223,9 +230,8 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 10.0),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: AppColors.neutralBackgroundSurfaceColor(context),
                   borderRadius: AppRadius.large,
-                  border: Border.all(color: AppColors.neutralBorderDefault),
                 ),
                 child: Row(
                   children: [
@@ -233,7 +239,7 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
                       width: 36.0,
                       height: 36.0,
                       decoration: BoxDecoration(
-                        color: AppColors.neutralBackground,
+                        color: AppColors.neutralBackgroundColor(context),
                         borderRadius: AppRadius.medium,
                       ),
                       alignment: Alignment.center,
@@ -241,8 +247,8 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
                         AppAssets.productIcon,
                         width: 20.0,
                         height: 20.0,
-                        colorFilter: const .mode(
-                          AppColors.textBody,
+                        colorFilter: .mode(
+                          AppColors.textBodyColor(context),
                           .srcIn,
                         ),
                       ),
@@ -255,12 +261,10 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
                       ),
                     ),
                     const Spacer(),
-                    Switch.adaptive(
+                    CupertinoSwitch(
                       value: _inStock,
-                      activeThumbColor: Colors.white,
-                      inactiveThumbColor: Colors.white,
-                      inactiveTrackColor: AppColors.neutralBorderStrong,
-                      trackOutlineWidth: WidgetStateProperty.all(0),
+                      activeTrackColor: AppColors.primary500,
+                      thumbColor: AppColors.neutralBackgroundColor(context),
                       onChanged: (val) {
                         setState(() => _inStock = val);
                       },

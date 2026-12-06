@@ -13,7 +13,7 @@ class PointsMarketScreen extends StatelessWidget {
     final isTabletLandscape = context.isTabletLandscape;
 
     return Scaffold(
-      backgroundColor: AppColors.backgroundLight,
+      backgroundColor: AppColors.neutralBackgroundCanvasColor(context),
       body: SingleChildScrollView(
         physics: const BouncingScrollPhysics(),
         child: Column(

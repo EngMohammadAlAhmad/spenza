@@ -113,13 +113,11 @@ class _CartViewState extends State<_CartView> {
               children: [
                 const CartHeader(),
                 Expanded(
-                  child: isEmpty
-                      ? EmptyResultWidget(
-                          title: 'empty_cart_title'.tr(),
-                          subtitle: 'empty_cart_subtitle'.tr(),
-                          showShoppingButton: false,
-                        )
-                      : _buildNonEmptyCart(context, state),
+                  child: isEmpty ? EmptyResultWidget(
+                    title: 'empty_cart_title'.tr(),
+                    subtitle: 'empty_cart_subtitle'.tr(),
+                    showShoppingButton: false,
+                  ) : _buildNonEmptyCart(context, state),
                 ),
               ],
             ),
@@ -417,8 +415,8 @@ class _CartViewState extends State<_CartView> {
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.03),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
+            blurRadius: 10.0,
+            offset: const Offset(0.0, 4.0),
           ),
         ],
       ),

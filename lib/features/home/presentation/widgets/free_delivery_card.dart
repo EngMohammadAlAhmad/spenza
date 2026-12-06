@@ -15,6 +15,7 @@ class FreeDeliveryCard extends StatelessWidget {
     return Container(
       height: 76.5,
       width: double.infinity,
+      clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         color: AppColors.secondary,
         borderRadius: AppRadius.brandRadius,

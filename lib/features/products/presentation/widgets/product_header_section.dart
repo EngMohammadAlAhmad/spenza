@@ -26,13 +26,13 @@ class ProductHeaderSection extends StatelessWidget {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 3.0),
           decoration: BoxDecoration(
-            color: AppColors.primaryTint,
+            color: AppColors.primaryTintColor(context),
             borderRadius: AppRadius.extra2Large,
           ),
           child: Text(
             product.category.name,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: AppColors.primary,
+            style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+              color: AppColors.primaryColor(context),
               fontWeight: FontWeight.bold,
             ),
             textAlign: .start,
@@ -43,7 +43,7 @@ class ProductHeaderSection extends StatelessWidget {
         // Product Title
         Text(
           product.title,
-          style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w800),
+          style: Theme.of(context).textTheme.bodyLarge!.copyWith(fontWeight: FontWeight.w800),
           textAlign: .start,
         ).animate().fadeIn(delay: 400.ms, duration: 600.ms).slideX(begin: 0.08, end: 0, duration: 600.ms, curve: Curves.easeOutCubic),
 
@@ -55,7 +55,9 @@ class ProductHeaderSection extends StatelessWidget {
           children: [
             Text(
               '· ${'ratings_count'.tr(args: ['${product.ratingsCount}'])}',
-              style: const TextStyle(color: AppColors.neutral, fontSize: 14.0),
+              style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                color: AppColors.tertiaryColor(context),
+              ),
             ),
             const SizedBox(width: 3.0),
             Text(
@@ -69,16 +71,15 @@ class ProductHeaderSection extends StatelessWidget {
               children: [
                 Text(
                   isOutOfStock ? 'out_of_stock'.tr() : 'in_stock'.tr(),
-                  style: TextStyle(
-                    color: isOutOfStock ? AppColors.error : AppColors.successForeground,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 13.0,
+                  style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                    fontWeight: .bold,
+                    color: AppColors.successForegroundColor(context),
                   ),
                 ),
                 SvgPicture.asset(
                   isOutOfStock ? AppAssets.unAvailableIcon : AppAssets.availableIcon,
                   colorFilter: ColorFilter.mode(
-                    isOutOfStock ? AppColors.error : AppColors.successLight,
+                    isOutOfStock ? AppColors.getErrorColor(context) : AppColors.getSuccessColor(context),
                     BlendMode.srcIn,
                   ),
                   width: 18.0,

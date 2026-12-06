@@ -21,7 +21,7 @@ class FilterButton extends StatelessWidget {
       return GestureDetector(
         onTap: onTap,
         child: Container(
-          padding: const EdgeInsets.all(13.0),
+          padding: const .all(13.0),
           decoration: BoxDecoration(
             color: isFiltered ? AppColors.primary : AppColors.primary.withValues(alpha: 0.1),
             shape: BoxShape.circle,
@@ -40,10 +40,10 @@ class FilterButton extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
         decoration: BoxDecoration(
-          color: isFiltered ? AppColors.primary : Colors.white,
+          color: isFiltered ? AppColors.primary : AppColors.neutralBackgroundSurfaceColor(context),
           borderRadius: AppRadius.extraLarge,
           border: Border.all(
-            color: isFiltered ? AppColors.primary : AppColors.neutralBorderStrong,
+            color: isFiltered ? AppColors.primary : AppColors.neutralBorderDefaultColor(context),
           ),
         ),
         child: Row(
@@ -52,15 +52,14 @@ class FilterButton extends StatelessWidget {
             Icon(
               Icons.tune,
               size: 20.0,
-              color: isFiltered ? Colors.white : AppColors.neutral900,
+              color: isFiltered ? Colors.white : AppColors.textBodyColor(context),
             ),
             const SizedBox(width: 6.0),
             Text(
               'filter'.tr(),
-              style: TextStyle(
-                fontSize: 14.0,
-                fontWeight: FontWeight.bold,
-                color: isFiltered ? Colors.white : AppColors.neutral900,
+              style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                fontWeight: .bold,
+                color: isFiltered ? Colors.white : AppColors.textBodyColor(context),
               ),
             ),
           ],

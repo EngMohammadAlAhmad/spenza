@@ -16,7 +16,7 @@ class ProductSpecificationsCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.neutralBackgroundSurfaceColor(context),
         borderRadius: AppRadius.overMedium,
         boxShadow: [
           BoxShadow(
@@ -35,7 +35,7 @@ class ProductSpecificationsCard extends StatelessWidget {
               Divider(
                 height: 24.0,
                 thickness: 1.0,
-                color: AppColors.neutral200.withValues(alpha: 0.6),
+                color: AppColors.neutralBorderDefaultColor(context),
               ),
           ],
         ],
@@ -55,10 +55,9 @@ class ProductSpecificationsCard extends StatelessWidget {
           flex: 2,
           child: Text(
             spec.name,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: AppColors.neutral,
-                  fontSize: 14.0,
-                ),
+            style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+              color: AppColors.tertiaryColor(context),
+            ),
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
           ),
@@ -72,11 +71,10 @@ class ProductSpecificationsCard extends StatelessWidget {
             child: MarqueeWidget(
               child: Text(
                 valuesText,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: AppColors.neutral900,
-                      fontWeight: FontWeight.bold,
-                      fontSize: 14.0,
-                    ),
+                style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                  fontWeight: .bold,
+                  color: AppColors.textPrimaryColor(context),
+                ),
                 maxLines: 1,
               ),
             ),

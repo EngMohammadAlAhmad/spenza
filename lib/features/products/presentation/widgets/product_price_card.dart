@@ -28,12 +28,12 @@ class ProductPriceCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 14.0),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.neutralBackgroundSurfaceColor(context),
         borderRadius: AppRadius.overMedium,
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.03),
-            blurRadius: 10,
+            blurRadius: 10.0,
             offset: const Offset(0.0, 4.0),
           ),
         ],
@@ -56,7 +56,7 @@ class ProductPriceCard extends StatelessWidget {
                       Flexible(
                         child: Text(
                           formatter.format(originalPrice),
-                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          style: Theme.of(context).textTheme.bodyMedium!.copyWith(
                             color: AppColors.neutral,
                             decoration: TextDecoration.lineThrough,
                             fontSize: 14.0,
@@ -68,14 +68,16 @@ class ProductPriceCard extends StatelessWidget {
                     ],
                     Text(
                       '${formatter.format(currentPrice)} ',
-                      style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                        fontWeight: FontWeight.w900,
+                      style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+                        fontWeight: FontWeight.w800,
+                        color: AppColors.textPrimaryColor(context),
                       ),
                     ),
                     Text(
                       'sp_currency'.tr(),
-                      style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                        fontWeight: FontWeight.w900,
+                      style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+                        fontWeight: FontWeight.w800,
+                        color: AppColors.textPrimaryColor(context),
                       ),
                     ),
                   ],
@@ -85,9 +87,9 @@ class ProductPriceCard extends StatelessWidget {
               Flexible(
                 child: Text(
                   'for_unit_prefix'.tr(args: [unitTitle]),
-                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        color: AppColors.neutral700,
-                      ),
+                  style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                    color: AppColors.tertiaryColor(context),
+                  ),
                   textAlign: TextAlign.end,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -100,7 +102,7 @@ class ProductPriceCard extends StatelessWidget {
             child: Divider(
               height: 1.0,
               thickness: 1.0,
-              color: AppColors.neutral200.withValues(alpha: 0.6),
+              color: AppColors.neutralBorderDefaultColor(context),
             ),
           ),
 
@@ -115,12 +117,12 @@ class ProductPriceCard extends StatelessWidget {
                   height: 36.0,
                   padding: const EdgeInsets.all(7.0),
                   decoration: BoxDecoration(
-                    color: AppColors.primaryTint,
+                    color: AppColors.primaryTintColor(context),
                     borderRadius: AppRadius.medium,
                   ),
                   child: SvgPicture.asset(
                     AppAssets.shoppingIcon,
-                    colorFilter: const ColorFilter.mode(AppColors.primary, BlendMode.srcIn),
+                    colorFilter: ColorFilter.mode(AppColors.primaryColor(context), BlendMode.srcIn),
                   ),
                 ),
                 const SizedBox(width: 10.0),
@@ -131,8 +133,9 @@ class ProductPriceCard extends StatelessWidget {
                     children: [
                       Text(
                         'buying_for_business'.tr(),
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        style: Theme.of(context).textTheme.bodyMedium!.copyWith(
                           fontWeight: FontWeight.bold,
+                          color: AppColors.textPrimaryColor(context),
                         ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -141,7 +144,7 @@ class ProductPriceCard extends StatelessWidget {
                       Text(
                         'open_business_account_desc'.tr(),
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: AppColors.tertiary,
+                          color: AppColors.tertiaryColor(context),
                         ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -152,15 +155,15 @@ class ProductPriceCard extends StatelessWidget {
                 const SizedBox(width: 8.0),
                 Text(
                   'order_now'.tr(),
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: AppColors.primary,
+                  style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                    color: AppColors.primaryColor(context),
                     fontWeight: FontWeight.bold,
                   ),
                 ),
                 const SizedBox(width: 4.0),
-                const Icon(
+                Icon(
                   Icons.arrow_forward_ios,
-                  color: AppColors.primary,
+                  color: AppColors.primaryColor(context),
                   size: 14.0,
                 ),
               ],

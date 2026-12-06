@@ -24,7 +24,7 @@ class OrderDetailsInvoiceCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 14.0),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.neutralBackgroundSurfaceColor(context),
         borderRadius: AppRadius.upMedium,
         boxShadow: [
           BoxShadow(
@@ -58,17 +58,18 @@ class OrderDetailsInvoiceCard extends StatelessWidget {
                       Container(
                         padding: const EdgeInsets.all(8.0),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFF3F4F6),
+                          color: AppColors.neutralBackgroundColor(context),
                           borderRadius: AppRadius.ordinary,
                         ),
-                        child: SvgPicture.asset(AppAssets.questionIcon),
+                        child: SvgPicture.asset(
+                          AppAssets.questionIcon,
+                          colorFilter: .mode(AppColors.textBodyColor(context), .srcIn),
+                        ),
                       ),
                       Text(
                         'need_help_with_order'.tr(),
-                        style: const TextStyle(
-                          fontSize: 14.0,
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.neutral900,
+                        style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                          fontWeight: .bold,
                         ),
                       ),
                     ],

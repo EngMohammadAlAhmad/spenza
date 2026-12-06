@@ -2,6 +2,8 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:spenza/core/themes/app_colors.dart';
 import 'package:spenza/core/themes/app_radius.dart';
+import 'package:spenza/core/utils/app_assets.dart';
+import 'package:spenza/core/widgets/app_icon_container.dart';
 import 'package:spenza/features/orders/domain/entities/order_details_entity.dart';
 
 class OrderDetailsProductsCard extends StatelessWidget {
@@ -22,13 +24,13 @@ class OrderDetailsProductsCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(16.0),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.neutralBackgroundSurfaceColor(context),
         borderRadius: AppRadius.upMedium,
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.03),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
+            blurRadius: 8.0,
+            offset: const Offset(0.0, 2.0),
           ),
         ],
       ),
@@ -38,10 +40,8 @@ class OrderDetailsProductsCard extends StatelessWidget {
         children: [
           Text(
             'products_count_title'.tr(args: ['${order.items.isNotEmpty ? order.items.length : order.itemsCount}']),
-            style: const TextStyle(
-              fontSize: 16.0,
-              fontWeight: FontWeight.bold,
-              color: AppColors.neutral900,
+            style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+              fontWeight: .bold,
             ),
           ),
 
@@ -79,10 +79,8 @@ class OrderDetailsProductsCard extends StatelessWidget {
                         children: [
                           Text(
                             item.productName,
-                            style: const TextStyle(
-                              fontSize: 13.0,
-                              fontWeight: FontWeight.bold,
-                              color: AppColors.neutral900,
+                            style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                              fontWeight: .bold,
                             ),
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
@@ -92,9 +90,8 @@ class OrderDetailsProductsCard extends StatelessWidget {
                             item.variantLabel.isNotEmpty
                                 ? '${item.variantLabel} × ${item.quantity}'
                                 : '${item.unitName} × ${item.quantity}',
-                            style: const TextStyle(
-                              fontSize: 11.0,
-                              color: AppColors.textSecondary,
+                            style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                              color: AppColors.tertiaryColor(context),
                             ),
                           ),
                         ],
@@ -106,10 +103,8 @@ class OrderDetailsProductsCard extends StatelessWidget {
                     // Price
                     Text(
                       '${formatter.format(item.lineTotal)} ${'sp_currency'.tr()}',
-                      style: const TextStyle(
-                        fontSize: 13.0,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.neutral900,
+                      style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                        fontWeight: .bold,
                       ),
                     ),
                   ],
@@ -117,9 +112,9 @@ class OrderDetailsProductsCard extends StatelessWidget {
               },
             ),
 
-          const Padding(
+          Padding(
             padding: EdgeInsets.symmetric(vertical: 12.0),
-            child: Divider(height: 1, color: Color(0xFFF3F4F6)),
+            child: Divider(height: 1, color:  AppColors.neutralBorderDefaultColor(context)),
           ),
 
           // Subtotals & Total
@@ -128,17 +123,14 @@ class OrderDetailsProductsCard extends StatelessWidget {
             children: [
               Text(
                 'delivery_title'.tr(),
-                style: const TextStyle(
-                  fontSize: 13.0,
-                  color: AppColors.textSecondary,
+                style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                  color: AppColors.textBodyColor(context),
                 ),
               ),
               Text(
                 '${formatter.format(deliveryFee)} ${'sp_currency'.tr()}',
-                style: const TextStyle(
-                  fontSize: 13.0,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.neutral900,
+                style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                  fontWeight: .bold,
                 ),
               ),
             ],
@@ -149,18 +141,14 @@ class OrderDetailsProductsCard extends StatelessWidget {
             children: [
               Text(
                 'total'.tr(),
-                style: const TextStyle(
-                  fontSize: 15.0,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.neutral900,
+                style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                  fontWeight: .w800,
                 ),
               ),
               Text(
                 '${formatter.format(order.total)} ${'sp_currency'.tr()}',
-                style: const TextStyle(
-                  fontSize: 16.0,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.neutral900,
+                style: Theme.of(context).textTheme.headlineSmall!.copyWith(
+                  fontWeight: .w800,
                 ),
               ),
             ],
@@ -171,18 +159,9 @@ class OrderDetailsProductsCard extends StatelessWidget {
   }
 
   Widget _buildItemPlaceholder() {
-    return Container(
-      width: 44.0,
-      height: 44.0,
-      decoration: BoxDecoration(
-        color: const Color(0xFFF3F4F6),
-        borderRadius: AppRadius.small,
-      ),
-      child: const Icon(
-        Icons.shopping_bag_outlined,
-        size: 22.0,
-        color: AppColors.neutral,
-      ),
+    return AppIconContainer(
+      iconPath: AppAssets.cartIcon,
+      size: 44.0,
     );
   }
 }

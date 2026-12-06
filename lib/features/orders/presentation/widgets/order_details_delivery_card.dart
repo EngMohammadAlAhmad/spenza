@@ -33,13 +33,13 @@ class OrderDetailsDeliveryCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(16.0),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.neutralBackgroundSurfaceColor(context),
         borderRadius: AppRadius.upMedium,
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.03),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
+            blurRadius: 8.0,
+            offset: const Offset(0.0, 2.0),
           ),
         ],
       ),
@@ -48,37 +48,31 @@ class OrderDetailsDeliveryCard extends StatelessWidget {
         children: [
           Text(
             'deliver_to_title'.tr(),
-            style: const TextStyle(
-              fontSize: 16.0,
-              fontWeight: FontWeight.bold,
-              color: AppColors.neutral900,
+            style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+              fontWeight: .bold,
             ),
           ),
           const SizedBox(height: 8.0),
           Text(
             addressTitle,
-            style: const TextStyle(
-              fontSize: 14.0,
-              fontWeight: FontWeight.bold,
-              color: AppColors.neutral900,
+            style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+              fontWeight: .bold,
             ),
           ),
           if (addressDetails.isNotEmpty) ...[
             const SizedBox(height: 4.0),
             Text(
               addressDetails,
-              style: const TextStyle(
-                fontSize: 12.0,
-                color: AppColors.textSecondary,
+              style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                color: AppColors.tertiaryColor(context),
               ),
             ),
           ],
           const SizedBox(height: 6.0),
           Text(
             deliveryInfo,
-            style: const TextStyle(
-              fontSize: 12.0,
-              color: AppColors.textSecondary,
+            style: Theme.of(context).textTheme.bodySmall!.copyWith(
+              color: AppColors.tertiaryColor(context),
             ),
           ),
         ],

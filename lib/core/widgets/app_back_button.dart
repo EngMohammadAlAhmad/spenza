@@ -25,14 +25,13 @@ class AppBackButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final VoidCallback effectiveOnTap = onTap ??
-            () {
-          if (context.canPop()) {
-            context.pop();
-          } else if (Navigator.of(context).canPop()) {
-            Navigator.of(context).pop();
-          }
-        };
+    final VoidCallback effectiveOnTap = onTap ?? () {
+      if (context.canPop()) {
+        context.pop();
+      } else if (Navigator.of(context).canPop()) {
+        Navigator.of(context).pop();
+      }
+    };
 
     return InkWell(
       onTap: effectiveOnTap,

@@ -49,7 +49,7 @@ class CapturedReceiptPreviewDialog extends StatelessWidget {
     final isTabletLandscape = context.isTabletLandscape;
 
     return Dialog(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.neutralBackgroundSurfaceColor(context),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(24.0),
       ),
@@ -68,10 +68,9 @@ class CapturedReceiptPreviewDialog extends StatelessWidget {
             children: [
               Text(
                 'preview_captured_receipt'.tr(),
-                style: const TextStyle(
-                  fontSize: 18.0,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.neutral900,
+                style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                  fontWeight: .bold,
+                  color: AppColors.textBodyColor(context),
                 ),
               ),
               const SizedBox(height: 16.0),
@@ -81,12 +80,8 @@ class CapturedReceiptPreviewDialog extends StatelessWidget {
                   maxHeight: isTabletLandscape ? 300.0 : 260.0,
                 ),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF9FAFB),
+                  color: AppColors.neutralBackgroundCanvasColor(context),
                   borderRadius: AppRadius.medium,
-                  border: Border.all(
-                    color: const Color(0xFFE5E7EB),
-                    width: 1.0,
-                  ),
                 ),
                 child: ClipRRect(
                   borderRadius: AppRadius.medium,

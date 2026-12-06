@@ -63,7 +63,9 @@ abstract class  LocaleKeys {
   static const enter_otp = 'enter_otp';
   static const otp_sent_to = 'otp_sent_to';
   static const welcome_title = 'welcome_title';
+  static const login_title = 'login_title';
   static const welcome_subtitle = 'welcome_subtitle';
+  static const login_subtitle = 'login_subtitle';
   static const mobile_number = 'mobile_number';
   static const send_otp = 'send_otp';
   static const or = 'or';
@@ -202,7 +204,6 @@ abstract class  LocaleKeys {
   static const complete_order = 'complete_order';
   static const of = 'of';
   static const delivery_address_step_title = 'delivery_address_step_title';
-  static const please_select_delivery_address = 'please_select_delivery_address';
   static const delivery_and_payment_step_title = 'delivery_and_payment_step_title';
   static const review_and_confirm_step_title = 'review_and_confirm_step_title';
   static const copied_order_number = 'copied_order_number';
@@ -476,6 +477,10 @@ abstract class  LocaleKeys {
   static const entity = 'entity';
   static const submission_date = 'submission_date';
   static const back_to_my_account = 'back_to_my_account';
+  static const request_approved_title = 'request_approved_title';
+  static const request_approved_desc = 'request_approved_desc';
+  static const request_rejected_title = 'request_rejected_title';
+  static const request_rejected_desc = 'request_rejected_desc';
   static const upload_project_photo_title = 'upload_project_photo_title';
   static const upload_project_photo_subtitle = 'upload_project_photo_subtitle';
   static const photo_privacy_title = 'photo_privacy_title';
@@ -492,5 +497,6 @@ abstract class  LocaleKeys {
   static const splash_slogan_part1_rest = 'splash_slogan_part1_rest';
   static const splash_slogan_highlight_word = 'splash_slogan_highlight_word';
   static const splash_slogan_part2_rest = 'splash_slogan_part2_rest';
+  static const order = 'order';
 
 }

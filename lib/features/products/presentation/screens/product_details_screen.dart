@@ -45,7 +45,7 @@ class ProductDetailsScreen extends StatelessWidget {
           final data = state.dataState.data;
 
           return Scaffold(
-            backgroundColor: AppColors.neutralBackground,
+            backgroundColor: AppColors.neutralBackgroundCanvasColor(context),
             body: data != null
                 ? _buildContent(context, state, data)
                 : state.dataState.isError
@@ -108,8 +108,7 @@ class ProductDetailsScreen extends StatelessWidget {
 
     ProductUnitEntity? selectedUnit;
     try {
-      selectedUnit =
-          product.units.firstWhere((u) => u.id == state.selectedUnitId);
+      selectedUnit = product.units.firstWhere((u) => u.id == state.selectedUnitId);
     } catch (_) {
       selectedUnit = product.units.isNotEmpty ? product.units.first : null;
     }
@@ -154,7 +153,7 @@ class ProductDetailsScreen extends StatelessWidget {
                       const SizedBox(height: 24.0),
                       Text(
                         'description'.tr(),
-                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                        style: Theme.of(context).textTheme.bodyLarge!.copyWith(
                           fontWeight: FontWeight.w800,
                         ),
                       ).animate().fadeIn(delay: 1200.ms, duration: 600.ms),
@@ -356,10 +355,10 @@ class ProductDetailsScreen extends StatelessWidget {
               for (var option in product.variantOptions) ...[
                 Text(
                   option.name,
-                  style: Theme.of(context)
-                      .textTheme
-                      .bodyLarge!
-                      .copyWith(fontWeight: FontWeight.w800),
+                  style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.textPrimaryColor(context),
+                  ),
                 ).animate().fadeIn(delay: 950.ms, duration: 600.ms),
                 const SizedBox(height: 12),
                 ProductVariantOptions(
@@ -368,11 +367,11 @@ class ProductDetailsScreen extends StatelessWidget {
                       .toList(),
                   selectedId: state.selectedOptions[option.attributeId] ?? 0,
                   onSelected: (valId) => context.read<ProductDetailsBloc>().add(
-                        SelectVariantOptionEvent(
-                          attributeId: option.attributeId,
-                          valueId: valId,
-                        ),
-                      ),
+                    SelectVariantOptionEvent(
+                      attributeId: option.attributeId,
+                      valueId: valId,
+                    ),
+                  ),
                 ).animate().fadeIn(delay: 1020.ms, duration: 650.ms).slideY(
                       begin: 0.08,
                       end: 0,
@@ -402,14 +401,17 @@ class ProductDetailsScreen extends StatelessWidget {
               // Description
               Text(
                 'description'.tr(),
-                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                style: Theme.of(context).textTheme.bodyLarge!.copyWith(
                   fontWeight: FontWeight.w800,
+                  color: AppColors.textPrimaryColor(context),
                 ),
               ).animate().fadeIn(delay: 1200.ms, duration: 600.ms),
               const SizedBox(height: 12.0),
               Text(
                 product.description,
-                style: Theme.of(context).textTheme.bodyMedium,
+                style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                  color: AppColors.textBodyColor(context),
+                ),
               ).animate().fadeIn(delay: 1280.ms, duration: 650.ms),
 
               // Specifications
@@ -417,8 +419,9 @@ class ProductDetailsScreen extends StatelessWidget {
                 const SizedBox(height: 30.0),
                 Text(
                   'specifications'.tr(),
-                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                  style: Theme.of(context).textTheme.bodyLarge!.copyWith(
                     fontWeight: FontWeight.w800,
+                    color: AppColors.textPrimaryColor(context),
                   ),
                 ).animate().fadeIn(delay: 1320.ms, duration: 600.ms),
                 const SizedBox(height: 12.0),
@@ -445,7 +448,7 @@ class ProductDetailsScreen extends StatelessWidget {
                 curve: Curves.easeOutCubic,
               ),
 
-              const SizedBox(height: 48),
+              const SizedBox(height: 24.0),
 
               // Related Products
               ProductRelatedSection(relatedProducts: data.relatedProducts),

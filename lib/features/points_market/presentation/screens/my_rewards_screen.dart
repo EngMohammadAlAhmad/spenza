@@ -10,7 +10,7 @@ class MyRewardsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.neutralBackground,
+      backgroundColor: AppColors.neutralBackgroundCanvasColor(context),
       body: Column(
         children: [
           // Header
