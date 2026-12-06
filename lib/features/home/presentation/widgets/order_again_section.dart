@@ -179,17 +179,17 @@ class _EmptyOrderAgainCard extends StatelessWidget {
               children: [
                 Text(
                   'no_previous_orders_again'.tr(),
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.neutral900,
-                      ),
+                  style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.tertiaryColor(context),
+                  ),
                 ),
                 const SizedBox(height: 2.0),
                 Text(
                   'no_previous_orders_desc'.tr(),
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: AppColors.neutral,
-                      ),
+                  style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                    color: AppColors.textBodyColor(context),
+                  ),
                 ),
               ],
             ),

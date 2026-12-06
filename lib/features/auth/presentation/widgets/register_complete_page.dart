@@ -64,17 +64,17 @@ class _RegisterCompletePageState extends State<RegisterCompletePage> {
                 Text(
                   'create_account_title'.tr(),
                   style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-                        color: AppColors.primary,
-                        fontWeight: FontWeight.w700,
-                      ),
+                    color: AppColors.primaryColor(context),
+                    fontWeight: .bold,
+                  ),
                 ),
                 const SizedBox(height: 12.0),
                 Text(
                   'create_account_subtitle'.tr(),
                   textAlign: TextAlign.right,
                   style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                        color: AppColors.neutral,
-                      ),
+                    color: AppColors.textSecondary,
+                  ),
                 ),
                 const SizedBox(height: 32.0),
 
@@ -82,16 +82,16 @@ class _RegisterCompletePageState extends State<RegisterCompletePage> {
                 Text(
                   'full_name'.tr(),
                   style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: Colors.black,
-                        fontSize: 13.0,
-                      ),
+                    fontWeight: .bold,
+                    color: AppColors.textPrimaryColor(context),
+                    fontSize: 13.0,
+                  ),
                 ),
                 const SizedBox(height: 12.0),
                 CustomTextField(
                   controller: _nameController,
                   hintText: 'full_name_example'.tr(),
-                  fillColor: Colors.white,
+                  fillColor: AppColors.neutralBackgroundSurfaceColor(context),
                   borderColor: AppColors.primaryLight.withValues(alpha: 0.5),
                   onChanged: (_) => setState(() {}),
                 ),
@@ -109,19 +109,17 @@ class _RegisterCompletePageState extends State<RegisterCompletePage> {
                         width: 20.0,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: _agreedToTerms ? AppColors.primary : Colors.white,
+                          color: _agreedToTerms ? AppColors.primaryColor(context) : AppColors.neutralBackgroundSurfaceColor(context),
                           border: Border.all(
                             color: _agreedToTerms ? AppColors.primary : AppColors.neutral200,
                             width: 1.5,
                           ),
                         ),
-                        child: _agreedToTerms
-                            ? const Icon(
-                                Icons.check,
-                                size: 14.0,
-                                color: Colors.white,
-                              )
-                            : null,
+                        child: _agreedToTerms ? const Icon(
+                          Icons.check,
+                          size: 14.0,
+                          color: Colors.white,
+                        ) : null,
                       ),
                     ),
                     Expanded(
@@ -131,8 +129,9 @@ class _RegisterCompletePageState extends State<RegisterCompletePage> {
                             TextSpan(text: 'read_and_agree'.tr()),
                             TextSpan(
                               text: 'terms_of_use'.tr(),
-                              style: const TextStyle(
-                                color: AppColors.primary,
+                              style: TextStyle(
+                                color: AppColors.primaryColor(context),
+                                decorationColor: AppColors.primaryColor(context),
                                 fontWeight: FontWeight.bold,
                                 decoration: TextDecoration.underline,
                               ),
@@ -140,8 +139,9 @@ class _RegisterCompletePageState extends State<RegisterCompletePage> {
                             TextSpan(text: 'and'.tr()),
                             TextSpan(
                               text: 'privacy_policy'.tr(),
-                              style: const TextStyle(
-                                color: AppColors.primary,
+                              style: TextStyle(
+                                color: AppColors.primaryColor(context),
+                                decorationColor: AppColors.primaryColor(context),
                                 fontWeight: FontWeight.bold,
                                 decoration: TextDecoration.underline,
                               ),
@@ -149,7 +149,9 @@ class _RegisterCompletePageState extends State<RegisterCompletePage> {
                           ],
                         ),
                         textAlign: TextAlign.right,
-                        style: const TextStyle(fontSize: 13.0, color: AppColors.neutral),
+                        style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                          color: AppColors.textSecondary,
+                        ),
                       ),
                     ),
                   ],
@@ -180,14 +182,14 @@ class _RegisterCompletePageState extends State<RegisterCompletePage> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     spacing: 10.0,
                     children: [
-                      Image.asset(AppAssets.dottedLine),
+                      Image.asset(AppAssets.dottedLine, color: AppColors.neutralBorderStrongColor(context)),
                       Text(
                         'or'.tr(),
                         style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                              fontSize: 11.0,
-                            ),
+                          color: AppColors.textPrimaryColor(context),
+                        ),
                       ),
-                      Image.asset(AppAssets.dottedLine),
+                      Image.asset(AppAssets.dottedLine, color: AppColors.neutralBorderStrongColor(context)),
                     ],
                   ),
                 ),
@@ -200,8 +202,8 @@ class _RegisterCompletePageState extends State<RegisterCompletePage> {
                     child: Text(
                       'browse_as_guest'.tr(),
                       style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                            color: AppColors.primary,
-                          ),
+                        color: AppColors.primaryColor(context),
+                      ),
                     ),
                   ),
                 ),

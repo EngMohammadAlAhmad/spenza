@@ -10,6 +10,7 @@ import 'package:spenza/core/themes/app_radius.dart';
 import 'package:spenza/core/utils/app_assets.dart';
 import 'package:spenza/core/utils/responsive_utils.dart';
 import 'package:spenza/core/widgets/app_bottom_container.dart';
+import 'package:spenza/core/widgets/app_icon_container.dart';
 import 'package:spenza/core/widgets/custom_button.dart';
 import 'package:spenza/core/widgets/snackbar_service.dart';
 import 'package:spenza/features/orders/domain/entities/order_response_entity.dart';
@@ -340,7 +341,7 @@ class OrderSuccessScreen extends StatelessWidget {
                                 width: 64.0,
                                 height: 64.0,
                                 decoration: BoxDecoration(
-                                  color: Colors.white,
+                                  color: AppColors.neutralBackgroundSurfaceColor(context),
                                   borderRadius: AppRadius.large,
                                 ),
                                 alignment: Alignment.center,
@@ -383,13 +384,17 @@ class OrderSuccessScreen extends StatelessWidget {
                               vertical: 10.0,
                             ),
                             decoration: BoxDecoration(
-                              color: Colors.white.withValues(alpha: 0.2),
+                              color: AppColors.neutralBackgroundSurfaceColor(context).withValues(alpha: 0.2),
                               borderRadius: AppRadius.upMedium,
                             ),
                             child: Row(
                               children: [
-                                SvgPicture.asset(
-                                  AppAssets.roundedIconWhite,
+                                AppIconContainer(
+                                  iconPath: AppAssets.iconSmall,
+                                  size: 30.0,
+                                  iconSize: 18.0,
+                                  isCircle: true,
+                                  applyIconColor: false,
                                 ),
                                 const SizedBox(width: 8.0),
                                 Expanded(

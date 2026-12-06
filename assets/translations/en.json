@@ -214,6 +214,7 @@
   "track_your_order": "Track Order",
   "continue_shopping": "Continue Shopping",
   "select_governorate_and_area_error": "Please select governorate and area",
+  "please_select_delivery_address": "Please select a delivery address",
   "address_saved_success": "Address saved successfully",
   "new_address": "New Address",
   "address_type": "Address Type",
@@ -472,6 +473,7 @@
   "request_number": "Request Number",
   "entity": "Organization",
   "submission_date": "Submission Date",
+  "status": "Status",
   "back_to_my_account": "Back to My Account",
   "request_approved_title": "Request Approved",
   "request_approved_desc": "Your business account is activated. You can now enjoy wholesale benefits.",
@@ -493,5 +495,6 @@
   "splash_slogan_part1_rest": " you need... ",
   "splash_slogan_highlight_word": "closer",
   "splash_slogan_part2_rest": " than you think.",
-  "order": "Order"
+  "order": "Order",
+  "in_progress": "Work in progress"
 }

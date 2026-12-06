@@ -214,6 +214,7 @@
   "track_your_order": "تابع طلبك",
   "continue_shopping": "كمل تسوق",
   "select_governorate_and_area_error": "الرجاء اختيار المحافظة والمنطقة",
+  "please_select_delivery_address": "الرجاء اختيار عنوان التوصيل",
   "address_saved_success": "تم حفظ العنوان بنجاح",
   "new_address": "عنوان جديد",
   "address_type": "نوع العنوان",
@@ -472,6 +473,7 @@
   "request_number": "رقم الطلب",
   "entity": "الجهة",
   "submission_date": "تاريخ التقديم",
+  "status": "الحالة",
   "back_to_my_account": "رجوع لحسابي",
   "request_approved_title": "تم قبول طلبك",
   "request_approved_desc": "تم تفعيل حساب الأعمال الخاص بك. يمكنك الآن الاستفادة من كافة مزايا حساب الأعمال.",
@@ -493,5 +495,6 @@
   "splash_slogan_part1_rest": " ما تحتاجه... ",
   "splash_slogan_highlight_word": "أقرب",
   "splash_slogan_part2_rest": " مما تتخيل.",
-  "order": "الطلب"
+  "order": "الطلب",
+  "in_progress": "قيد الإنجاز"
 }

@@ -495,7 +495,7 @@ class _AddAddressViewState extends State<_AddAddressView> {
                           child: CustomTextField(
                             controller: _phoneController,
                             style: Theme.of(context).textTheme.bodyLarge!.copyWith(
-                              color: AppColors.neutral900,
+                              color: AppColors.textPrimaryColor(context),
                             ),
                             inputFormatters: [
                               FilteringTextInputFormatter.digitsOnly,
@@ -509,7 +509,7 @@ class _AddAddressViewState extends State<_AddAddressView> {
                                 const SizedBox(width: 8.0),
                                 Text(
                                   '+963',
-                                  style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                                  style: Theme.of(context).textTheme.bodyLarge!.copyWith(
                                     color: AppColors.tertiaryColor(context),
                                     fontWeight: .bold,
                                   ),

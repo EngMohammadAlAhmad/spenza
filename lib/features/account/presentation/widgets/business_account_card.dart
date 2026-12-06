@@ -4,6 +4,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:spenza/core/themes/app_colors.dart';
 import 'package:spenza/core/themes/app_radius.dart';
 import 'package:spenza/core/utils/app_assets.dart';
+import 'package:spenza/core/widgets/app_icon_container.dart';
 
 class BusinessAccountCard extends StatelessWidget {
   final VoidCallback? onTap;
@@ -39,7 +40,13 @@ class BusinessAccountCard extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 14.0),
             child: Row(
               children: [
-                SvgPicture.asset(AppAssets.enterpriseIcon),
+                AppIconContainer(
+                  iconPath: AppAssets.enterpriseIcon,
+                  size: 48.0,
+                  applyIconColor: false,
+                  borderRadius: AppRadius.mediumPlus,
+                  backgroundColor: AppColors.neutralBackgroundSurfaceColor(context),
+                ),
                 const SizedBox(width: 12.0),
 
                 // Middle: Description

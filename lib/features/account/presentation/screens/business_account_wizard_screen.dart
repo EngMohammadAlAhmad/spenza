@@ -259,9 +259,11 @@ class __BusinessAccountWizardContentState
               titleWidget: _buildAnimatedHeaderTitle(context),
               subtitle: _currentStep == 1 ? 'step_1_of_2'.tr() : 'step_2_of_2'.tr(),
               headerStyle: AppHeaderStyle.light,
+              backgroundColor: AppColors.neutralBackgroundCanvasColor(context),
               showBackButton: true,
               onBackPressed: isLoading ? null : _goToPreviousStep,
               bottomNavigationBar: AppBottomContainer(
+                backgroundColor: AppColors.neutralBackgroundSurfaceColor(context),
                 padding: const EdgeInsets.fromLTRB(16.0, 12.0, 16.0, 0.0),
                 child: CustomButton(
                   text: _currentStep == 1
@@ -309,8 +311,7 @@ class __BusinessAccountWizardContentState
                         SingleChildScrollView(
                           key: const ValueKey('step_2_scroll_view'),
                           physics: const BouncingScrollPhysics(),
-                          padding:
-                              const EdgeInsets.fromLTRB(20.0, 10.0, 20.0, 32.0),
+                          padding: const EdgeInsets.fromLTRB(20.0, 10.0, 20.0, 32.0),
                           child: BusinessAccountStep2Widget(
                             projectImage: _projectImage,
                             onPickImage: _pickImage,

@@ -57,7 +57,7 @@ class _LoginScreenState extends State<LoginScreen> {
         _previousStep();
       },
       child: ColoredBox(
-        color: AppColors.backgroundLight,
+        color: AppColors.neutralBackgroundCanvasColor(context),
         child: Stack(
           children: [
             const PatternBackground(), // full screen, not affected by the keyboard

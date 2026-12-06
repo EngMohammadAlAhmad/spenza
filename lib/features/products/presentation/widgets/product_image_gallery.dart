@@ -38,6 +38,7 @@ class ProductImageGallery extends StatefulWidget {
   final String? model3d;
   final Widget? child;
   final bool isTabletLandscape;
+  final EdgeInsets? thumbnailPadding;
 
   const ProductImageGallery({
     super.key,
@@ -48,6 +49,7 @@ class ProductImageGallery extends StatefulWidget {
     this.model3d,
     this.child,
     this.isTabletLandscape = false,
+    this.thumbnailPadding,
   });
 
   @override
@@ -99,10 +101,19 @@ class _ProductImageGalleryState extends State<ProductImageGallery> {
     _allMedia = media;
   }
 
+  double _calculateRowHeight(EdgeInsets padding) {
+    const double itemHeight = 60.0;
+    const double selectedScale = 1.08;
+    const double shadowBuffer = 8.0;
+    return (itemHeight * selectedScale) + padding.top + padding.bottom + shadowBuffer;
+  }
+
   @override
   Widget build(BuildContext context) {
     final currentItem = _allMedia[_currentIndex];
     final isTablet = widget.isTabletLandscape || context.isTabletLandscape;
+    final padding = widget.thumbnailPadding ?? const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0);
+    final thumbnailRowHeight = _calculateRowHeight(padding);
 
     if (isTablet) {
       return Column(
@@ -118,8 +129,8 @@ class _ProductImageGalleryState extends State<ProductImageGallery> {
               boxShadow: [
                 BoxShadow(
                   color: Colors.black.withValues(alpha: 0.04),
-                  blurRadius: 20,
-                  offset: const Offset(0, 10),
+                  blurRadius: 20.0,
+                  offset: const Offset(0.0, 10.0),
                 ),
               ],
             ),
@@ -271,7 +282,7 @@ class _ProductImageGalleryState extends State<ProductImageGallery> {
                           boxShadow: [
                             BoxShadow(
                               color: AppColors.primary.withValues(alpha: 0.3),
-                              blurRadius: 10,
+                              blurRadius: 10.0,
                               offset: const Offset(0.0, 4.0),
                             ),
                           ],
@@ -304,75 +315,76 @@ class _ProductImageGalleryState extends State<ProductImageGallery> {
 
           // Media Row (Thumbnails/Icons)
           SizedBox(
-            height: 76.0,
+            height: thumbnailRowHeight,
             child: ListView.separated(
               clipBehavior: Clip.none,
-              padding: const EdgeInsets.symmetric(vertical: 6.0),
+              padding: padding,
               scrollDirection: Axis.horizontal,
               itemCount: _allMedia.length,
               separatorBuilder: (_, _) => const SizedBox(width: 10.0),
               itemBuilder: (context, index) {
                 final item = _allMedia[index];
                 final isSelected = _currentIndex == index;
-                return AnimatedScale(
-                  scale: isSelected ? 1.08 : 1.0,
-                  duration: const Duration(milliseconds: 350),
-                  curve: Curves.easeOutBack,
-                  child: GestureDetector(
-                    onTap: () => setState(() => _currentIndex = index),
-                    child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 350),
-                      width: 60.0,
-                      height: 60.0,
-                      decoration: BoxDecoration(
-                        color: isSelected ? AppColors.secondary.withValues(alpha: 0.1) : Colors.white,
-                        borderRadius: AppRadius.large,
-                        border: Border.all(
-                          color: isSelected ? AppColors.secondary : AppColors.fillColor,
-                          width: isSelected ? 2.5 : 1.5,
-                        ),
-                        boxShadow: isSelected ? [
-                          BoxShadow(
-                            color: AppColors.secondary.withValues(alpha: 0.25),
-                            blurRadius: 10.0,
-                            offset: const Offset(0.0, 4.0),
-                          )
-                        ] : [
-                          BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.03),
-                            blurRadius: 4.0,
-                            offset: const Offset(0.0, 2.0),
+                return Center(
+                  child: AnimatedScale(
+                    scale: isSelected ? 1.08 : 1.0,
+                    duration: const Duration(milliseconds: 350),
+                    curve: Curves.easeOutBack,
+                    child: GestureDetector(
+                      onTap: () => setState(() => _currentIndex = index),
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 350),
+                        width: 60.0,
+                        height: 60.0,
+                        decoration: BoxDecoration(
+                          color: isSelected ? AppColors.secondary.withValues(alpha: 0.1) : Colors.white,
+                          borderRadius: AppRadius.large,
+                          border: Border.all(
+                            color: isSelected ? AppColors.secondary : AppColors.fillColor,
+                            width: isSelected ? 2.5 : 1.5,
                           ),
-                        ],
-                      ),
-                      child: Stack(
-                        alignment: Alignment.center,
-                        children: [
-                          if (item.type == GalleryItemType.image && item.url != null)
-                            ClipRRect(
-                              borderRadius: AppRadius.upMedium,
-                              child: CachedNetworkImage(
-                                imageUrl: item.url!,
-                                fit: BoxFit.cover,
-                                width: double.infinity,
-                                height: double.infinity,
-                              ),
+                          boxShadow: isSelected ? [
+                            BoxShadow(
+                              color: AppColors.secondary.withValues(alpha: 0.25),
+                              blurRadius: 10.0,
+                              offset: const Offset(0.0, 4.0),
                             )
-                          else
-                            _buildThumbnailIcon(item.type, isSelected),
-                          if (item.type == GalleryItemType.model3d)
-                            const Icon(Icons.view_in_ar_rounded, color: Colors.white, size: 24),
-                        ],
+                          ] : [
+                            BoxShadow(
+                              color: Colors.black.withValues(alpha: 0.03),
+                              blurRadius: 4.0,
+                              offset: const Offset(0.0, 2.0),
+                            ),
+                          ],
+                        ),
+                        child: Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            if (item.type == GalleryItemType.image && item.url != null)
+                              ClipRRect(
+                                borderRadius: AppRadius.upMedium,
+                                child: CachedNetworkImage(
+                                  imageUrl: item.url!,
+                                  fit: BoxFit.cover,
+                                  width: double.infinity,
+                                  height: double.infinity,
+                                ),
+                              )
+                            else
+                              _buildThumbnailIcon(item.type, isSelected),
+                            if (item.type == GalleryItemType.model3d)
+                              const Icon(Icons.view_in_ar_rounded, color: Colors.white, size: 24),
+                          ],
+                        ),
                       ),
                     ),
+                  ).animate()
+                      .fadeIn(delay: (350 + index * 120).ms, duration: 700.ms)
+                      .scale(
+                    begin: const Offset(0.5, 0.5),
+                    duration: 700.ms,
+                    curve: Curves.easeOutBack,
                   ),
-                )
-                    .animate()
-                    .fadeIn(delay: (350 + index * 120).ms, duration: 700.ms)
-                    .scale(
-                  begin: const Offset(0.5, 0.5),
-                  duration: 700.ms,
-                  curve: Curves.easeOutBack,
                 );
               },
             ),
@@ -602,77 +614,77 @@ class _ProductImageGalleryState extends State<ProductImageGallery> {
                 const SizedBox(height: 20.0),
                 // Media Row (Thumbnails/Icons)
                 SizedBox(
-                  height: 76.0,
+                  height: thumbnailRowHeight,
                   child: ListView.separated(
                     clipBehavior: Clip.none,
-                    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 6.0),
+                    padding: padding,
+                    physics: const BouncingScrollPhysics(),
                     scrollDirection: Axis.horizontal,
                     itemCount: _allMedia.length,
                     separatorBuilder: (_, _) => const SizedBox(width: 10.0),
                     itemBuilder: (context, index) {
                       final item = _allMedia[index];
                       final isSelected = _currentIndex == index;
-                      return AnimatedScale(
-                        scale: isSelected ? 1.08 : 1.0,
-                        duration: const Duration(milliseconds: 350),
-                        curve: Curves.easeOutBack,
-                        child: GestureDetector(
-                          onTap: () => setState(() => _currentIndex = index),
-                          child: AnimatedContainer(
-                            duration: const Duration(milliseconds: 350),
-                            width: 60.0,
-                            height: 60.0,
-                            decoration: BoxDecoration(
-                              color: isSelected ? AppColors.secondaryTintColor(context) : AppColors.neutralBackgroundSurfaceColor(context),
-                              borderRadius: AppRadius.large,
-                              border: isSelected ? Border.all(
-                                color: AppColors.secondaryColor(context),
-                                width: 1.0,
-                              ) : null,
-                              boxShadow: isSelected
-                                  ? [
-                                BoxShadow(
-                                  color: AppColors.secondary.withValues(alpha: 0.25),
-                                  blurRadius: 10,
-                                  offset: const Offset(0, 4),
-                                )
-                              ]
-                                  : [
-                                BoxShadow(
-                                  color: Colors.black.withValues(alpha: 0.03),
-                                  blurRadius: 4,
-                                  offset: const Offset(0, 2),
-                                ),
-                              ],
-                            ),
-                            child: Stack(
-                              alignment: Alignment.center,
-                              children: [
-                                if (item.type == GalleryItemType.image && item.url != null)
-                                  ClipRRect(
-                                    borderRadius: AppRadius.upMedium,
-                                    child: CachedNetworkImage(
-                                      imageUrl: item.url!,
-                                      fit: BoxFit.cover,
-                                      width: double.infinity,
-                                      height: double.infinity,
-                                    ),
+                      return Center(
+                        child: AnimatedScale(
+                          scale: isSelected ? 1.08 : 1.0,
+                          duration: const Duration(milliseconds: 350),
+                          curve: Curves.easeOutBack,
+                          child: GestureDetector(
+                            onTap: () => setState(() => _currentIndex = index),
+                            child: AnimatedContainer(
+                              duration: const Duration(milliseconds: 350),
+                              width: 60.0,
+                              height: 60.0,
+                              decoration: BoxDecoration(
+                                color: isSelected ? AppColors.secondaryTintColor(context) : AppColors.neutralBackgroundSurfaceColor(context),
+                                borderRadius: AppRadius.large,
+                                border: isSelected ? Border.all(
+                                  color: AppColors.secondaryColor(context),
+                                  width: 1.0,
+                                ) : null,
+                                boxShadow: isSelected ? [
+                                  BoxShadow(
+                                    color: AppColors.secondary.withValues(alpha: 0.25),
+                                    blurRadius: 10.0,
+                                    offset: const Offset(0.0, 4.0),
                                   )
-                                else
-                                  _buildThumbnailIcon(item.type, isSelected),
-                                if (item.type == GalleryItemType.model3d)
-                                  const Icon(Icons.view_in_ar_rounded, color: Colors.white, size: 24),
-                              ],
+                                ] : [
+                                  BoxShadow(
+                                    color: Colors.black.withValues(alpha: 0.03),
+                                    blurRadius: 4.0,
+                                    offset: const Offset(0.0, 2.0),
+                                  ),
+                                ],
+                              ),
+                              child: Stack(
+                                alignment: Alignment.center,
+                                children: [
+                                  if (item.type == GalleryItemType.image && item.url != null)
+                                    ClipRRect(
+                                      borderRadius: AppRadius.upMedium,
+                                      child: CachedNetworkImage(
+                                        imageUrl: item.url!,
+                                        fit: BoxFit.cover,
+                                        width: double.infinity,
+                                        height: double.infinity,
+                                      ),
+                                    )
+                                  else
+                                    _buildThumbnailIcon(item.type, isSelected),
+                                  if (item.type == GalleryItemType.model3d)
+                                    const Icon(Icons.view_in_ar_rounded, color: Colors.white, size: 24),
+                                ],
+                              ),
                             ),
                           ),
+                        ).animate()
+                            .fadeIn(delay: (350 + index * 120).ms, duration: 700.ms)
+                            .scale(
+                          begin: const Offset(0.5, 0.5),
+                          duration: 700.ms,
+                          curve: Curves.easeOutBack,
                         ),
-                      )
-                          .animate()
-                          .fadeIn(delay: (350 + index * 120).ms, duration: 700.ms)
-                          .scale(
-                        begin: const Offset(0.5, 0.5),
-                        duration: 700.ms,
-                        curve: Curves.easeOutBack,
                       );
                     },
                   ),

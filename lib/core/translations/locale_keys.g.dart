@@ -218,6 +218,7 @@ abstract class  LocaleKeys {
   static const track_your_order = 'track_your_order';
   static const continue_shopping = 'continue_shopping';
   static const select_governorate_and_area_error = 'select_governorate_and_area_error';
+  static const please_select_delivery_address = 'please_select_delivery_address';
   static const address_saved_success = 'address_saved_success';
   static const new_address = 'new_address';
   static const address_type = 'address_type';
@@ -476,6 +477,7 @@ abstract class  LocaleKeys {
   static const request_number = 'request_number';
   static const entity = 'entity';
   static const submission_date = 'submission_date';
+  static const status = 'status';
   static const back_to_my_account = 'back_to_my_account';
   static const request_approved_title = 'request_approved_title';
   static const request_approved_desc = 'request_approved_desc';
@@ -498,5 +500,6 @@ abstract class  LocaleKeys {
   static const splash_slogan_highlight_word = 'splash_slogan_highlight_word';
   static const splash_slogan_part2_rest = 'splash_slogan_part2_rest';
   static const order = 'order';
+  static const in_progress = 'in_progress';
 
 }

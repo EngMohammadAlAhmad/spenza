@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:spenza/core/routes/route_paths.dart';
+import 'package:spenza/core/themes/app_colors.dart';
 import 'package:spenza/core/themes/app_radius.dart';
 import 'package:spenza/core/utils/app_size.dart';
 
@@ -14,12 +15,12 @@ enum SnackbarType {
 
 class SnackbarConfig {
   final Color backgroundColor;
-  final Color foregroundColor;
+  final Color? foregroundColor;
   final IconData icon;
 
   const SnackbarConfig({
     required this.backgroundColor,
-    required this.foregroundColor,
+    this.foregroundColor,
     required this.icon,
   });
 }
@@ -30,22 +31,18 @@ class SnackbarService {
   static final Map<SnackbarType, SnackbarConfig> _configs = {
     SnackbarType.success: const SnackbarConfig(
       backgroundColor: Color(0xFF10B981), // Green
-      foregroundColor: Colors.white,
       icon: Icons.check_circle_outline,
     ),
     SnackbarType.error: const SnackbarConfig(
       backgroundColor: Color(0xFFEF4444), // Red
-      foregroundColor: Colors.white,
       icon: Icons.error_outline,
     ),
     SnackbarType.warning: const SnackbarConfig(
       backgroundColor: Color(0xFFF59E0B), // Orange
-      foregroundColor: Colors.white,
       icon: Icons.warning_amber_outlined,
     ),
     SnackbarType.info: const SnackbarConfig(
       backgroundColor: Color(0xFF3B82F6), // Blue
-      foregroundColor: Colors.white,
       icon: Icons.info_outline,
     ),
   };
@@ -67,7 +64,7 @@ class SnackbarService {
       }) {
     final config = _configs[type]!;
     final effectiveBackgroundColor = backgroundColor ?? config.backgroundColor;
-    final effectiveForegroundColor = foregroundColor ?? config.foregroundColor;
+    final effectiveForegroundColor = foregroundColor ?? config.foregroundColor ?? AppColors.neutralBackgroundColor(context);
     final effectiveIcon = icon ?? config.icon;
 
     // Dismiss previous snackbar if exists

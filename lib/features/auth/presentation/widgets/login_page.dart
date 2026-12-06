@@ -68,23 +68,23 @@ class _LoginPageState extends State<LoginPage> {
                           Text(
                             'welcome_title'.tr(),
                             style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-                                  color: AppColors.primary,
-                                  fontWeight: FontWeight.w700,
-                                ),
+                              color: AppColors.primaryColor(context),
+                              fontWeight: .bold,
+                            ),
                           ),
                           const SizedBox(height: 12.0),
                           Text(
                             'welcome_subtitle'.tr(),
                             style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                                  color: AppColors.neutral,
-                                ),
+                              color: AppColors.textSecondary,
+                            ),
                           ),
                           const SizedBox(height: 32.0),
                           Text(
                             'mobile_number'.tr(),
                             style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                              fontWeight: FontWeight.bold,
-                              color: Colors.black,
+                              fontWeight: .bold,
+                              color: AppColors.textPrimaryColor(context),
                               fontSize: 13.0,
                             ),
                           ),
@@ -95,15 +95,10 @@ class _LoginPageState extends State<LoginPage> {
                             text: 'send_otp'.tr(),
                             height: 56.0,
                             isLoading: state.isLoading,
-                            onPressed: _isPhoneValid && !state.isLoading
-                                ? () {
-                                    final phone =
-                                        '0${widget.phoneController.text.replaceAll(' ', '')}';
-                                    context
-                                        .read<AuthBloc>()
-                                        .add(RequestOtpEvent(phone));
-                                  }
-                                : null,
+                            onPressed: _isPhoneValid && !state.isLoading ? () {
+                              final phone = '0${widget.phoneController.text.replaceAll(' ', '')}';
+                              context.read<AuthBloc>().add(RequestOtpEvent(phone));
+                            } : null,
                           ),
                           const SizedBox(height: 48.0),
                           Center(
@@ -111,14 +106,14 @@ class _LoginPageState extends State<LoginPage> {
                               mainAxisAlignment: MainAxisAlignment.center,
                               spacing: 10.0,
                               children: [
-                                Image.asset(AppAssets.dottedLine),
+                                Image.asset(AppAssets.dottedLine, color: AppColors.neutralBorderStrongColor(context)),
                                 Text(
                                   'or'.tr(),
                                   style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                                        fontSize: 11.0,
-                                      ),
+                                    color: AppColors.textPrimaryColor(context),
+                                  ),
                                 ),
-                                Image.asset(AppAssets.dottedLine),
+                                Image.asset(AppAssets.dottedLine, color: AppColors.neutralBorderStrongColor(context)),
                               ],
                             ),
                           ),
@@ -129,9 +124,8 @@ class _LoginPageState extends State<LoginPage> {
                               child: Text(
                                 'browse_as_guest'.tr(),
                                 style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                                      color: AppColors.primary,
-                                      fontWeight: FontWeight.bold,
-                                    ),
+                                  color: AppColors.primaryColor(context),
+                                ),
                               ),
                             ),
                           ),
@@ -154,7 +148,7 @@ class _LoginPageState extends State<LoginPage> {
       child: CustomTextField(
         controller: widget.phoneController,
         style: Theme.of(context).textTheme.bodyLarge!.copyWith(
-          color: AppColors.neutral,
+          color: AppColors.textPrimaryColor(context),
         ),
         onChanged: (_) => setState(() {}),
         inputFormatters: [
@@ -169,10 +163,10 @@ class _LoginPageState extends State<LoginPage> {
             const SizedBox(width: 8.0),
             Text(
               '+963',
-              style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                    color: AppColors.neutral700,
-                    fontWeight: FontWeight.bold,
-                  ),
+              style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                color: AppColors.textBodyColor(context),
+                fontWeight: .bold,
+              ),
             ),
             SizedBox(
               width: 25.0,
@@ -187,7 +181,7 @@ class _LoginPageState extends State<LoginPage> {
         forPhone: true,
         borderColor: AppColors.primaryLight.withValues(alpha: 0.5),
         hintText: '9xx xxx xxx',
-        fillColor: Colors.white,
+        fillColor: AppColors.neutralBackgroundSurfaceColor(context),
       ),
     );
   }

@@ -11,6 +11,7 @@ import 'package:spenza/core/utils/app_assets.dart';
 import 'package:spenza/core/utils/responsive_utils.dart';
 import 'package:spenza/core/widgets/app_bottom_container.dart';
 import 'package:spenza/core/widgets/app_header.dart';
+import 'package:spenza/core/widgets/app_icon_container.dart';
 import 'package:spenza/core/widgets/custom_button.dart';
 import 'package:spenza/features/account/presentation/blocs/wholesale_bloc/wholesale_bloc.dart';
 import 'package:spenza/features/account/presentation/blocs/wholesale_bloc/wholesale_event.dart';
@@ -39,7 +40,7 @@ class _BusinessAccountScreenContent extends StatelessWidget {
       builder: (context, state) {
         if (state.getStatus == RequestStatus.loading) {
           return Scaffold(
-            backgroundColor: AppColors.neutralBackground,
+            backgroundColor: AppColors.neutralBackgroundCanvasColor(context),
             body: Column(
               children: [
                 _buildHeader(context),
@@ -79,20 +80,17 @@ class _BusinessAccountScreenContent extends StatelessWidget {
             const SizedBox(height: 16.0),
             Text(
               'business_account_hero_title'.tr(),
-              style: const TextStyle(
-                fontSize: 18.0,
-                fontWeight: FontWeight.bold,
-                color: AppColors.neutral900,
+              style: Theme.of(context).textTheme.headlineSmall!.copyWith(
+                color: AppColors.textPrimaryColor(context),
+                fontWeight: .bold,
               ),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 6.0),
             Text(
               'business_account_hero_subtitle'.tr(),
-              style: const TextStyle(
-                fontSize: 13.0,
-                color: AppColors.textSecondary,
-                height: 1.4,
+              style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                color: AppColors.tertiaryColor(context),
               ),
               textAlign: TextAlign.center,
             ),
@@ -146,7 +144,7 @@ class _BusinessAccountScreenContent extends StatelessWidget {
         }
 
         return Scaffold(
-          backgroundColor: AppColors.neutralBackground,
+          backgroundColor: AppColors.neutralBackgroundCanvasColor(context),
           body: Column(
             children: [
               // Fixed Header
@@ -163,6 +161,7 @@ class _BusinessAccountScreenContent extends StatelessWidget {
             ],
           ),
           bottomNavigationBar: AppBottomContainer(
+            backgroundColor: AppColors.neutralBackgroundSurfaceColor(context),
             padding: const EdgeInsets.fromLTRB(16.0, 12.0, 16.0, 0.0),
             child: CustomButton(
               text: 'start_request'.tr(),
@@ -202,7 +201,7 @@ class _BusinessAccountScreenContent extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(16.0),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.neutralBackgroundSurfaceColor(context),
         borderRadius: AppRadius.large,
         boxShadow: [
           BoxShadow(
@@ -216,16 +215,19 @@ class _BusinessAccountScreenContent extends StatelessWidget {
         spacing: 14.0,
         children: [
           _buildFeatureRow(
+            context,
             iconPath: AppAssets.offersAndDiscountsIcon,
             title: 'business_feature_1_title'.tr(),
             subtitle: 'business_feature_1_sub'.tr(),
           ),
           _buildFeatureRow(
+            context,
             iconPath: AppAssets.packageIcon,
             title: 'business_feature_2_title'.tr(),
             subtitle: 'business_feature_2_sub'.tr(),
           ),
           _buildFeatureRow(
+            context,
             iconPath: AppAssets.truckIcon,
             title: 'business_feature_3_title'.tr(),
             subtitle: 'business_feature_3_sub'.tr(),
@@ -235,7 +237,7 @@ class _BusinessAccountScreenContent extends StatelessWidget {
     );
   }
 
-  Widget _buildFeatureRow({
+  Widget _buildFeatureRow(BuildContext context, {
     required String iconPath,
     required String title,
     required String subtitle,
@@ -243,23 +245,13 @@ class _BusinessAccountScreenContent extends StatelessWidget {
     return Row(
       spacing: 12.0,
       children: [
-        Container(
-          width: 40.0,
-          height: 40.0,
-          decoration: BoxDecoration(
-            color: AppColors.thirdAccent,
-            borderRadius: AppRadius.medium,
-          ),
-          alignment: Alignment.center,
-          child: SvgPicture.asset(
-            iconPath,
-            width: 20.0,
-            height: 20.0,
-            colorFilter: const ColorFilter.mode(
-              AppColors.blue,
-              BlendMode.srcIn,
-            ),
-          ),
+        AppIconContainer(
+          iconPath: iconPath,
+          size: 40.0,
+          iconSize: 20.0,
+          iconColor: AppColors.blue,
+          borderRadius: AppRadius.medium,
+          backgroundColor: AppColors.thirdAccentColor(context),
         ),
         Expanded(
           child: Column(
@@ -268,17 +260,15 @@ class _BusinessAccountScreenContent extends StatelessWidget {
             children: [
               Text(
                 title,
-                style: const TextStyle(
-                  fontSize: 14.0,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.neutral900,
+                style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                  fontWeight: .bold,
+                  color: AppColors.textPrimaryColor(context),
                 ),
               ),
               Text(
                 subtitle,
-                style: const TextStyle(
-                  fontSize: 12.0,
-                  color: AppColors.textSecondary,
+                style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                  color: AppColors.tertiaryColor(context),
                 ),
               ),
             ],
@@ -293,7 +283,7 @@ class _BusinessAccountScreenContent extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(18.0),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.neutralBackgroundSurfaceColor(context),
         borderRadius: AppRadius.large,
         boxShadow: [
           BoxShadow(
@@ -309,48 +299,45 @@ class _BusinessAccountScreenContent extends StatelessWidget {
         children: [
           Text(
             'how_it_works'.tr(),
-            style: const TextStyle(
-              fontSize: 16.0,
-              fontWeight: FontWeight.bold,
-              color: AppColors.neutral900,
+            style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+              fontWeight: .bold,
+              color: AppColors.textPrimaryColor(context),
             ),
           ),
-          _buildStepRow('1', 'business_step_1'.tr()),
-          _buildStepRow('2', 'business_step_2'.tr()),
-          _buildStepRow('3', 'business_step_3'.tr()),
-          _buildStepRow('4', 'business_step_4'.tr()),
+          _buildStepRow(context, '1', 'business_step_1'.tr()),
+          _buildStepRow(context, '2', 'business_step_2'.tr()),
+          _buildStepRow(context, '3', 'business_step_3'.tr()),
+          _buildStepRow(context, '4', 'business_step_4'.tr()),
         ],
       ),
     );
   }
 
-  Widget _buildStepRow(String number, String text) {
+  Widget _buildStepRow(BuildContext context, String number, String text) {
     return Row(
       spacing: 12.0,
       children: [
         Container(
           width: 24.0,
           height: 24.0,
-          decoration: const BoxDecoration(
-            color: Color(0xFFFDE8E8),
+          decoration: BoxDecoration(
+            color: AppColors.primaryTintColor(context),
             shape: BoxShape.circle,
           ),
           alignment: Alignment.center,
           child: Text(
             number,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 12.0,
               fontWeight: FontWeight.bold,
-              color: Color(0xFFC74436),
+              color: AppColors.primaryColor(context),
             ),
           ),
         ),
         Text(
           text,
-          style: const TextStyle(
-            fontSize: 13.0,
-            fontWeight: FontWeight.w600,
-            color: AppColors.neutral900,
+          style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+            color: AppColors.textBodyColor(context),
           ),
         ),
       ],

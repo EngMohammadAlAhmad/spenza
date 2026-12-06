@@ -9,6 +9,7 @@ import 'package:spenza/core/utils/app_assets.dart';
 import 'package:spenza/core/utils/app_size.dart';
 import 'package:spenza/core/utils/responsive_utils.dart';
 import 'package:spenza/core/widgets/app_dashed_container.dart';
+import 'package:spenza/core/widgets/app_icon_container.dart';
 import 'package:spenza/core/widgets/custom_button.dart';
 
 class BusinessAccountStep2Widget extends StatefulWidget {
@@ -64,15 +65,15 @@ class _BusinessAccountStep2WidgetState
         Text(
           'upload_project_photo_title'.tr(),
           style: Theme.of(context).textTheme.bodyLarge!.copyWith(
-                fontWeight: FontWeight.w800,
-              ),
+            fontWeight: FontWeight.w800,
+          ),
         ),
         const SizedBox(height: 6.0),
         Text(
           'upload_project_photo_subtitle'.tr(),
           style: Theme.of(context).textTheme.bodyLarge!.copyWith(
-                color: AppColors.tertiary,
-              ),
+            color: AppColors.tertiary,
+          ),
         ),
       ],
     );
@@ -83,7 +84,7 @@ class _BusinessAccountStep2WidgetState
       width: double.infinity,
       padding: const EdgeInsets.all(16.0),
       decoration: BoxDecoration(
-        color: AppColors.thirdAccent,
+        color: AppColors.thirdAccentColor(context),
         borderRadius: AppRadius.overMedium,
       ),
       child: Row(
@@ -102,15 +103,16 @@ class _BusinessAccountStep2WidgetState
                 Text(
                   'photo_privacy_title'.tr(),
                   style: Theme.of(context).textTheme.bodyLarge!.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+                    fontWeight: .bold,
+                    color: AppColors.textPrimaryColor(context),
+                  ),
                 ),
                 const SizedBox(height: 4.0),
                 Text(
                   'photo_privacy_desc'.tr(),
                   style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                        color: AppColors.textBody,
-                      ),
+                    color: AppColors.textBodyColor(context),
+                  ),
                 ),
               ],
             ),
@@ -179,9 +181,9 @@ class _BusinessAccountStep2WidgetState
 
   Widget _buildDashedUploadBox(BuildContext context) {
     return AppDashedContainer(
-      borderColor: AppColors.primary,
+      borderColor: AppColors.primaryColor(context),
       borderRadius: 20.0,
-      fillColor: AppColors.primaryTint,
+      fillColor: AppColors.primaryTintColor(context),
       padding: const EdgeInsets.all(20.0),
       child: AnimatedSwitcher(
         duration: const Duration(milliseconds: 350),
@@ -201,30 +203,27 @@ class _BusinessAccountStep2WidgetState
                 key: const ValueKey('empty_upload_box'),
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Container(
-                    width: 56.0,
-                    height: 56.0,
-                    decoration: const BoxDecoration(
-                      color: Colors.white,
-                      shape: BoxShape.circle,
-                    ),
-                    alignment: Alignment.center,
-                    child: SvgPicture.asset(AppAssets.uploadIcon),
+                  AppIconContainer(
+                    iconPath: AppAssets.uploadIcon,
+                    size: 56.0,
+                    isCircle: true,
+                    iconColor: AppColors.primaryColor(context),
+                    backgroundColor: AppColors.neutralBackgroundSurfaceColor(context),
                   ),
                   const SizedBox(height: 12.0),
                   Text(
                     'choose_photo'.tr(),
                     style: Theme.of(context).textTheme.bodyLarge!.copyWith(
-                          color: AppColors.primary,
-                          fontWeight: FontWeight.bold,
-                        ),
+                      color: AppColors.primaryColor(context),
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                   const SizedBox(height: 4.0),
                   Text(
                     'png_or_jpg'.tr(),
                     style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                          color: AppColors.tertiary,
-                        ),
+                      color: AppColors.tertiaryColor(context),
+                    ),
                   ),
                   const SizedBox(height: 16.0),
                   Padding(
@@ -234,15 +233,17 @@ class _BusinessAccountStep2WidgetState
                       children: [
                         _buildUploadOptionButton(
                           iconPath: AppAssets.galleryIcon,
+                          textColor: AppColors.primaryColor(context),
                           label: 'from_gallery'.tr(),
                           onTap: () => _handlePickImage(ImageSource.gallery),
-                          buttonColor: Colors.white,
+                          buttonColor: AppColors.neutralBackgroundSurfaceColor(context),
                         ),
                         _buildUploadOptionButton(
                           iconPath: AppAssets.cameraIcon,
+                          textColor: AppColors.primaryColor(context),
                           label: 'take_photo_now'.tr(),
                           onTap: () => _handlePickImage(ImageSource.camera),
-                          buttonColor: Colors.white,
+                          buttonColor: AppColors.neutralBackgroundSurfaceColor(context),
                         ),
                       ],
                     ),
@@ -292,7 +293,7 @@ class _BusinessAccountStep2WidgetState
                                         _isChangingImage = true;
                                       });
                                     },
-                                    buttonColor: Colors.white,
+                                    buttonColor: AppColors.neutralBackgroundSurfaceColor(context),
                                   ),
                                   _buildUploadOptionButton(
                                     icon: SvgPicture.asset(
@@ -323,13 +324,13 @@ class _BusinessAccountStep2WidgetState
                                     iconPath: AppAssets.galleryIcon,
                                     label: 'from_gallery'.tr(),
                                     onTap: () => _handlePickImage(ImageSource.gallery),
-                                    buttonColor: Colors.white,
+                                    buttonColor: AppColors.neutralBackgroundSurfaceColor(context),
                                   ),
                                   _buildUploadOptionButton(
                                     iconPath: AppAssets.cameraIcon,
                                     label: 'take_photo_now'.tr(),
                                     onTap: () => _handlePickImage(ImageSource.camera),
-                                    buttonColor: Colors.white,
+                                    buttonColor: AppColors.neutralBackgroundSurfaceColor(context),
                                   ),
                                 ],
                               ),
@@ -360,12 +361,10 @@ class _BusinessAccountStep2WidgetState
         borderRadius: AppRadius.brandRadius2,
         textColor: textColor,
         borderColor: borderColor,
-        icon: icon ??
-            (iconPath != null
-                ? SvgPicture.asset(
-                    iconPath,
-                  )
-                : null),
+        icon: icon ?? (iconPath != null ? SvgPicture.asset(
+          iconPath,
+          colorFilter: .mode(AppColors.primaryColor(context), .srcIn),
+        ) : null),
         underlayerColor: buttonColor,
       ),
     );

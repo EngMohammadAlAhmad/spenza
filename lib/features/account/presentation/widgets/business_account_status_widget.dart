@@ -49,6 +49,25 @@ class BusinessAccountStatusWidget extends StatelessWidget {
     return 'UPG-${id.toString().padLeft(3, '0')}';
   }
 
+  String _formatPhoneNumber(String phone) {
+    if (phone.trim().isEmpty) return '';
+    var cleaned = phone.trim().replaceAll(RegExp(r'\s+'), '');
+    if (cleaned.startsWith('00963')) {
+      cleaned = '+963${cleaned.substring(5)}';
+    } else if (cleaned.startsWith('00')) {
+      cleaned = '+${cleaned.substring(2)}';
+    } else if (cleaned.startsWith('963') && !cleaned.startsWith('+963')) {
+      cleaned = '+$cleaned';
+    } else if (cleaned.startsWith('09') && cleaned.length == 10) {
+      cleaned = '+963${cleaned.substring(1)}';
+    } else if (cleaned.startsWith('9') && cleaned.length == 9) {
+      cleaned = '+963$cleaned';
+    } else if (!cleaned.startsWith('+')) {
+      cleaned = '+$cleaned';
+    }
+    return '\u200E$cleaned';
+  }
+
   void _handleBack(BuildContext context) {
     if (onBackToAccountPressed != null) {
       onBackToAccountPressed!();
@@ -65,6 +84,7 @@ class BusinessAccountStatusWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final formattedDate = _formatDate(request.createdAt, context);
     final formattedId = _formatRequestId(request.id);
+    final formattedPhone = _formatPhoneNumber(request.contactNumber);
     final entityText = request.city.isNotEmpty
         ? '${request.companyName} • ${request.city}'
         : request.companyName;
@@ -79,8 +99,8 @@ class BusinessAccountStatusWidget extends StatelessWidget {
 
     switch (statusType) {
       case _WholesaleStatusType.approved:
-        badgeBgColor = const Color(0xFFECFDF5);
-        primaryColor = const Color(0xFF15803D);
+        badgeBgColor = AppColors.successLight.withValues(alpha: 0.2);
+        primaryColor = AppColors.successLight;
         iconWidget = Container(
           width: 76.0,
           height: 76.0,
@@ -100,8 +120,8 @@ class BusinessAccountStatusWidget extends StatelessWidget {
         break;
 
       case _WholesaleStatusType.rejected:
-        badgeBgColor = const Color(0xFFFFF0F0);
-        primaryColor = const Color(0xFFDC2626);
+        badgeBgColor = AppColors.alert.withValues(alpha: 0.2);
+        primaryColor = AppColors.alert;
         iconWidget = Container(
           width: 76.0,
           height: 76.0,
@@ -124,13 +144,13 @@ class BusinessAccountStatusWidget extends StatelessWidget {
         break;
 
       case _WholesaleStatusType.pending:
-        badgeBgColor = const Color(0xFFFAF5E6);
-        primaryColor = const Color(0xFF8B6B1B);
+        badgeBgColor = AppColors.warningDark.withValues(alpha: 0.2);
+        primaryColor = AppColors.warningLight;
         iconWidget = Container(
           width: 76.0,
           height: 76.0,
           decoration: const BoxDecoration(
-            color: Color(0xFFFAF5E6),
+            color: AppColors.warningBackground,
             shape: BoxShape.circle,
           ),
           alignment: Alignment.center,
@@ -139,13 +159,13 @@ class BusinessAccountStatusWidget extends StatelessWidget {
             width: 34.0,
             height: 34.0,
             colorFilter: ColorFilter.mode(
-              Color(0xFF8B6B1B),
+              AppColors.warningAlert,
               BlendMode.srcIn,
             ),
           ),
         );
         titleText = 'request_under_review'.tr();
-        descriptionText = 'review_contact_notice'.tr(args: [request.contactNumber]);
+        descriptionText = 'review_contact_notice'.tr(args: [formattedPhone]);
         break;
     }
 
@@ -156,7 +176,7 @@ class BusinessAccountStatusWidget extends StatelessWidget {
         _handleBack(context);
       },
       child: Scaffold(
-        backgroundColor: AppColors.neutralBackground,
+        backgroundColor: AppColors.neutralBackgroundCanvasColor(context),
         body: Column(
           children: [
             // Header
@@ -184,11 +204,10 @@ class BusinessAccountStatusWidget extends StatelessWidget {
                     // Title
                     Text(
                       titleText,
-                      style: const TextStyle(
-                        fontSize: 20.0,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.neutral900,
-                      ),
+                      style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+                      fontWeight: .w800,
+                      color: AppColors.textPrimaryColor(context),
+                    ),
                       textAlign: TextAlign.center,
                     ),
 
@@ -199,10 +218,8 @@ class BusinessAccountStatusWidget extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(horizontal: 12.0),
                       child: Text(
                         descriptionText,
-                        style: const TextStyle(
-                          fontSize: 14.0,
-                          color: AppColors.textSecondary,
-                          height: 1.45,
+                        style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                          color: AppColors.tertiaryColor(context),
                         ),
                         textAlign: TextAlign.center,
                       ),
@@ -215,7 +232,7 @@ class BusinessAccountStatusWidget extends StatelessWidget {
                       width: double.infinity,
                       padding: const EdgeInsets.all(18.0),
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: AppColors.neutralBackgroundSurfaceColor(context),
                         borderRadius: AppRadius.large,
                         boxShadow: [
                           BoxShadow(
@@ -228,49 +245,64 @@ class BusinessAccountStatusWidget extends StatelessWidget {
                       child: Column(
                         children: [
                           _buildDetailRow(
+                            context,
                             label: 'request_number'.tr(),
                             valueWidget: Text(
                               formattedId,
-                              style: const TextStyle(
-                                fontSize: 14.0,
-                                fontWeight: FontWeight.bold,
-                                color: AppColors.neutral900,
+                              style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                                fontWeight: .bold,
+                                color: AppColors.textPrimaryColor(context),
                               ),
                             ),
                           ),
                           const SizedBox(height: 14.0),
                           _buildDetailRow(
+                            context,
                             label: 'entity'.tr(),
                             valueWidget: Text(
                               entityText,
-                              style: const TextStyle(
-                                fontSize: 14.0,
-                                fontWeight: FontWeight.bold,
-                                color: AppColors.neutral900,
+                              style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                                fontWeight: .bold,
+                                color: AppColors.textPrimaryColor(context),
                               ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                             ),
                           ),
+                          if (request.contactNumber.isNotEmpty) ...[
+                            const SizedBox(height: 14.0),
+                            _buildDetailRow(
+                              context,
+                              label: 'contact_phone_number'.tr(),
+                              valueWidget: Text(
+                                formattedPhone,
+                                style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                                  fontWeight: .bold,
+                                  color: AppColors.textPrimaryColor(context),
+                                ),
+                              ),
+                            ),
+                          ],
                           if (formattedDate.isNotEmpty) ...[
                             const SizedBox(height: 14.0),
                             _buildDetailRow(
+                              context,
                               label: 'submission_date'.tr(),
                               valueWidget: Text(
                                 formattedDate,
-                                style: const TextStyle(
-                                  fontSize: 14.0,
-                                  fontWeight: FontWeight.bold,
-                                  color: AppColors.neutral900,
+                                style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                                  fontWeight: .bold,
+                                  color: AppColors.textPrimaryColor(context),
                                 ),
                               ),
                             ),
                           ],
                           const SizedBox(height: 14.0),
                           _buildDetailRow(
+                            context,
                             label: 'status'.tr(),
                             valueWidget: Container(
-                              padding: const EdgeInsets.symmetric(
+                              padding: const .symmetric(
                                 horizontal: 12.0,
                                 vertical: 5.0,
                               ),
@@ -298,7 +330,8 @@ class BusinessAccountStatusWidget extends StatelessWidget {
           ],
         ),
         bottomNavigationBar: AppBottomContainer(
-          padding: const EdgeInsets.fromLTRB(16.0, 12.0, 16.0, 0.0),
+          padding: const .fromLTRB(16.0, 12.0, 16.0, 0.0),
+          backgroundColor: AppColors.neutralBackgroundSurfaceColor(context),
           child: CustomButton(
             text: 'back_to_my_account'.tr(),
             height: 52.0,
@@ -309,19 +342,24 @@ class BusinessAccountStatusWidget extends StatelessWidget {
     );
   }
 
-  Widget _buildDetailRow({
+  Widget _buildDetailRow(BuildContext context, {
     required String label,
     required Widget valueWidget,
   }) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        valueWidget,
         Text(
           label,
-          style: const TextStyle(
-            fontSize: 13.0,
-            color: AppColors.textSecondary,
+          style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+            color: AppColors.tertiaryColor(context),
+          ),
+        ),
+        const SizedBox(width: 8.0),
+        Flexible(
+          child: Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: valueWidget,
           ),
         ),
       ],

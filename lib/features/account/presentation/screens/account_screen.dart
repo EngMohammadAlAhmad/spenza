@@ -15,6 +15,7 @@ import 'package:spenza/core/utils/tab_index_notifier.dart';
 import 'package:spenza/core/widgets/app_header.dart';
 import 'package:spenza/core/widgets/custom_button.dart';
 import 'package:spenza/core/widgets/custom_dialog.dart';
+import 'package:spenza/core/widgets/snackbar_service.dart';
 import 'package:spenza/features/account/domain/entities/user_entity.dart';
 import 'package:spenza/features/account/presentation/blocs/account_bloc/account_bloc.dart';
 import 'package:spenza/features/account/presentation/blocs/account_bloc/account_event.dart';
@@ -178,7 +179,7 @@ class _AccountScreenState extends State<AccountScreen> {
             AccountMenuItem(
               iconPath: AppAssets.termsIcon,
               title: 'terms_and_privacy'.tr(),
-              onTap: () {},
+              onTap: () => SnackbarService.showWarning(context, message: 'in_progress'.tr()),
             ),
           ],
         ),
@@ -352,7 +353,7 @@ class _AccountScreenState extends State<AccountScreen> {
                       AccountMenuItem(
                         iconPath: AppAssets.termsIcon,
                         title: 'terms_and_privacy'.tr(),
-                        onTap: () {},
+                        onTap: () => SnackbarService.showWarning(context, message: 'in_progress'.tr()),
                       ),
                     ],
                   )

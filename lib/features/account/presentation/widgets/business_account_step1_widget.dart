@@ -141,8 +141,8 @@ class BusinessAccountStep1Widget extends StatelessWidget {
         Text(
           label,
           style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                fontWeight: FontWeight.bold,
-              ),
+            fontWeight: FontWeight.bold,
+          ),
         ),
         const SizedBox(height: 8.0),
         CustomTextField(
@@ -150,12 +150,11 @@ class BusinessAccountStep1Widget extends StatelessWidget {
           hintText: hintText,
           keyboardType: keyboardType,
           validator: validator,
-          fillColor: Colors.white,
-          borderColor: AppColors.neutralBorderDefault,
-          style: const TextStyle(
-            fontSize: 14.0,
-            fontWeight: FontWeight.w600,
-            color: AppColors.neutral900,
+          fillColor: AppColors.neutralBackgroundSurfaceColor(context),
+          borderColor: AppColors.neutralBorderDefaultColor(context),
+          style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+            fontWeight: .bold,
+            color: AppColors.textPrimaryColor(context),
           ),
         ),
         if (helperText != null) ...[
@@ -179,16 +178,16 @@ class BusinessAccountStep1Widget extends StatelessWidget {
         Text(
           'contact_phone_number'.tr(),
           style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                fontWeight: FontWeight.bold,
-              ),
+            fontWeight: FontWeight.bold,
+          ),
         ),
         const SizedBox(height: 8.0),
         CustomTextField(
           controller: phoneController,
           hintText: '9xx xxx xxx',
           forPhone: true,
-          fillColor: Colors.white,
-          borderColor: AppColors.neutralBorderStrong,
+          fillColor: AppColors.neutralBackgroundSurfaceColor(context),
+          borderColor: AppColors.neutralBorderStrongColor(context),
           validator: (val) {
             if (val == null || val.trim().isEmpty) {
               return 'phone_validation'.tr();
@@ -211,7 +210,7 @@ class BusinessAccountStep1Widget extends StatelessWidget {
               const SizedBox(width: 6.0),
               Text(
                 '+963',
-                style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                style: Theme.of(context).textTheme.bodyLarge!.copyWith(
                   color: AppColors.neutral700,
                   fontWeight: FontWeight.bold,
                 ),

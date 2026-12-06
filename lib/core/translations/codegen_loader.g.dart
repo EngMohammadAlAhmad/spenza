@@ -230,6 +230,7 @@ class CodegenLoader extends AssetLoader{
   "track_your_order": "Track Order",
   "continue_shopping": "Continue Shopping",
   "select_governorate_and_area_error": "Please select governorate and area",
+  "please_select_delivery_address": "Please select a delivery address",
   "address_saved_success": "Address saved successfully",
   "new_address": "New Address",
   "address_type": "Address Type",
@@ -488,6 +489,7 @@ class CodegenLoader extends AssetLoader{
   "request_number": "Request Number",
   "entity": "Organization",
   "submission_date": "Submission Date",
+  "status": "Status",
   "back_to_my_account": "Back to My Account",
   "request_approved_title": "Request Approved",
   "request_approved_desc": "Your business account is activated. You can now enjoy wholesale benefits.",
@@ -509,7 +511,8 @@ class CodegenLoader extends AssetLoader{
   "splash_slogan_part1_rest": " you need... ",
   "splash_slogan_highlight_word": "closer",
   "splash_slogan_part2_rest": " than you think.",
-  "order": "Order"
+  "order": "Order",
+  "in_progress": "Work in progress"
 };
 static const Map<String,dynamic> _ar = {
   "home": "الرئيسية",
@@ -727,6 +730,7 @@ static const Map<String,dynamic> _ar = {
   "track_your_order": "تابع طلبك",
   "continue_shopping": "كمل تسوق",
   "select_governorate_and_area_error": "الرجاء اختيار المحافظة والمنطقة",
+  "please_select_delivery_address": "الرجاء اختيار عنوان التوصيل",
   "address_saved_success": "تم حفظ العنوان بنجاح",
   "new_address": "عنوان جديد",
   "address_type": "نوع العنوان",
@@ -985,6 +989,7 @@ static const Map<String,dynamic> _ar = {
   "request_number": "رقم الطلب",
   "entity": "الجهة",
   "submission_date": "تاريخ التقديم",
+  "status": "الحالة",
   "back_to_my_account": "رجوع لحسابي",
   "request_approved_title": "تم قبول طلبك",
   "request_approved_desc": "تم تفعيل حساب الأعمال الخاص بك. يمكنك الآن الاستفادة من كافة مزايا حساب الأعمال.",
@@ -1006,7 +1011,8 @@ static const Map<String,dynamic> _ar = {
   "splash_slogan_part1_rest": " ما تحتاجه... ",
   "splash_slogan_highlight_word": "أقرب",
   "splash_slogan_part2_rest": " مما تتخيل.",
-  "order": "الطلب"
+  "order": "الطلب",
+  "in_progress": "قيد الإنجاز"
 };
 static const Map<String, Map<String,dynamic>> mapLocales = {"en": _en, "ar": _ar};
 }

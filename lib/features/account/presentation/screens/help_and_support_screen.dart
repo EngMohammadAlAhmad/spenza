@@ -92,12 +92,13 @@ class HelpAndSupportScreen extends StatelessWidget {
             'frequently_asked_questions'.tr(),
             style: Theme.of(context).textTheme.bodyLarge!.copyWith(
               fontWeight: .w800,
+              color: AppColors.textPrimaryColor(context),
             ),
           ),
         ),
         Container(
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: AppColors.neutralBackgroundSurfaceColor(context),
             borderRadius: AppRadius.extraLarge,
             boxShadow: [
               BoxShadow(
@@ -121,14 +122,6 @@ class HelpAndSupportScreen extends StatelessWidget {
                     'faq_delivery_time_ans'.tr(),
                   ),
                 ),
-                const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 16.0),
-                  child: Divider(
-                    height: 1.0,
-                    thickness: 0.8,
-                    color: AppColors.neutral200,
-                  ),
-                ),
                 _buildFaqItem(
                   context,
                   question: 'faq_transfer_payment'.tr(),
@@ -138,14 +131,6 @@ class HelpAndSupportScreen extends StatelessWidget {
                     'faq_transfer_payment_ans'.tr(),
                   ),
                 ),
-                const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 16.0),
-                  child: Divider(
-                    height: 1.0,
-                    thickness: 0.8,
-                    color: AppColors.neutral200,
-                  ),
-                ),
                 _buildFaqItem(
                   context,
                   question: 'faq_business_account'.tr(),
@@ -153,14 +138,6 @@ class HelpAndSupportScreen extends StatelessWidget {
                     context,
                     'faq_business_account'.tr(),
                     'faq_business_account_ans'.tr(),
-                  ),
-                ),
-                const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 16.0),
-                  child: Divider(
-                    height: 1.0,
-                    thickness: 0.8,
-                    color: AppColors.neutral200,
                   ),
                 ),
                 _buildFaqItem(
@@ -184,9 +161,9 @@ class HelpAndSupportScreen extends StatelessWidget {
 
     if (isTabletLandscape) {
       contentBody = Directionality(
-        textDirection: TextDirection.ltr,
+        textDirection: .ltr,
         child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: .start,
           children: [
             // Physical LEFT side of screen: Actions & FAQ
             Expanded(
@@ -228,7 +205,7 @@ class HelpAndSupportScreen extends StatelessWidget {
     }
 
     return Scaffold(
-      backgroundColor: AppColors.neutralBackground,
+      backgroundColor: AppColors.neutralBackgroundCanvasColor(context),
       body: Column(
         children: [
           AppHeader(
@@ -268,13 +245,13 @@ class HelpAndSupportScreen extends StatelessWidget {
           height: 100.0,
           padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 5.0),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: AppColors.neutralBackgroundSurfaceColor(context),
             borderRadius: AppRadius.large,
             boxShadow: [
               BoxShadow(
                 color: Colors.black.withValues(alpha: 0.03),
-                blurRadius: 10,
-                offset: const Offset(0, 4),
+                blurRadius: 10.0,
+                offset: const Offset(0.0, 4.0),
               ),
             ],
           ),
@@ -287,14 +264,14 @@ class HelpAndSupportScreen extends StatelessWidget {
                 width: 44.0,
                 height: 44.0,
                 decoration: BoxDecoration(
-                  color: AppColors.primaryTint,
+                  color: AppColors.primaryTintColor(context),
                   borderRadius: AppRadius.mediumPlus,
                 ),
                 alignment: Alignment.center,
                 child: SvgPicture.asset(
                   iconPath,
-                  colorFilter: const ColorFilter.mode(
-                    AppColors.primary,
+                  colorFilter: ColorFilter.mode(
+                    AppColors.primaryColor(context),
                     BlendMode.srcIn,
                   ),
                 ),
@@ -303,7 +280,7 @@ class HelpAndSupportScreen extends StatelessWidget {
                 title,
                 style: Theme.of(context).textTheme.bodyMedium!.copyWith(
                   fontWeight: .bold,
-                  color: AppColors.textBody,
+                  color: AppColors.textBodyColor(context),
                 ),
                 textAlign: TextAlign.center,
               ),
@@ -339,14 +316,14 @@ class HelpAndSupportScreen extends StatelessWidget {
                 width: 36.0,
                 height: 36.0,
                 decoration:  BoxDecoration(
-                  color: AppColors.neutralBackground,
+                  color: AppColors.neutralBackgroundColor(context),
                   borderRadius: AppRadius.medium,
                 ),
                 alignment: Alignment.center,
                 child: SvgPicture.asset(
                   AppAssets.questionIcon,
-                  colorFilter: const ColorFilter.mode(
-                    AppColors.neutral700,
+                  colorFilter: ColorFilter.mode(
+                    AppColors.textBodyColor(context),
                     BlendMode.srcIn,
                   ),
                 ),
@@ -359,9 +336,9 @@ class HelpAndSupportScreen extends StatelessWidget {
                   ),
                 ),
               ),
-              const Icon(
+              Icon(
                 Icons.arrow_forward_ios,
-                color: AppColors.neutralBorderStrong,
+                color: AppColors.neutralBorderStrongColor(context),
                 size: 18.0,
               ),
             ],

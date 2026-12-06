@@ -93,9 +93,9 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
                           Text(
                             'what_code_did_you_get'.tr(),
                             style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-                                  color: AppColors.primary,
-                                  fontWeight: FontWeight.w700,
-                                ),
+                              color: AppColors.primaryColor(context),
+                              fontWeight: .bold,
+                            ),
                           ),
                           Text.rich(
                             TextSpan(
@@ -103,12 +103,12 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
                                 TextSpan(
                                   text: 'sent_code_to'.tr(),
                                   style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                                        color: AppColors.neutral,
-                                      ),
+                                    color: AppColors.textSecondary,
+                                  ),
                                 ),
                                 TextSpan(
                                   text: '963${widget.phoneNumber}+',
-                                  style: const TextStyle(
+                                  style: Theme.of(context).textTheme.bodyMedium!.copyWith(
                                     fontWeight: FontWeight.bold,
                                     color: AppColors.blue,
                                   ),
@@ -116,24 +116,22 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
                               ],
                             ),
                             textAlign: TextAlign.right,
-                            style: const TextStyle(fontSize: 15.0, color: AppColors.neutral, height: 1.4),
                           ),
                           Text.rich(
                             TextSpan(
                               children: [
                                 TextSpan(
                                   text: 'wrong_number_question'.tr(),
-                                  style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                                        color: AppColors.neutral,
-                                        fontSize: 13.0,
-                                      ),
+                                  style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                                    color: AppColors.textSecondary,
+                                  ),
                                 ),
                                 TextSpan(
                                   text: 'change_number'.tr(),
-                                  style: const TextStyle(
-                                    color: AppColors.primary,
-                                    fontWeight: FontWeight.bold,
+                                  style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                                    color: AppColors.primaryColor(context),
                                     decoration: TextDecoration.underline,
+                                    decorationColor: AppColors.primaryColor(context),
                                   ),
                                   recognizer: TapGestureRecognizer()..onTap = widget.onEditPhone,
                                 ),
@@ -159,7 +157,7 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
                                   ),
                                 ],
                               ),
-                              style: const TextStyle(color: AppColors.neutral, fontSize: 13.0),
+                              style: const TextStyle(color: AppColors.textSecondary, fontSize: 13.0),
                             ),
                           ),
                           const SizedBox(height: 10.0),
@@ -167,16 +165,14 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
                             text: 'verify_btn'.tr(),
                             height: 52.0,
                             isLoading: state.isLoading,
-                            onPressed: _isOtpComplete && !state.isLoading
-                                ? () {
-                                    final code = _controllers.map((c) => c.text).join();
-                                    final phone = '0${widget.phoneNumber}';
-                                    context.read<AuthBloc>().add(VerifyOtpEvent(
-                                          phoneNumber: phone,
-                                          code: code,
-                                        ));
-                                  }
-                                : null,
+                            onPressed: _isOtpComplete && !state.isLoading ? () {
+                              final code = _controllers.map((c) => c.text).join();
+                              final phone = '0${widget.phoneNumber}';
+                              context.read<AuthBloc>().add(VerifyOtpEvent(
+                                phoneNumber: phone,
+                                code: code,
+                              ));
+                            } : null,
                           ),
                         ],
                       ),
@@ -209,14 +205,14 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
         maxLines: null,
         minLines: null,
         style: Theme.of(context).textTheme.headlineLarge!.copyWith(
-          fontSize: 22.0,
+          fontSize: 23.0,
+          color: AppColors.textPrimaryColor(context),
         ),
         decoration: InputDecoration(
           counterText: '',
-          isCollapsed: true,
-          fillColor: Colors.white,
+          fillColor: AppColors.neutralBackgroundSurfaceColor(context),
           filled: true,
-          contentPadding: EdgeInsets.zero,
+          contentPadding: const EdgeInsets.only(top: 12.0),
           border: OutlineInputBorder(
             borderRadius: AppRadius.brandRadius,
             borderSide: BorderSide(color: AppColors.primaryLight.withValues(alpha: 0.5)),

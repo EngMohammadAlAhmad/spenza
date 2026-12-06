@@ -233,10 +233,9 @@ class _PhoneChangeOtpScreenState extends State<PhoneChangeOtpScreen> {
         ),
         decoration: InputDecoration(
           counterText: '',
-          isCollapsed: true,
           fillColor: Colors.white,
           filled: true,
-          contentPadding: EdgeInsets.zero,
+          contentPadding: const EdgeInsets.only(top: 11.0),
           border: OutlineInputBorder(
             borderRadius: AppRadius.brandRadius,
             borderSide: BorderSide(color: AppColors.primaryLight.withValues(alpha: 0.5)),

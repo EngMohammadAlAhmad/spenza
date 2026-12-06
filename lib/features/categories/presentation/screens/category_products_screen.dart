@@ -35,6 +35,7 @@ class CategoryProductsScreen extends StatefulWidget {
 
 class _CategoryProductsScreenState extends State<CategoryProductsScreen> {
   final ScrollController _scrollController = ScrollController();
+  final ScrollController _breadcrumbScrollController = ScrollController();
   late int _currentCategoryId;
   String _selectedSortKey = 'newest';
 
@@ -52,7 +53,18 @@ class _CategoryProductsScreenState extends State<CategoryProductsScreen> {
   @override
   void dispose() {
     _scrollController.dispose();
+    _breadcrumbScrollController.dispose();
     super.dispose();
+  }
+
+  void _scrollToEnd() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (_breadcrumbScrollController.hasClients) {
+        _breadcrumbScrollController.jumpTo(
+          _breadcrumbScrollController.position.maxScrollExtent,
+        );
+      }
+    });
   }
 
   void _onScroll() {
@@ -121,6 +133,7 @@ class _CategoryProductsScreenState extends State<CategoryProductsScreen> {
 }
 
   Widget _buildHeader(BuildContext context, BaseState<CategoryProductsResultEntity> state) {
+    _scrollToEnd();
     final currentCategoryName = state.data?.category.name ?? "";
     final isRoot = _currentCategoryId == widget.categoryId;
     final rootName = _rootCategory?.name ?? (isRoot ? currentCategoryName : "");
@@ -194,39 +207,43 @@ class _CategoryProductsScreenState extends State<CategoryProductsScreen> {
               ),
             ],
           ),
-          Row(
-            children: [
-              Text(
-                'categories'.tr(),
-                style: const TextStyle(color: AppColors.blue, fontWeight: FontWeight.bold),
-              ),
-              const Icon(Icons.arrow_forward_ios, size: 12.0, color: AppColors.neutral),
-              if (!isRoot && rootName.isNotEmpty) ...[
+          SingleChildScrollView(
+            controller: _breadcrumbScrollController,
+            scrollDirection: .horizontal,
+            child: Row(
+              children: [
                 Text(
-                  rootName,
-                  style: const TextStyle(
-                    color: AppColors.blue,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  'categories'.tr(),
+                  style: const TextStyle(color: AppColors.blue, fontWeight: FontWeight.bold),
                 ),
                 const Icon(Icons.arrow_forward_ios, size: 12.0, color: AppColors.neutral),
-                Text(
-                  currentCategoryName,
-                  style: const TextStyle(
-                    color: AppColors.primary,
-                    fontWeight: FontWeight.bold,
+                if (!isRoot && rootName.isNotEmpty) ...[
+                  Text(
+                    rootName,
+                    style: const TextStyle(
+                      color: AppColors.blue,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
-                ),
-              ] else if (rootName.isNotEmpty || currentCategoryName.isNotEmpty) ...[
-                Text(
-                  rootName.isNotEmpty ? rootName : currentCategoryName,
-                  style: const TextStyle(
-                    color: AppColors.primary,
-                    fontWeight: FontWeight.bold,
+                  const Icon(Icons.arrow_forward_ios, size: 12.0, color: AppColors.neutral),
+                  Text(
+                    currentCategoryName,
+                    style: const TextStyle(
+                      color: AppColors.primary,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
-                ),
+                ] else if (rootName.isNotEmpty || currentCategoryName.isNotEmpty) ...[
+                  Text(
+                    rootName.isNotEmpty ? rootName : currentCategoryName,
+                    style: const TextStyle(
+                      color: AppColors.primary,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ],
               ],
-            ],
+            ),
           ),
           _buildSubCategoriesRow(context, displayChildren),
           _buildSortRow(context, totalProducts),
@@ -275,6 +292,7 @@ class _CategoryProductsScreenState extends State<CategoryProductsScreen> {
       height: 40.0,
       child: ListView.separated(
         padding: .zero,
+        physics: const BouncingScrollPhysics(),
         scrollDirection: .horizontal,
         itemCount: children.length + 1,
         separatorBuilder: (_, _) => const SizedBox(width: 10),

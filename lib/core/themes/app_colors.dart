@@ -72,6 +72,7 @@ class AppColors {
   static const Color warningLight = Color(0xFFF59E0B);
   static const Color warningDark = Color(0xFFFBBF24);
   static const Color warningAlert = Color(0xFF735406);
+  static const Color warningBackground = Color(0x1AFFDB43);
 
   // Error
   static const Color error = Color(0xFFD00416);
