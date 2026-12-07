@@ -9,11 +9,24 @@ sealed class ProductDetailsEvent extends Equatable {
 
 class GetProductDetailsEvent extends ProductDetailsEvent {
   final int productId;
+  final int? initialUnitId;
+  final int? initialVariantId;
+  final int? initialQuantity;
 
-  const GetProductDetailsEvent({required this.productId});
+  const GetProductDetailsEvent({
+    required this.productId,
+    this.initialUnitId,
+    this.initialVariantId,
+    this.initialQuantity,
+  });
 
   @override
-  List<Object?> get props => [productId];
+  List<Object?> get props => [
+        productId,
+        initialUnitId,
+        initialVariantId,
+        initialQuantity,
+      ];
 }
 
 class SelectUnitEvent extends ProductDetailsEvent {

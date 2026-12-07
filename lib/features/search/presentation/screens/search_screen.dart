@@ -60,7 +60,6 @@ class _SearchScreenState extends State<SearchScreen> {
     _focusNode.dispose();
     _controller.dispose();
     _scrollController.dispose();
-    // Only close if we created it. Since it's factory in DI, we should close it.
     _searchBloc.close();
     super.dispose();
   }
@@ -186,13 +185,13 @@ class _SearchScreenState extends State<SearchScreen> {
                   Expanded(
                     child: GridView.builder(
                       controller: _scrollController,
-                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 100),
+                      padding: const .fromLTRB(16.0, 8.0, 16.0, 100.0),
                       physics: const BouncingScrollPhysics(),
                       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                         crossAxisCount: crossAxisCount,
-                        childAspectRatio: 174 / 270,
-                        crossAxisSpacing: 12,
-                        mainAxisSpacing: 12,
+                        childAspectRatio: 174.0 / 270.0,
+                        crossAxisSpacing: 12.0,
+                        mainAxisSpacing: 12.0,
                       ),
                       itemCount: state.hasReachedMax == true
                           ? products.length
@@ -202,7 +201,7 @@ class _SearchScreenState extends State<SearchScreen> {
                           return const ShimmerPlaceholder(
                             width: double.infinity,
                             height: double.infinity,
-                            borderRadius: BorderRadius.all(Radius.circular(16)),
+                            borderRadius: BorderRadius.all(Radius.circular(16.0)),
                           );
                         }
                         return ProductCard(product: products[index])
@@ -260,25 +259,58 @@ class _SearchScreenState extends State<SearchScreen> {
   }
 
   Widget _buildInitialState() {
+    final recentSearches = _searchBloc.getRecentSearches();
+
     return ListView(
       padding: const EdgeInsets.symmetric(horizontal: 16.0),
       children: [
-        const SizedBox(height: 8),
-        // Recent Searches
-        _buildSectionHeader('recent_searches'.tr(), AppAssets.activityIcon, iconColor: AppColors.tertiaryColor(context)),
-        const SizedBox(height: 12),
-        Wrap(
-          spacing: 10,
-          runSpacing: 10,
-          alignment: WrapAlignment.start,
-          children: [
-            _buildSearchTag('search_tag_pencils'.tr()),
-            _buildSearchTag('search_tag_binders'.tr()),
-          ],
-        ),
-
-        const SizedBox(height: 32),
-
+        if (recentSearches.isNotEmpty) ...[
+          const SizedBox(height: 8),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              _buildSectionHeader(
+                'recent_searches'.tr(),
+                AppAssets.activityIcon,
+                iconColor: AppColors.tertiaryColor(context),
+              ),
+              GestureDetector(
+                onTap: () {
+                  _searchBloc.add(const ClearRecentSearchesEvent());
+                  setState(() {});
+                },
+                child: Text(
+                  'clear_all'.tr(),
+                  style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                    color: AppColors.getErrorColor(context),
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 10.0,
+            runSpacing: 10.0,
+            alignment: WrapAlignment.start,
+            children: recentSearches.map((searchQuery) {
+              return _buildRecentSearchTag(
+                searchQuery,
+                onTap: () {
+                  _controller.text = searchQuery;
+                  _performSearch(searchQuery);
+                },
+                onDelete: () {
+                  _searchBloc.add(RemoveRecentSearchEvent(searchQuery));
+                  setState(() {});
+                },
+              );
+            }).toList(),
+          ),
+          const SizedBox(height: 16.0),
+        ],
+        const SizedBox(height: 16.0),
         // Popular Searches
         _buildSectionHeader('trending_searches'.tr(), AppAssets.iconSmall),
         const SizedBox(height: 12),
@@ -308,11 +340,53 @@ class _SearchScreenState extends State<SearchScreen> {
         Text(
           title,
           style: Theme.of(context).textTheme.bodyLarge!.copyWith(
-            fontWeight: .bold,
+            fontWeight: FontWeight.bold,
             color: AppColors.textBodyColor(context),
           ),
         ),
       ],
+    );
+  }
+
+  Widget _buildRecentSearchTag(
+    String label, {
+    required VoidCallback onTap,
+    required VoidCallback onDelete,
+  }) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+        decoration: BoxDecoration(
+          color: AppColors.neutralBackgroundSurfaceColor(context),
+          borderRadius: AppRadius.extraLarge,
+          border: Border.all(
+            color: AppColors.neutralBorderDefaultColor(context),
+          ),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              label,
+              style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.textBodyColor(context),
+                  ),
+            ),
+            const SizedBox(width: 8),
+            GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: onDelete,
+              child: Icon(
+                Icons.close,
+                size: 16,
+                color: AppColors.secondaryTextColor(context),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 
@@ -329,12 +403,12 @@ class _SearchScreenState extends State<SearchScreen> {
           borderRadius: AppRadius.extraLarge,
           border: Border.all(
             color: AppColors.neutralBorderDefaultColor(context),
-          )
+          ),
         ),
         child: Text(
           label,
           style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-            fontWeight: .bold,
+            fontWeight: FontWeight.bold,
             color: AppColors.textBodyColor(context),
           ),
         ),

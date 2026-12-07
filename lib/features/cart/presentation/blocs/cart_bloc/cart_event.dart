@@ -34,6 +34,21 @@ class UpdateCartQuantityEvent extends CartEvent {
   List<Object?> get props => [productId, unitId, quantity];
 }
 
+class UpdateCartItemEvent extends CartEvent {
+  final int oldProductId;
+  final int oldUnitId;
+  final CartItemEntity newItem;
+
+  const UpdateCartItemEvent({
+    required this.oldProductId,
+    required this.oldUnitId,
+    required this.newItem,
+  });
+
+  @override
+  List<Object?> get props => [oldProductId, oldUnitId, newItem];
+}
+
 class RemoveFromCartEvent extends CartEvent {
   final int productId;
   final int unitId;

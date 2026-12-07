@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:spenza/core/routes/route_paths.dart';
 import 'package:spenza/core/shared/entities/brand_entity.dart';
+import 'package:spenza/core/themes/app_colors.dart';
 import 'package:spenza/core/themes/app_radius.dart';
 import 'package:spenza/core/widgets/shimmer_placeholder.dart';
 import 'package:spenza/core/widgets/app_icon_placeholder.dart';
@@ -65,23 +66,34 @@ class ShopByBrandSection extends StatelessWidget {
                   separatorBuilder: (context, index) => const SizedBox(width: 12.0),
                   itemBuilder: (context, index) {
                     final brand = brands[index];
-                    return SizedBox(
-                      width: 96.0,
-                      height: 64.0,
-                      child: Card(
-                        margin: EdgeInsets.zero,
-                        elevation: 0.0,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: AppRadius.medium,
-                        ),
-                        child: ClipRRect(
-                          borderRadius: AppRadius.medium,
-                          child: brand.name.isNotEmpty
-                              ? Center(child: Text(brand.name, style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                            fontSize: 15.0,
-                            fontWeight: .w800,
-                          )))
-                              : const AppIconPlaceholder(size: 75.0, padding: 8),
+                    return GestureDetector(
+                      onTap: () => context.go('${RoutePaths.categories}/brand/${brand.id}'),
+                      child: SizedBox(
+                        width: 96.0,
+                        height: 64.0,
+                        child: Card(
+                          margin: EdgeInsets.zero,
+                          elevation: 0.0,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: AppRadius.medium,
+                          ),
+                          child: ClipRRect(
+                            borderRadius: AppRadius.medium,
+                            child: brand.name.isNotEmpty ? Center(
+                              child: Padding(
+                                padding: const .all(3.0),
+                                child: Text(
+                                  brand.name,
+                                  style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                                    fontWeight: .bold,
+                                    color: AppColors.textBodyColor(context),
+                                  ),
+                                  maxLines: 2,
+                                  overflow: .ellipsis,
+                                ),
+                              ),
+                            ) : const AppIconPlaceholder(size: 75.0, padding: 8),
+                          ),
                         ),
                       ),
                     ).animate(delay: (30 * index).ms)

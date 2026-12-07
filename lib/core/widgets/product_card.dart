@@ -48,7 +48,7 @@ class _ProductCardState extends State<ProductCard> {
       onTapDown: (_) => setState(() => _pressed = true),
       onTapUp: (_) => setState(() => _pressed = false),
       onTapCancel: () => setState(() => _pressed = false),
-      onTap: widget.onTap ?? () => context.push('${RoutePaths.categories}/product/${product.id}'),
+      onTap: widget.onTap ?? () => context.push('${RoutePaths.categories}/${RoutePaths.productDetails}/${product.id}'),
       child: AnimatedScale(
         scale: _pressed ? 0.96 : 1.0,
         duration: const Duration(milliseconds: 100),

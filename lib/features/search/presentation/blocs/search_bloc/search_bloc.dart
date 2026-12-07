@@ -6,12 +6,20 @@ import 'package:spenza/core/utils/base_state.dart';
 import 'package:spenza/features/search/domain/entities/search_params.dart';
 import 'package:spenza/features/search/domain/entities/search_result_entity.dart';
 import 'package:spenza/features/search/domain/usecases/search_products_use_case.dart';
+import 'package:spenza/features/search/domain/usecases/get_recent_searches_use_case.dart';
+import 'package:spenza/features/search/domain/usecases/add_recent_search_use_case.dart';
+import 'package:spenza/features/search/domain/usecases/remove_recent_search_use_case.dart';
+import 'package:spenza/features/search/domain/usecases/clear_recent_searches_use_case.dart';
 import 'package:spenza/core/shared/entities/product_entity.dart';
 
 part 'search_event.dart';
 
 class SearchBloc extends Bloc<SearchEvent, BaseState<SearchResultEntity>> {
   final SearchProductsUseCase searchProductsUseCase;
+  final GetRecentSearchesUseCase getRecentSearchesUseCase;
+  final AddRecentSearchUseCase addRecentSearchUseCase;
+  final RemoveRecentSearchUseCase removeRecentSearchUseCase;
+  final ClearRecentSearchesUseCase clearRecentSearchesUseCase;
 
   String? _lastQuery;
   int? _lastCategoryId;
@@ -21,8 +29,13 @@ class SearchBloc extends Bloc<SearchEvent, BaseState<SearchResultEntity>> {
   double? _lastMaxPrice;
   int? _lastInStock;
 
-  SearchBloc({required this.searchProductsUseCase})
-      : super(const BaseState<SearchResultEntity>()) {
+  SearchBloc({
+    required this.searchProductsUseCase,
+    required this.getRecentSearchesUseCase,
+    required this.addRecentSearchUseCase,
+    required this.removeRecentSearchUseCase,
+    required this.clearRecentSearchesUseCase,
+  }) : super(const BaseState<SearchResultEntity>()) {
     on<PerformSearchEvent>(
       _onPerformSearch,
       transformer: restartable(),
@@ -31,12 +44,23 @@ class SearchBloc extends Bloc<SearchEvent, BaseState<SearchResultEntity>> {
       _onLoadMore,
       transformer: droppable(),
     );
+    on<AddRecentSearchEvent>(_onAddRecentSearch);
+    on<RemoveRecentSearchEvent>(_onRemoveRecentSearch);
+    on<ClearRecentSearchesEvent>(_onClearRecentSearches);
+  }
+
+  List<String> getRecentSearches() {
+    return getRecentSearchesUseCase.call();
   }
 
   Future<void> _onPerformSearch(
     PerformSearchEvent event,
     Emitter<BaseState<SearchResultEntity>> emit,
   ) async {
+    if (event.q != null && event.q!.trim().isNotEmpty) {
+      await addRecentSearchUseCase.call(event.q!);
+    }
+
     _lastQuery = event.q;
     _lastCategoryId = event.categoryId;
     _lastBrandId = event.brandId;
@@ -77,7 +101,14 @@ class SearchBloc extends Bloc<SearchEvent, BaseState<SearchResultEntity>> {
     LoadMoreSearchEvent event,
     Emitter<BaseState<SearchResultEntity>> emit,
   ) async {
-    if (state.hasReachedMax == true || state.requestStatus == RequestStatus.loading || (_lastQuery == null && _lastCategoryId == null && _lastBrandId == null && _lastMinPrice == null && _lastMaxPrice == null && _lastInStock == null)) return;
+    if (state.hasReachedMax == true ||
+        state.requestStatus == RequestStatus.loading ||
+        (_lastQuery == null &&
+            _lastCategoryId == null &&
+            _lastBrandId == null &&
+            _lastMinPrice == null &&
+            _lastMaxPrice == null &&
+            _lastInStock == null)) return;
 
     emit(state.copyWith(requestStatus: RequestStatus.loading));
 
@@ -99,8 +130,8 @@ class SearchBloc extends Bloc<SearchEvent, BaseState<SearchResultEntity>> {
         failure: failure,
       )),
       (searchResult) {
-        final List<ProductEntity> updatedProducts = List.of(state.data?.products ?? [])
-          ..addAll(searchResult.products);
+        final List<ProductEntity> updatedProducts =
+            List.of(state.data?.products ?? [])..addAll(searchResult.products);
 
         final updatedResult = SearchResultEntity(
           products: updatedProducts,
@@ -117,5 +148,29 @@ class SearchBloc extends Bloc<SearchEvent, BaseState<SearchResultEntity>> {
         ));
       },
     );
+  }
+
+  Future<void> _onAddRecentSearch(
+    AddRecentSearchEvent event,
+    Emitter<BaseState<SearchResultEntity>> emit,
+  ) async {
+    await addRecentSearchUseCase.call(event.query);
+    emit(state.copyWith());
+  }
+
+  Future<void> _onRemoveRecentSearch(
+    RemoveRecentSearchEvent event,
+    Emitter<BaseState<SearchResultEntity>> emit,
+  ) async {
+    await removeRecentSearchUseCase.call(event.query);
+    emit(state.copyWith());
+  }
+
+  Future<void> _onClearRecentSearches(
+    ClearRecentSearchesEvent event,
+    Emitter<BaseState<SearchResultEntity>> emit,
+  ) async {
+    await clearRecentSearchesUseCase.call();
+    emit(state.copyWith());
   }
 }

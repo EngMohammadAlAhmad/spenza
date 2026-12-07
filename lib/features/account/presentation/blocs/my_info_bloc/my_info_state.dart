@@ -4,6 +4,7 @@ import 'package:spenza/core/errors/failure.dart';
 import 'package:spenza/features/account/domain/entities/user_entity.dart';
 
 class MyInfoState extends Equatable {
+  final RequestStatus getProfileStatus;
   final RequestStatus updateProfileStatus;
   final RequestStatus requestPhoneStatus;
   final RequestStatus confirmPhoneStatus;
@@ -13,6 +14,7 @@ class MyInfoState extends Equatable {
   final Failure failure;
 
   const MyInfoState({
+    this.getProfileStatus = RequestStatus.init,
     this.updateProfileStatus = RequestStatus.init,
     this.requestPhoneStatus = RequestStatus.init,
     this.confirmPhoneStatus = RequestStatus.init,
@@ -23,6 +25,7 @@ class MyInfoState extends Equatable {
   });
 
   MyInfoState copyWith({
+    RequestStatus? getProfileStatus,
     RequestStatus? updateProfileStatus,
     RequestStatus? requestPhoneStatus,
     RequestStatus? confirmPhoneStatus,
@@ -32,6 +35,7 @@ class MyInfoState extends Equatable {
     Failure? failure,
   }) {
     return MyInfoState(
+      getProfileStatus: getProfileStatus ?? this.getProfileStatus,
       updateProfileStatus: updateProfileStatus ?? this.updateProfileStatus,
       requestPhoneStatus: requestPhoneStatus ?? this.requestPhoneStatus,
       confirmPhoneStatus: confirmPhoneStatus ?? this.confirmPhoneStatus,
@@ -44,6 +48,7 @@ class MyInfoState extends Equatable {
 
   @override
   List<Object?> get props => [
+        getProfileStatus,
         updateProfileStatus,
         requestPhoneStatus,
         confirmPhoneStatus,

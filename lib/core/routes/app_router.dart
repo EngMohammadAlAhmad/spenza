@@ -289,14 +289,33 @@ class AppRouter {
                     },
                   ),
                   GoRoute(
-                    path: 'product/:productId',
+                    path: '${RoutePaths.productDetails}/:productId',
                     parentNavigatorKey: rootNavigatorKey,
                     builder: (context, state) {
                       final id = int.tryParse(state.pathParameters['productId'] ?? '') ?? 0;
+                      final showRelated = state.uri.queryParameters['showRelated'] != 'false';
+                      final isFromCart = state.uri.queryParameters['fromCart'] == 'true';
+                      final oldUnitId = int.tryParse(state.uri.queryParameters['oldUnitId'] ?? '');
+                      final oldVariantId = int.tryParse(state.uri.queryParameters['oldVariantId'] ?? '');
+                      final initialUnitId = int.tryParse(state.uri.queryParameters['unitId'] ?? '');
+                      final initialVariantId = int.tryParse(state.uri.queryParameters['variantId'] ?? '');
+                      final initialQuantity = int.tryParse(state.uri.queryParameters['quantity'] ?? '');
+
                       return BlocProvider(
                         create: (context) => di.sl<ProductDetailsBloc>()
-                          ..add(GetProductDetailsEvent(productId: id)),
-                        child: ProductDetailsScreen(productId: id),
+                          ..add(GetProductDetailsEvent(
+                            productId: id,
+                            initialUnitId: initialUnitId,
+                            initialVariantId: initialVariantId,
+                            initialQuantity: initialQuantity,
+                          )),
+                        child: ProductDetailsScreen(
+                          productId: id,
+                          showRelated: showRelated,
+                          isFromCart: isFromCart,
+                          oldUnitId: oldUnitId,
+                          oldVariantId: oldVariantId,
+                        ),
                       );
                     },
                   ),

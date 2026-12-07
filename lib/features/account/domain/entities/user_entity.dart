@@ -35,6 +35,7 @@ class UserEntity extends Equatable {
 
   String get formattedPhoneNumber {
     var cleaned = phoneNumber.replaceAll(RegExp(r'\s+'), '');
+    if (cleaned.isEmpty) return '----------------';
     if (cleaned.startsWith('+963')) {
       cleaned = '0${cleaned.substring(4)}';
     } else if (cleaned.startsWith('00963')) {

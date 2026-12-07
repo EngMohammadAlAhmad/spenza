@@ -322,6 +322,7 @@ abstract class  LocaleKeys {
   static const you_may_also_like = 'you_may_also_like';
   static const piece_unit = 'piece_unit';
   static const add_to_cart = 'add_to_cart';
+  static const update_cart = 'update_cart';
   static const total_unit_format = 'total_unit_format';
   static const play_video = 'play_video';
   static const view_3d = 'view_3d';

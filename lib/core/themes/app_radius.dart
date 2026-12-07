@@ -19,8 +19,9 @@ class AppRadius {
   static final BorderRadius extraLarge3 = .circular(28.0);
   static final BorderRadius extraLarge4 = .circular(30.0);
   static final BorderRadius extra2Large = .circular(32.0);
-  static final BorderRadius extra3Large = .circular(32.0);
-  static final BorderRadius extra4Large = .circular(72.0);
+  static final BorderRadius extra3Large = .circular(36.0);
+  static final BorderRadius extra4Large = .circular(56.0);
+  static final BorderRadius extra5Large = .circular(72.0);
 
   static const BorderRadius brandRadius = BorderRadius.only(
     topLeft: Radius.circular(20.0),

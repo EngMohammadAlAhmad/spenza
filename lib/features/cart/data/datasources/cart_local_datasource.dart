@@ -7,6 +7,11 @@ abstract class CartLocalDataSource {
   Future<List<CartItemModel>> getCart();
   Future<List<CartItemModel>> addToCart(CartItemEntity item);
   Future<List<CartItemModel>> updateQuantity(int productId, int unitId, int quantity);
+  Future<List<CartItemModel>> updateCartItem({
+    required int oldProductId,
+    required int oldUnitId,
+    required CartItemEntity newItem,
+  });
   Future<List<CartItemModel>> removeFromCart(int productId, int unitId);
   Future<List<CartItemModel>> clearCart();
 }
@@ -70,6 +75,29 @@ class CartLocalDataSourceImpl implements CartLocalDataSource {
       );
       await _saveCart(currentList);
     }
+    return currentList;
+  }
+
+  @override
+  Future<List<CartItemModel>> updateCartItem({
+    required int oldProductId,
+    required int oldUnitId,
+    required CartItemEntity newItem,
+  }) async {
+    final currentList = await getCart();
+    currentList.removeWhere((e) => e.productId == oldProductId && e.unitId == oldUnitId);
+
+    final existingIndex = currentList.indexWhere(
+      (e) => e.productId == newItem.productId && e.unitId == newItem.unitId && e.variantId == newItem.variantId,
+    );
+
+    if (existingIndex >= 0) {
+      currentList[existingIndex] = CartItemModel.fromEntity(newItem);
+    } else {
+      currentList.add(CartItemModel.fromEntity(newItem));
+    }
+
+    await _saveCart(currentList);
     return currentList;
   }
 

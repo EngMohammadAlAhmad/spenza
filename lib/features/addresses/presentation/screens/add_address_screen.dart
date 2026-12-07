@@ -609,11 +609,18 @@ class _AddAddressViewState extends State<_AddAddressView> {
                                         ),
                                       ),
                                       const SizedBox(height: 4.0),
-                                      Text(
-                                        'delivery_info_text'.tr(args: ['${_selectedCity!.deliveryPrice}']),
-                                        style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                                          color: AppColors.textBodyColor(context),
-                                        ),
+                                      Builder(
+                                        builder: (context) {
+                                          final formatter = NumberFormat('#,##0');
+                                          final formattedPrice =
+                                              '${formatter.format(_selectedCity!.deliveryPrice)} ${'sp_currency'.tr()}';
+                                          return Text(
+                                            'delivery_info_text'.tr(args: [formattedPrice]),
+                                            style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                                                  color: AppColors.textBodyColor(context),
+                                                ),
+                                          );
+                                        },
                                       ),
                                     ],
                                   ),
@@ -707,13 +714,13 @@ class _TypeChip extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      borderRadius: AppRadius.extra4Large,
+      borderRadius: AppRadius.extra5Large,
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 10.0, horizontal: 16.0),
         alignment: Alignment.center,
         decoration: BoxDecoration(
           color: isSelected ? AppColors.textPrimaryColor(context) : AppColors.neutralBackgroundSurfaceColor(context),
-          borderRadius: AppRadius.extra4Large,
+          borderRadius: AppRadius.extra5Large,
           border: Border.all(
             color: isSelected
                 ? Colors.transparent

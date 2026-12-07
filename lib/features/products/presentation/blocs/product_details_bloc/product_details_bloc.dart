@@ -59,18 +59,53 @@ class ProductDetailsBloc extends Bloc<ProductDetailsEvent, ProductDetailsState> 
     result.fold(
       (failure) => emit(state.copyWith(dataState: state.dataState.error(failure))),
       (data) {
-        final Map<int, int> initialOptions = {};
-        for (var option in data.product.variantOptions) {
-          if (option.values.isNotEmpty) {
-            initialOptions[option.attributeId] = option.values.first.valueId;
+        final product = data.product;
+
+        // Select initial unit
+        int selectedUnitId = product.defaultUnitId;
+        if (event.initialUnitId != null && event.initialUnitId! > 0) {
+          final matches = product.units.where((u) => u.id == event.initialUnitId);
+          if (matches.isNotEmpty) {
+            selectedUnitId = event.initialUnitId!;
           }
         }
 
+        // Select initial variant options
+        final Map<int, int> initialOptions = {};
+        ProductVariantEntity? targetVariant;
+        if (event.initialVariantId != null && event.initialVariantId! > 0) {
+          final matches = product.variants.where((v) => v.id == event.initialVariantId);
+          if (matches.isNotEmpty) {
+            targetVariant = matches.first;
+          }
+        }
+
+        if (targetVariant != null) {
+          for (var option in product.variantOptions) {
+            for (var val in option.values) {
+              if (targetVariant.selectionKey.contains(val.valueId.toString())) {
+                initialOptions[option.attributeId] = val.valueId;
+                break;
+              }
+            }
+          }
+        } else {
+          for (var option in product.variantOptions) {
+            if (option.values.isNotEmpty) {
+              initialOptions[option.attributeId] = option.values.first.valueId;
+            }
+          }
+        }
+
+        final int initialQuantity = (event.initialQuantity != null && event.initialQuantity! > 0)
+            ? event.initialQuantity!
+            : 1;
+
         emit(state.copyWith(
           dataState: state.dataState.success(data),
-          selectedUnitId: data.product.defaultUnitId,
+          selectedUnitId: selectedUnitId,
           selectedOptions: initialOptions,
-          quantity: 1,
+          quantity: initialQuantity,
         ));
       },
     );

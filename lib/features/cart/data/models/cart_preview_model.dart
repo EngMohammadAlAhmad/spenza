@@ -29,11 +29,11 @@ class CheckoutPreviewItemParam extends Equatable {
 
   @override
   List<Object?> get props => [
-        productId,
-        productUnitId,
-        productVariantId,
-        quantity,
-      ];
+    productId,
+    productUnitId,
+    productVariantId,
+    quantity,
+  ];
 }
 
 class CheckoutPreviewParams extends Equatable {

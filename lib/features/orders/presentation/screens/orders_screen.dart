@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:spenza/core/enums/request_state.dart';
 import 'package:spenza/core/routes/route_paths.dart';
 import 'package:spenza/core/themes/app_colors.dart';
+import 'package:spenza/core/themes/app_radius.dart';
 import 'package:spenza/core/utils/app_assets.dart';
 import 'package:spenza/core/utils/app_size.dart';
 import 'package:spenza/core/utils/responsive_utils.dart';
@@ -275,10 +276,9 @@ class _OrdersContentState extends State<_OrdersContent> {
               const SizedBox(height: 12.0),
               Text(
                 'orders_load_error'.tr(),
-                style: const TextStyle(
-                  fontSize: 16.0,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.neutral900,
+                style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                  fontWeight: .bold,
+                  color: AppColors.textPrimaryColor(context),
                 ),
               ),
               const SizedBox(height: 16.0),
@@ -406,28 +406,38 @@ class _OrdersContentState extends State<_OrdersContent> {
         constraints: BoxConstraints(
           minHeight: context.height * 0.6,
         ),
-        padding: const EdgeInsets.symmetric(horizontal: 32.0, vertical: 40.0),
-        alignment: Alignment.center,
+        padding: const .symmetric(horizontal: 32.0, vertical: 40.0),
+        alignment: .center,
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisAlignment: .center,
           children: [
             // Double Soft Circle Icon Background
-            Stack(
-              alignment: Alignment.center,
-              children: [
-                Container(
-                  width: 150.0,
-                  height: 150.0,
-                  decoration: const BoxDecoration(
-                    color: Color(0xFFFDE8E8),
-                    shape: BoxShape.circle,
+            Container(
+              height: 136.0,
+              width: 136.0,
+              padding: .all(25.0),
+              decoration: BoxDecoration(
+                color: AppColors.primaryTintColor(context),
+                shape: BoxShape.circle,
+              ),
+              child: Container(
+                height: 92.0,
+                width: 92.0,
+                padding: .all(25.0),
+                decoration: BoxDecoration(
+                  color: AppColors.neutralBackgroundSurfaceColor(context),
+                  shape: BoxShape.circle,
+                ),
+                child: Container(
+                  decoration: BoxDecoration(
+                    borderRadius: AppRadius.extra3Large,
+                  ),
+                  child: SvgPicture.asset(
+                    AppAssets.noOrdersIcon,
+                    colorFilter: .mode(AppColors.primaryColor(context), .srcIn),
                   ),
                 ),
-                SvgPicture.asset(
-                  AppAssets.noOrdersIcon,
-                  fit: BoxFit.contain,
-                ),
-              ],
+              ),
             )
                 .animate(key: ValueKey('${keyPrefix}_empty_icon'))
                 .scale(duration: 500.ms, curve: Curves.easeOutBack),
@@ -437,10 +447,9 @@ class _OrdersContentState extends State<_OrdersContent> {
             // Empty Title
             Text(
               'no_orders_yet'.tr(),
-              style: const TextStyle(
-                fontSize: 20.0,
-                fontWeight: FontWeight.bold,
-                color: AppColors.neutral900,
+              style: Theme.of(context).textTheme.headlineSmall!.copyWith(
+                fontWeight: .w800,
+                color: AppColors.textPrimaryColor(context),
               ),
               textAlign: TextAlign.center,
             )
@@ -453,10 +462,8 @@ class _OrdersContentState extends State<_OrdersContent> {
             // Empty Subtitle
             Text(
               'orders_empty_desc'.tr(),
-              style: const TextStyle(
-                fontSize: 14.0,
-                color: AppColors.textSecondary,
-                height: 1.4,
+              style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                color: AppColors.tertiaryColor(context),
               ),
               textAlign: TextAlign.center,
             )

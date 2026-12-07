@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:spenza/core/routes/route_paths.dart';
 import 'package:spenza/core/shared/entities/product_entity.dart';
 import 'package:spenza/core/themes/app_colors.dart';
 import 'package:spenza/core/themes/app_radius.dart';
@@ -33,7 +34,7 @@ class _OfferCardState extends State<OfferCard> {
       onTapUp: (_) => setState(() => _pressed = false),
       onTapCancel: () => setState(() => _pressed = false),
       onTap: () {
-        context.push('/categories/product/${product.id}');
+        context.push('${RoutePaths.categories}/${RoutePaths.productDetails}/${product.id}');
       },
       child: AnimatedScale(
         scale: _pressed ? 0.96 : 1.0,

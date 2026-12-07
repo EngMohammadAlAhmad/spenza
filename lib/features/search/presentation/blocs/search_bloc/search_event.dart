@@ -44,3 +44,23 @@ class PerformSearchEvent extends SearchEvent {
 class LoadMoreSearchEvent extends SearchEvent {
   const LoadMoreSearchEvent();
 }
+
+class AddRecentSearchEvent extends SearchEvent {
+  final String query;
+  const AddRecentSearchEvent(this.query);
+
+  @override
+  List<Object?> get props => [query];
+}
+
+class RemoveRecentSearchEvent extends SearchEvent {
+  final String query;
+  const RemoveRecentSearchEvent(this.query);
+
+  @override
+  List<Object?> get props => [query];
+}
+
+class ClearRecentSearchesEvent extends SearchEvent {
+  const ClearRecentSearchesEvent();
+}

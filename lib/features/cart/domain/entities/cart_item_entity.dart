@@ -11,6 +11,7 @@ class CartItemEntity extends Equatable {
   final String unitTitle;
   final int? variantId;
   final String? variantLabel;
+  final int? availableQuantity;
 
   const CartItemEntity({
     required this.productId,
@@ -23,6 +24,7 @@ class CartItemEntity extends Equatable {
     required this.unitTitle,
     this.variantId,
     this.variantLabel,
+    this.availableQuantity,
   });
 
   num get totalPrice => unitPrice * quantity;
@@ -38,6 +40,7 @@ class CartItemEntity extends Equatable {
     String? unitTitle,
     int? variantId,
     String? variantLabel,
+    int? availableQuantity,
   }) {
     return CartItemEntity(
       productId: productId ?? this.productId,
@@ -50,6 +53,7 @@ class CartItemEntity extends Equatable {
       unitTitle: unitTitle ?? this.unitTitle,
       variantId: variantId ?? this.variantId,
       variantLabel: variantLabel ?? this.variantLabel,
+      availableQuantity: availableQuantity ?? this.availableQuantity,
     );
   }
 
@@ -65,5 +69,6 @@ class CartItemEntity extends Equatable {
         unitTitle,
         variantId,
         variantLabel,
+        availableQuantity,
       ];
 }

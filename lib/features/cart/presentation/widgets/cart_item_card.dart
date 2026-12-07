@@ -2,6 +2,8 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
+import 'package:spenza/core/routes/route_paths.dart';
 import 'package:spenza/core/themes/app_colors.dart';
 import 'package:spenza/core/themes/app_radius.dart';
 import 'package:spenza/core/utils/app_assets.dart';
@@ -12,12 +14,31 @@ import 'package:spenza/features/cart/presentation/blocs/cart_bloc/cart_bloc.dart
 class CartItemCard extends StatelessWidget {
   final CartItemEntity item;
   final NumberFormat formatter;
+  final int? availableQuantity;
 
   const CartItemCard({
     super.key,
     required this.item,
     required this.formatter,
+    this.availableQuantity,
   });
+
+  void _navigateToDetails(BuildContext context, CartItemEntity item) {
+    context.push(
+      Uri(
+        path: '${RoutePaths.categories}/${RoutePaths.productDetails}/${item.productId}',
+        queryParameters: {
+          'fromCart': 'true',
+          'showRelated': 'false',
+          'oldUnitId': '${item.unitId}',
+          if (item.variantId != null) 'oldVariantId': '${item.variantId}',
+          'unitId': '${item.unitId}',
+          if (item.variantId != null) 'variantId': '${item.variantId}',
+          'quantity': '${item.quantity}',
+        },
+      ).toString(),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -37,66 +58,78 @@ class CartItemCard extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // 1. Right side in RTL: Product Image
-          Container(
-            width: 68,
-            height: 68,
-            decoration: BoxDecoration(
-              borderRadius: AppRadius.mediumPlus,
-              color: AppColors.neutralBackgroundColor(context),
-            ),
-            child: ClipRRect(
-              borderRadius: AppRadius.mediumPlus,
-              child: item.productImage != null && item.productImage!.isNotEmpty
-                  ? Image.network(
-                      item.productImage!,
-                      fit: BoxFit.cover,
-                      errorBuilder: (_, _, _) => const Icon(
-                        Icons.image_not_supported_outlined,
-                        color: AppColors.neutral,
-                      ),
-                    )
-                  : AppIconContainer(iconPath: AppAssets.galleryIcon, iconSize: 30.0),
-            ),
-          ),
-          const SizedBox(width: 12.0),
-
-          // 2. Middle: Title, details & price
+          // 1 & 2: Clickable Image and Product Details Column
           Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  item.productTitle,
-                  style: Theme.of(context).textTheme.bodyLarge!.copyWith(
-                    fontWeight: .bold,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => _navigateToDetails(context, item),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Product Image
+                  Container(
+                    width: 68,
+                    height: 68,
+                    decoration: BoxDecoration(
+                      borderRadius: AppRadius.mediumPlus,
+                      color: AppColors.neutralBackgroundColor(context),
+                    ),
+                    child: ClipRRect(
+                      borderRadius: AppRadius.mediumPlus,
+                      child: item.productImage != null && item.productImage!.isNotEmpty
+                          ? Image.network(
+                              item.productImage!,
+                              fit: BoxFit.cover,
+                              errorBuilder: (_, _, _) => const Icon(
+                                Icons.image_not_supported_outlined,
+                                color: AppColors.neutral,
+                              ),
+                            )
+                          : AppIconContainer(iconPath: AppAssets.galleryIcon, iconSize: 30.0),
+                    ),
                   ),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                if (item.unitTitle.isNotEmpty || item.variantLabel != null) ...[
-                  const SizedBox(height: 2.0),
-                  Text(
-                    '${item.unitTitle}${item.variantLabel != null ? ' · ${item.variantLabel}' : ''}',
-                    style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                      color: AppColors.tertiaryColor(context),
+                  const SizedBox(width: 12.0),
+
+                  // Middle: Title, details & price
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          item.productTitle,
+                          style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                            fontWeight: .bold,
+                          ),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        if (item.unitTitle.isNotEmpty || item.variantLabel != null) ...[
+                          const SizedBox(height: 2.0),
+                          Text(
+                            '${item.unitTitle}${item.variantLabel != null ? ' · ${item.variantLabel}' : ''}',
+                            style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                              color: AppColors.tertiaryColor(context),
+                            ),
+                          ),
+                        ],
+                        const SizedBox(height: 8.0),
+                        Text(
+                          '${formatter.format(item.totalPrice)} ${'sp_currency'.tr()}',
+                          style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                            fontWeight: .w800,
+                          ),
+                        ),
+                        Text(
+                          '${formatter.format(item.unitPrice)} ${'sp_currency'.tr()}/${item.unitTitle}',
+                          style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                            color: AppColors.tertiaryColor(context),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ],
-                const SizedBox(height: 8.0),
-                Text(
-                  '${formatter.format(item.totalPrice)} ${'sp_currency'.tr()}',
-                  style: Theme.of(context).textTheme.bodyLarge!.copyWith(
-                    fontWeight: .w800,
-                  ),
-                ),
-                Text(
-                  '${formatter.format(item.unitPrice)} ${'sp_currency'.tr()}/${item.unitTitle}',
-                  style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                    color: AppColors.tertiaryColor(context),
-                  ),
-                ),
-              ],
+              ),
             ),
           ),
           const SizedBox(width: 12.0),
@@ -128,6 +161,9 @@ class CartItemCard extends StatelessWidget {
   }
 
   Widget _buildQuantitySelector(BuildContext context, CartItemEntity item) {
+    final maxQty = availableQuantity ?? item.availableQuantity;
+    final bool canIncrease = maxQty == null || item.quantity < maxQty;
+
     return Container(
       height: 36,
       padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 3),
@@ -179,22 +215,32 @@ class CartItemCard extends StatelessWidget {
 
           // Increase button (+)
           InkWell(
-            onTap: () {
-              context.read<CartBloc>().add(UpdateCartQuantityEvent(
-                productId: item.productId,
-                unitId: item.unitId,
-                quantity: item.quantity + 1,
-              ));
-            },
+            onTap: canIncrease
+                ? () {
+                    context.read<CartBloc>().add(UpdateCartQuantityEvent(
+                      productId: item.productId,
+                      unitId: item.unitId,
+                      quantity: item.quantity + 1,
+                    ));
+                  }
+                : null,
             borderRadius: AppRadius.mediumUp,
             child: Container(
               width: 30.0,
               height: 30.0,
               decoration: BoxDecoration(
-                color: AppColors.neutralBackgroundSurfaceColor(context),
+                color: canIncrease
+                    ? AppColors.neutralBackgroundSurfaceColor(context)
+                    : AppColors.neutralBackgroundSurfaceColor(context).withValues(alpha: 0.5),
                 shape: BoxShape.circle,
               ),
-              child: const Icon(Icons.add, size: 16.0),
+              child: Icon(
+                Icons.add,
+                size: 16.0,
+                color: canIncrease
+                    ? AppColors.textBodyColor(context)
+                    : AppColors.disabledText,
+              ),
             ),
           ),
         ],

@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:spenza/core/databases/cache/cache_helper.dart';
 import 'package:spenza/core/themes/app_colors.dart';
 import 'package:spenza/core/utils/app_assets.dart';
@@ -20,12 +21,18 @@ class ProductDetailsBottomBar extends StatelessWidget {
   final ProductDetailsState state;
   final ProductDetailsEntity data;
   final VoidCallback? onAddToCart;
+  final bool isFromCart;
+  final int? oldUnitId;
+  final int? oldVariantId;
 
   const ProductDetailsBottomBar({
     super.key,
     required this.state,
     required this.data,
     this.onAddToCart,
+    this.isFromCart = false,
+    this.oldUnitId,
+    this.oldVariantId,
   });
 
   @override
@@ -73,7 +80,9 @@ class ProductDetailsBottomBar extends StatelessWidget {
     );
 
     Widget buildAddToCartButton() => CustomButton(
-      text: isOutOfStock ? 'out_of_stock'.tr() : 'add_to_cart'.tr(),
+      text: isOutOfStock
+          ? 'out_of_stock'.tr()
+          : (isFromCart ? 'update_cart'.tr() : 'add_to_cart'.tr()),
       height: 52.0,
       icon: SvgPicture.asset(
         AppAssets.cartIcon,
@@ -93,6 +102,10 @@ class ProductDetailsBottomBar extends StatelessWidget {
                 ? product.defaultVariantId
                 : (product.variants.isNotEmpty ? product.variants.first.id : null));
 
+        final int maxQty = selectedVariant != null
+            ? selectedVariant.qtyAvailable
+            : product.storage.qtyAvailable;
+
         final cartItem = CartItemEntity(
           productId: product.id,
           productTitle: product.title,
@@ -104,13 +117,26 @@ class ProductDetailsBottomBar extends StatelessWidget {
           unitTitle: unitTitle,
           variantId: variantId,
           variantLabel: selectedVariant?.label,
+          availableQuantity: maxQty > 0 ? maxQty : null,
         );
 
-        context.read<CartBloc>().add(AddToCartEvent(cartItem));
-        AddToCartSnackBar.show(context, item: cartItem);
+        if (isFromCart && oldUnitId != null && oldUnitId! > 0) {
+          context.read<CartBloc>().add(UpdateCartItemEvent(
+            oldProductId: product.id,
+            oldUnitId: oldUnitId!,
+            newItem: cartItem,
+          ));
+        } else {
+          context.read<CartBloc>().add(AddToCartEvent(cartItem));
+          AddToCartSnackBar.show(context, item: cartItem);
+        }
 
         if (onAddToCart != null) {
           onAddToCart!();
+        }
+
+        if (isFromCart) {
+          context.pop();
         }
       },
     );

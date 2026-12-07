@@ -32,7 +32,7 @@ class MyInfoScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider<MyInfoBloc>(
-      create: (context) => sl<MyInfoBloc>(),
+      create: (context) => sl<MyInfoBloc>()..add(const FetchMyInfoProfileEvent()),
       child: _MyInfoContent(initialUser: user),
     );
   }
@@ -71,6 +71,20 @@ class _MyInfoContentState extends State<_MyInfoContent> {
     super.dispose();
   }
 
+  void _updateUserData(UserEntity newUser) {
+    if (_currentUser != newUser) {
+      setState(() {
+        _currentUser = newUser;
+        if (_nameController.text != newUser.name) {
+          _nameController.text = newUser.name;
+        }
+        if (_emailController.text != (newUser.email ?? '')) {
+          _emailController.text = newUser.email ?? '';
+        }
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final isTabletLandscape = context.isTabletLandscape;
@@ -78,8 +92,13 @@ class _MyInfoContentState extends State<_MyInfoContent> {
     return BlocConsumer<MyInfoBloc, MyInfoState>(
       listenWhen: (previous, current) =>
           previous.updateProfileStatus != current.updateProfileStatus ||
-          previous.requestPhoneStatus != current.requestPhoneStatus,
+          previous.requestPhoneStatus != current.requestPhoneStatus ||
+          previous.user != current.user,
       listener: (context, myInfoState) {
+        if (myInfoState.user != null) {
+          _updateUserData(myInfoState.user!);
+        }
+
         // 1. Profile Update Listener
         if (myInfoState.updateProfileStatus == RequestStatus.success) {
           SnackbarService.showSuccess(context, message: 'profile_updated_success'.tr());
@@ -127,8 +146,10 @@ class _MyInfoContentState extends State<_MyInfoContent> {
         }
       },
       builder: (context, myInfoState) {
+        final activeUser = myInfoState.user ?? _currentUser;
         final isSaving = myInfoState.updateProfileStatus == RequestStatus.loading;
         final isRequestingPhone = myInfoState.requestPhoneStatus == RequestStatus.loading;
+        final isFetchingProfile = myInfoState.getProfileStatus == RequestStatus.loading && activeUser == null;
 
         final fullNameField = _buildTextFieldSection(
           label: 'full_name'.tr(),
@@ -143,10 +164,17 @@ class _MyInfoContentState extends State<_MyInfoContent> {
           keyboardType: TextInputType.emailAddress,
         );
 
-        final mobileNumberSection = _buildMobileNumberSection(context, _currentUser, isRequestingPhone);
+        final mobileNumberSection = _buildMobileNumberSection(context, activeUser, isRequestingPhone);
 
         Widget bodyContent;
-        if (isTabletLandscape) {
+        if (isFetchingProfile) {
+          bodyContent = const Center(
+            child: Padding(
+              padding: EdgeInsets.all(40.0),
+              child: CircularProgressIndicator(),
+            ),
+          );
+        } else if (isTabletLandscape) {
           bodyContent = Directionality(
             textDirection: TextDirection.ltr,
             child: Row(
@@ -161,7 +189,7 @@ class _MyInfoContentState extends State<_MyInfoContent> {
                       spacing: 18.0,
                       children: [
                         mobileNumberSection,
-                        _buildAccountTypeBanner(_currentUser),
+                        _buildAccountTypeBanner(activeUser),
                       ],
                     ),
                   ),
@@ -193,49 +221,54 @@ class _MyInfoContentState extends State<_MyInfoContent> {
               fullNameField,
               emailField,
               mobileNumberSection,
-              _buildAccountTypeBanner(_currentUser),
+              _buildAccountTypeBanner(activeUser),
             ],
           );
         }
 
-        return Scaffold(
-          backgroundColor: AppColors.neutralBackground,
-          body: Column(
-            children: [
-              // Header
-              _buildHeader(context),
+        return GestureDetector(
+          onTap: () => FocusScope.of(context).unfocus(),
+          behavior: HitTestBehavior.translucent,
+          child: Scaffold(
+            backgroundColor: AppColors.neutralBackgroundCanvasColor(context),
+            body: Column(
+              children: [
+                // Header
+                _buildHeader(context),
 
-              // Scrollable Body
-              Expanded(
-                child: SingleChildScrollView(
-                  physics: const BouncingScrollPhysics(),
-                  padding: const EdgeInsets.fromLTRB(20.0, 20.0, 20.0, 32.0),
-                  child: bodyContent,
+                // Scrollable Body
+                Expanded(
+                  child: SingleChildScrollView(
+                    physics: const BouncingScrollPhysics(),
+                    padding: const EdgeInsets.fromLTRB(20.0, 20.0, 20.0, 32.0),
+                    child: bodyContent,
+                  ),
                 ),
+              ],
+            ),
+            bottomNavigationBar: AppBottomContainer(
+              padding: const .fromLTRB(16.0, 12.0, 16.0, 0.0),
+              backgroundColor: AppColors.neutralBackgroundSurfaceColor(context),
+              child: CustomButton(
+                text: 'save_changes'.tr(),
+                height: 52.0,
+                isLoading: isSaving,
+                onPressed: () {
+                  FocusScope.of(context).unfocus();
+                  final name = _nameController.text.trim();
+                  final email = _emailController.text.trim();
+
+                  if (name.isEmpty) {
+                    SnackbarService.showError(context, message: 'enter_name_validation'.tr());
+                    return;
+                  }
+
+                  context.read<MyInfoBloc>().add(UpdateProfileEvent(
+                        name: name,
+                        email: email,
+                      ));
+                },
               ),
-            ],
-          ),
-          bottomNavigationBar: AppBottomContainer(
-            padding: const EdgeInsets.fromLTRB(16.0, 12.0, 16.0, 0.0),
-            child: CustomButton(
-              text: 'save_changes'.tr(),
-              height: 52.0,
-              isLoading: isSaving,
-              onPressed: () {
-                FocusScope.of(context).unfocus();
-                final name = _nameController.text.trim();
-                final email = _emailController.text.trim();
-
-                if (name.isEmpty) {
-                  SnackbarService.showError(context, message: 'enter_name_validation'.tr());
-                  return;
-                }
-
-                context.read<MyInfoBloc>().add(UpdateProfileEvent(
-                      name: name,
-                      email: email,
-                    ));
-              },
             ),
           ),
         );
@@ -267,29 +300,25 @@ class _MyInfoContentState extends State<_MyInfoContent> {
     return CustomTextField(
       controller: controller,
       label: label,
-      labelStyle: const TextStyle(
-        fontSize: 13.0,
+      labelStyle: Theme.of(context).textTheme.bodyMedium!.copyWith(
+        color: AppColors.textBodyColor(context),
         fontWeight: FontWeight.bold,
-        color: AppColors.neutral900,
       ),
       hintText: hintText,
-      hintStyle: const TextStyle(
-        fontSize: 14.0,
+      hintStyle: Theme.of(context).textTheme.bodyMedium!.copyWith(
         color: AppColors.textSecondary,
+        fontWeight: FontWeight.bold,
       ),
       keyboardType: keyboardType,
-      fillColor: Colors.white,
-      borderColor: const Color(0xFFF3F4F6),
-      style: const TextStyle(
-        fontSize: 14.0,
-        fontWeight: FontWeight.w600,
-        color: AppColors.neutral900,
-      ),
+      fillColor: AppColors.neutralBackgroundSurfaceColor(context),
+      borderColor: AppColors.neutralBorderDefaultColor(context),
     );
   }
 
   Widget _buildMobileNumberSection(BuildContext context, UserEntity? user, bool isRequestingPhone) {
-    final phoneText = user != null ? user.formattedPhoneNumber : '----------------';
+    final phoneText = (user != null && user.phoneNumber.trim().isNotEmpty)
+        ? user.formattedPhoneNumber
+        : '----------------';
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -297,10 +326,9 @@ class _MyInfoContentState extends State<_MyInfoContent> {
       children: [
         Text(
           'phone_number'.tr(),
-          style: const TextStyle(
-            fontSize: 13.0,
+          style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+            color: AppColors.textBodyColor(context),
             fontWeight: FontWeight.bold,
-            color: AppColors.neutral900,
           ),
         ),
         Container(
@@ -308,7 +336,7 @@ class _MyInfoContentState extends State<_MyInfoContent> {
           decoration: BoxDecoration(
             color: Colors.transparent,
             borderRadius: AppRadius.brandRadius,
-            border: Border.all(color: AppColors.neutralBorderStrong, width: 1.5),
+            border: Border.all(color: AppColors.neutralBorderDefaultColor(context), width: 1.5),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -321,7 +349,7 @@ class _MyInfoContentState extends State<_MyInfoContent> {
                   Text(
                     phoneText,
                     style: Theme.of(context).textTheme.bodyLarge!.copyWith(
-                      color: AppColors.textBody,
+                      color: AppColors.textBodyColor(context),
                     ),
                   ),
                 ],
@@ -356,7 +384,7 @@ class _MyInfoContentState extends State<_MyInfoContent> {
                       fontWeight: FontWeight.bold,
                       color: _isPhoneChangeExpanded
                           ? AppColors.textSecondary
-                          : const Color(0xFFC74436),
+                          : AppColors.primaryColor(context),
                     ),
                   ),
                 ),
@@ -380,9 +408,9 @@ class _MyInfoContentState extends State<_MyInfoContent> {
           width: double.infinity,
           padding: const EdgeInsets.all(16.0),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: AppColors.neutralBackgroundSurfaceColor(context),
             borderRadius: AppRadius.brandRadius,
-            border: Border.all(color: AppColors.neutralBorderStrong),
+            border: Border.all(color: AppColors.neutralBorderStrongColor(context)),
             boxShadow: [
               BoxShadow(
                 color: Colors.black.withValues(alpha: 0.03),
@@ -397,10 +425,9 @@ class _MyInfoContentState extends State<_MyInfoContent> {
             children: [
               Text(
                 'enter_new_phone'.tr(),
-                style: const TextStyle(
-                  fontSize: 13.0,
+                style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                  color: AppColors.textBodyColor(context),
                   fontWeight: FontWeight.bold,
-                  color: AppColors.neutral900,
                 ),
               ),
               Directionality(
@@ -409,8 +436,8 @@ class _MyInfoContentState extends State<_MyInfoContent> {
                   controller: _newPhoneController,
                   hintText: '9xx xxx xxx',
                   forPhone: true,
-                  fillColor: const Color(0xFFF9FAFB),
-                  borderColor: const Color(0xFFE5E7EB),
+                  fillColor: AppColors.neutralBackgroundSurfaceColor(context),
+                  borderColor: AppColors.neutralBorderStrongColor(context),
                   inputFormatters: [
                     FilteringTextInputFormatter.digitsOnly,
                     _PhoneInputFormatter(),
@@ -423,10 +450,10 @@ class _MyInfoContentState extends State<_MyInfoContent> {
                       const SizedBox(width: 6.0),
                       Text(
                         '+963',
-                        style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                              color: AppColors.neutral700,
-                              fontWeight: FontWeight.bold,
-                            ),
+                        style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                          color: AppColors.textBodyColor(context),
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                       SizedBox(
                         width: 20.0,
@@ -475,7 +502,7 @@ class _MyInfoContentState extends State<_MyInfoContent> {
       width: double.infinity,
       padding: const EdgeInsets.all(16.0),
       decoration: BoxDecoration(
-        color: AppColors.thirdAccent,
+        color: AppColors.thirdAccentColor(context),
         borderRadius: AppRadius.overMedium,
       ),
       child: Row(
@@ -494,18 +521,14 @@ class _MyInfoContentState extends State<_MyInfoContent> {
               children: [
                 Text(
                   '${'account_type'.tr()}: $roleLabel',
-                  style: const TextStyle(
-                    fontSize: 14.0,
-                    fontWeight: FontWeight.bold,
-                    color: Color(0xFF1E1B4B),
+                  style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                    color: AppColors.textPrimaryColor(context),
                   ),
                 ),
                 Text(
                   'personal_account_note'.tr(),
-                  style: const TextStyle(
-                    fontSize: 12.0,
-                    color: Color(0xFF475569),
-                    height: 1.4,
+                  style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                    color: AppColors.textBodyColor(context),
                   ),
                 ),
               ],

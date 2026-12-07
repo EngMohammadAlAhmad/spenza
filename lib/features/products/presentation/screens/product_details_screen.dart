@@ -25,8 +25,19 @@ import 'package:spenza/features/products/presentation/widgets/product_variant_op
 
 class ProductDetailsScreen extends StatelessWidget {
   final int productId;
+  final bool showRelated;
+  final bool isFromCart;
+  final int? oldUnitId;
+  final int? oldVariantId;
 
-  const ProductDetailsScreen({super.key, required this.productId});
+  const ProductDetailsScreen({
+    super.key,
+    required this.productId,
+    this.showRelated = true,
+    this.isFromCart = false,
+    this.oldUnitId,
+    this.oldVariantId,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -68,6 +79,9 @@ class ProductDetailsScreen extends StatelessWidget {
                 ? ProductDetailsBottomBar(
                     state: state,
                     data: data,
+                    isFromCart: isFromCart,
+                    oldUnitId: oldUnitId,
+                    oldVariantId: oldVariantId,
                     onAddToCart: () {
                       // Action for adding to cart
                     },
@@ -286,8 +300,10 @@ class ProductDetailsScreen extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 48.0),
-            ProductRelatedSection(relatedProducts: data.relatedProducts),
+            if (showRelated && data.relatedProducts.isNotEmpty) ...[
+              const SizedBox(height: 48.0),
+              ProductRelatedSection(relatedProducts: data.relatedProducts),
+            ],
           ],
         ),
       );
@@ -448,10 +464,10 @@ class ProductDetailsScreen extends StatelessWidget {
                 curve: Curves.easeOutCubic,
               ),
 
-              const SizedBox(height: 24.0),
-
-              // Related Products
-              ProductRelatedSection(relatedProducts: data.relatedProducts),
+              if (showRelated && data.relatedProducts.isNotEmpty) ...[
+                const SizedBox(height: 24.0),
+                ProductRelatedSection(relatedProducts: data.relatedProducts),
+              ],
 
               const SizedBox(height: 20.0),
             ],

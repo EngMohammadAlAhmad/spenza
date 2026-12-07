@@ -34,6 +34,19 @@ class CartRepositoryImpl implements CartRepository {
   }
 
   @override
+  Future<Either<Failure, List<CartItemEntity>>> updateCartItem({
+    required int oldProductId,
+    required int oldUnitId,
+    required CartItemEntity newItem,
+  }) {
+    return handleRepositoryCall(() => localDataSource.updateCartItem(
+          oldProductId: oldProductId,
+          oldUnitId: oldUnitId,
+          newItem: newItem,
+        ));
+  }
+
+  @override
   Future<Either<Failure, List<CartItemEntity>>> removeFromCart(int productId, int unitId) {
     return handleRepositoryCall(() => localDataSource.removeFromCart(productId, unitId));
   }

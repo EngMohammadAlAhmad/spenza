@@ -9,6 +9,11 @@ abstract class CartRepository {
   Future<Either<Failure, List<CartItemEntity>>> getCart();
   Future<Either<Failure, List<CartItemEntity>>> addToCart(CartItemEntity item);
   Future<Either<Failure, List<CartItemEntity>>> updateQuantity(int productId, int unitId, int quantity);
+  Future<Either<Failure, List<CartItemEntity>>> updateCartItem({
+    required int oldProductId,
+    required int oldUnitId,
+    required CartItemEntity newItem,
+  });
   Future<Either<Failure, List<CartItemEntity>>> removeFromCart(int productId, int unitId);
   Future<Either<Failure, List<CartItemEntity>>> clearCart();
   Future<Either<Failure, CheckoutOptionsEntity>> getCheckoutOptions(int cityId);

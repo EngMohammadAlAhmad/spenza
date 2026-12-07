@@ -7,6 +7,10 @@ abstract class MyInfoEvent extends Equatable {
   List<Object?> get props => [];
 }
 
+class FetchMyInfoProfileEvent extends MyInfoEvent {
+  const FetchMyInfoProfileEvent();
+}
+
 class UpdateProfileEvent extends MyInfoEvent {
   final String name;
   final String email;

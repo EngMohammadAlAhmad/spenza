@@ -1,3 +1,4 @@
+import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -14,6 +15,7 @@ import 'package:spenza/features/cart/domain/usecases/get_cart_use_case.dart';
 import 'package:spenza/features/cart/domain/usecases/get_checkout_options_use_case.dart';
 import 'package:spenza/features/cart/domain/usecases/get_checkout_preview_use_case.dart';
 import 'package:spenza/features/cart/domain/usecases/remove_from_cart_use_case.dart';
+import 'package:spenza/features/cart/domain/usecases/update_cart_item_use_case.dart';
 import 'package:spenza/features/cart/domain/usecases/update_cart_quantity_use_case.dart';
 import 'package:spenza/injection_locator.dart' as di;
 
@@ -24,6 +26,7 @@ class CartBloc extends Bloc<CartEvent, CartState> {
   final GetCartUseCase getCartUseCase;
   final AddToCartUseCase addToCartUseCase;
   final UpdateCartQuantityUseCase updateCartQuantityUseCase;
+  final UpdateCartItemUseCase updateCartItemUseCase;
   final RemoveFromCartUseCase removeFromCartUseCase;
   final ClearCartUseCase clearCartUseCase;
   final GetCheckoutOptionsUseCase getCheckoutOptionsUseCase;
@@ -33,6 +36,7 @@ class CartBloc extends Bloc<CartEvent, CartState> {
     required this.getCartUseCase,
     required this.addToCartUseCase,
     required this.updateCartQuantityUseCase,
+    required this.updateCartItemUseCase,
     required this.removeFromCartUseCase,
     required this.clearCartUseCase,
     required this.getCheckoutOptionsUseCase,
@@ -41,10 +45,14 @@ class CartBloc extends Bloc<CartEvent, CartState> {
     on<GetCartEvent>(_onGetCart);
     on<AddToCartEvent>(_onAddToCart);
     on<UpdateCartQuantityEvent>(_onUpdateQuantity);
+    on<UpdateCartItemEvent>(_onUpdateCartItem);
     on<RemoveFromCartEvent>(_onRemoveFromCart);
     on<ClearCartEvent>(_onClearCart);
     on<GetCheckoutOptionsEvent>(_onGetCheckoutOptions);
-    on<GetCheckoutPreviewEvent>(_onGetCheckoutPreview);
+    on<GetCheckoutPreviewEvent>(
+      _onGetCheckoutPreview,
+      transformer: restartable(),
+    );
   }
 
   Future<void> _onGetCart(GetCartEvent event, Emitter<CartState> emit) async {
@@ -83,6 +91,32 @@ class CartBloc extends Bloc<CartEvent, CartState> {
   }
 
   Future<void> _onUpdateQuantity(UpdateCartQuantityEvent event, Emitter<CartState> emit) async {
+    CartItemEntity? cartItem;
+    for (final i in state.items) {
+      if (i.productId == event.productId && i.unitId == event.unitId) {
+        cartItem = i;
+        break;
+      }
+    }
+
+    CartPreviewItemEntity? previewItem;
+    if (state.cartPreview != null) {
+      for (final p in state.cartPreview!.items) {
+        if (p.productId == event.productId &&
+            p.unitId == event.unitId &&
+            (cartItem?.variantId == null || p.variantId == cartItem?.variantId)) {
+          previewItem = p;
+          break;
+        }
+      }
+    }
+
+    final maxQty = previewItem?.availableQuantity ?? cartItem?.availableQuantity;
+
+    if (maxQty != null && event.quantity > maxQty) {
+      return;
+    }
+
     final result = await updateCartQuantityUseCase(
       productId: event.productId,
       unitId: event.unitId,
@@ -96,6 +130,30 @@ class CartBloc extends Bloc<CartEvent, CartState> {
       (items) => emit(state.copyWith(
         status: RequestStatus.success,
         items: items,
+      )),
+    );
+  }
+
+  Future<void> _onUpdateCartItem(UpdateCartItemEvent event, Emitter<CartState> emit) async {
+    final isLoggedIn = di.sl<CacheHelper>().getAuthToken().isNotEmpty;
+    if (!isLoggedIn) {
+      return;
+    }
+    emit(state.copyWith(status: RequestStatus.loading));
+    final result = await updateCartItemUseCase(
+      oldProductId: event.oldProductId,
+      oldUnitId: event.oldUnitId,
+      newItem: event.newItem,
+    );
+    result.fold(
+      (failure) => emit(state.copyWith(
+        status: RequestStatus.error,
+        errorMessage: failure.errMessage,
+      )),
+      (items) => emit(state.copyWith(
+        status: RequestStatus.success,
+        items: items,
+        lastAddedItem: event.newItem,
       )),
     );
   }
@@ -165,15 +223,18 @@ class CartBloc extends Bloc<CartEvent, CartState> {
         previewFailure: failure,
       )),
       (preview) {
-        // Sync updated unit prices from preview to local cart items
+        // Sync updated unit prices and available quantities from preview to local cart items
         final updatedItems = state.items.map((cartItem) {
           final matches = preview.items.where((p) =>
-              p.productId == cartItem.productId && p.unitId == cartItem.unitId);
+              p.productId == cartItem.productId &&
+              p.unitId == cartItem.unitId &&
+              (cartItem.variantId == null || p.variantId == cartItem.variantId));
           if (matches.isNotEmpty) {
             final previewItem = matches.first;
-            if (previewItem.unitPrice != cartItem.unitPrice) {
-              return cartItem.copyWith(unitPrice: previewItem.unitPrice);
-            }
+            return cartItem.copyWith(
+              unitPrice: previewItem.unitPrice,
+              availableQuantity: previewItem.availableQuantity,
+            );
           }
           return cartItem;
         }).toList();

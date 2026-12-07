@@ -28,19 +28,17 @@ class EmptyAddressesWidget extends StatelessWidget {
           const SizedBox(height: 32.0),
           Text(
             'no_addresses_yet'.tr(),
-            style: const TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-              color: Colors.black87,
+            style: Theme.of(context).textTheme.headlineSmall!.copyWith(
+              color: AppColors.textPrimaryColor(context),
+              fontWeight: .w800,
             ),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 10.0),
           Text(
             'add_address_desc'.tr(),
-            style: const TextStyle(
-              fontSize: 14,
-              color: AppColors.neutral,
+            style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+              color: AppColors.tertiaryColor(context),
             ),
             textAlign: TextAlign.center,
           ),

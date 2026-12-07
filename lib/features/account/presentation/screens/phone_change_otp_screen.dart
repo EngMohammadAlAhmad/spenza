@@ -75,7 +75,7 @@ class _PhoneChangeOtpScreenState extends State<PhoneChangeOtpScreen> {
   @override
   Widget build(BuildContext context) {
     return ColoredBox(
-      color: AppColors.neutralBackground,
+      color: AppColors.neutralBackgroundCanvasColor(context),
       child: Stack(
         children: [
           const PatternBackground(), // fixed, not affected by the keyboard
@@ -83,7 +83,7 @@ class _PhoneChangeOtpScreenState extends State<PhoneChangeOtpScreen> {
             backgroundColor: Colors.transparent,
             appBar: AppBar(
               backgroundColor: Colors.transparent,
-              elevation: 0,
+              elevation: 0.0,
               leading: Center(
                 child: AppBackButton(
                   onTap: () => context.pop(false),
@@ -121,8 +121,8 @@ class _PhoneChangeOtpScreenState extends State<PhoneChangeOtpScreen> {
                           Text(
                             'enter_received_code'.tr(),
                             style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-                              color: AppColors.primary,
-                              fontWeight: FontWeight.w700,
+                              color: AppColors.primaryColor(context),
+                              fontWeight: .bold,
                             ),
                           ),
                           Text.rich(
@@ -131,12 +131,12 @@ class _PhoneChangeOtpScreenState extends State<PhoneChangeOtpScreen> {
                                 TextSpan(
                                   text: 'otp_sent_to'.tr(),
                                   style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                                    color: AppColors.neutral,
+                                    color: AppColors.textSecondary,
                                   ),
                                 ),
                                 TextSpan(
-                                  text: '+963${widget.phoneNumber}',
-                                  style: const TextStyle(
+                                  text: ' 963${widget.phoneNumber}+',
+                                  style: Theme.of(context).textTheme.bodyMedium!.copyWith(
                                     fontWeight: FontWeight.bold,
                                     color: AppColors.blue,
                                   ),
@@ -165,7 +165,7 @@ class _PhoneChangeOtpScreenState extends State<PhoneChangeOtpScreen> {
                                   ),
                                 ],
                               ),
-                              style: const TextStyle(color: AppColors.neutral, fontSize: 13.0),
+                              style: const TextStyle(color: AppColors.textSecondary),
                             ),
                           ),
                           if (_resendCountdown == 0)
@@ -229,13 +229,14 @@ class _PhoneChangeOtpScreenState extends State<PhoneChangeOtpScreen> {
         maxLines: null,
         minLines: null,
         style: Theme.of(context).textTheme.headlineLarge!.copyWith(
-          fontSize: 22.0,
+          fontSize: 23.0,
+          color: AppColors.textPrimaryColor(context),
         ),
         decoration: InputDecoration(
           counterText: '',
-          fillColor: Colors.white,
+          fillColor: AppColors.neutralBackgroundSurfaceColor(context),
           filled: true,
-          contentPadding: const EdgeInsets.only(top: 11.0),
+          contentPadding: const EdgeInsets.only(top: 12.0),
           border: OutlineInputBorder(
             borderRadius: AppRadius.brandRadius,
             borderSide: BorderSide(color: AppColors.primaryLight.withValues(alpha: 0.5)),

@@ -8,6 +8,7 @@ import 'package:spenza/core/databases/api/language_interpretation.dart';
 import 'package:spenza/core/databases/cache/cache_helper.dart';
 import 'package:spenza/core/services/crash_reporter.dart';
 import 'package:spenza/core/services/firebase_crash_reporter.dart';
+import 'package:spenza/core/services/recent_search_service.dart';
 import 'package:spenza/core/services/share_service.dart';
 import 'package:spenza/features/addresses/data/datasources/addresses_datasource.dart';
 import 'package:spenza/features/addresses/data/repositories/addresses_repository_impl.dart';
@@ -33,6 +34,10 @@ import 'package:spenza/features/language/presentation/blocs/language_bloc.dart';
 import 'package:spenza/features/search/data/datasource/search_datasource.dart';
 import 'package:spenza/features/search/data/repositories/search_repository_impl.dart';
 import 'package:spenza/features/search/domain/repositories/search_repository.dart';
+import 'package:spenza/features/search/domain/usecases/add_recent_search_use_case.dart';
+import 'package:spenza/features/search/domain/usecases/clear_recent_searches_use_case.dart';
+import 'package:spenza/features/search/domain/usecases/get_recent_searches_use_case.dart';
+import 'package:spenza/features/search/domain/usecases/remove_recent_search_use_case.dart';
 import 'package:spenza/features/search/domain/usecases/search_products_use_case.dart';
 import 'package:spenza/features/search/presentation/blocs/search_bloc/search_bloc.dart';
 import 'package:spenza/features/theme/data/datasources/theme_local_datasource.dart';
@@ -108,6 +113,7 @@ import 'package:spenza/features/cart/domain/usecases/get_cart_use_case.dart';
 import 'package:spenza/features/cart/domain/usecases/get_checkout_options_use_case.dart';
 import 'package:spenza/features/cart/domain/usecases/get_checkout_preview_use_case.dart';
 import 'package:spenza/features/cart/domain/usecases/remove_from_cart_use_case.dart';
+import 'package:spenza/features/cart/domain/usecases/update_cart_item_use_case.dart';
 import 'package:spenza/features/cart/domain/usecases/update_cart_quantity_use_case.dart';
 import 'package:spenza/features/cart/presentation/blocs/cart_bloc/cart_bloc.dart';
 import 'package:spenza/features/points_market/data/datasource/points_market_datasource.dart';
@@ -145,6 +151,7 @@ Future<void> init() async {
   });
   sl.registerLazySingleton<CrashReporter>(() => FirebaseCrashReporter());
   sl.registerLazySingleton<ShareService>(() => ShareServiceImpl());
+  sl.registerLazySingleton<RecentSearchService>(() => RecentSearchServiceImpl(sharedPreferences: sl()));
 
   //! External
 
@@ -162,9 +169,9 @@ Future<void> init() async {
   sl.registerFactory(() => ThemeBloc(getThemeUseCase: sl(), saveThemeUseCase: sl()));
   sl.registerFactory(() => LanguageBloc(languageInterceptor: sl()));
   sl.registerFactory(() => OnboardingBloc(
-        getOnboardingStatusUseCase: sl(),
-        setOnboardingStatusUseCase: sl(),
-      ));
+    getOnboardingStatusUseCase: sl(),
+    setOnboardingStatusUseCase: sl(),
+  ));
 
   // Use-cases
   sl.registerLazySingleton(() => GetThemeUseCase(themeRepository: sl()));
@@ -188,9 +195,9 @@ Future<void> init() async {
   // Categories Feature
   sl.registerFactory(() => CategoriesBloc(getCategoriesUseCase: sl()));
   sl.registerFactory(() => CategoryProductsBloc(
-        getCategoryProductsUseCase: sl(),
-        searchProductsUseCase: sl(),
-      ));
+    getCategoryProductsUseCase: sl(),
+    searchProductsUseCase: sl(),
+  ));
   sl.registerLazySingleton(() => GetCategoriesUseCase(repository: sl()));
   sl.registerLazySingleton(() => GetCategoryProductsUseCase(repository: sl()));
   sl.registerLazySingleton<CategoriesRepository>(() => CategoriesRepositoryImpl(datasource: sl()));
@@ -209,37 +216,50 @@ Future<void> init() async {
   sl.registerLazySingleton(() => ProductsDatasource(api: sl()));
 
   // Search Feature
-  sl.registerFactory(() => SearchBloc(searchProductsUseCase: sl()));
+  sl.registerFactory(() => SearchBloc(
+    searchProductsUseCase: sl(),
+    getRecentSearchesUseCase: sl(),
+    addRecentSearchUseCase: sl(),
+    removeRecentSearchUseCase: sl(),
+    clearRecentSearchesUseCase: sl(),
+  ));
+  sl.registerLazySingleton(() => GetRecentSearchesUseCase(repository: sl()));
+  sl.registerLazySingleton(() => AddRecentSearchUseCase(repository: sl()));
+  sl.registerLazySingleton(() => RemoveRecentSearchUseCase(repository: sl()));
+  sl.registerLazySingleton(() => ClearRecentSearchesUseCase(repository: sl()));
   sl.registerLazySingleton(() => SearchProductsUseCase(repository: sl()));
-  sl.registerLazySingleton<SearchRepository>(() => SearchRepositoryImpl(datasource: sl()));
+  sl.registerLazySingleton<SearchRepository>(() => SearchRepositoryImpl(
+    datasource: sl(),
+    recentSearchService: sl(),
+  ));
   sl.registerLazySingleton(() => SearchDatasource(api: sl()));
 
   // Favorites Feature
   sl.registerFactory(() => FavoritesBloc(
-        getFavoritesUseCase: sl(),
-        toggleFavoriteUseCase: sl(),
-      ));
+    getFavoritesUseCase: sl(),
+    toggleFavoriteUseCase: sl(),
+  ));
   sl.registerLazySingleton(() => GetFavoritesUseCase(repository: sl()));
   sl.registerLazySingleton(() => ToggleFavoriteUseCase(repository: sl()));
   sl.registerLazySingleton<FavoritesRepository>(() => FavoritesRepositoryImpl(localDataSource: sl()));
   sl.registerLazySingleton<FavoritesLocalDataSource>(() => FavoritesLocalDataSourceImpl(sharedPreferences: sl()));
 
   sl.registerFactory(() => BrandProductsBloc(
-        getBrandProductsUseCase: sl(),
-        searchProductsUseCase: sl(),
-      ));
+    getBrandProductsUseCase: sl(),
+    searchProductsUseCase: sl(),
+  ));
   sl.registerLazySingleton(() => GetBrandProductsUseCase(repository: sl()));
 
   // Auth Feature
   sl.registerLazySingleton(() => AuthStatusBloc(cacheHelper: sl()));
   sl.registerFactory(() => AuthBloc(
-        requestOtpUseCase: sl(),
-        verifyOtpUseCase: sl(),
-        registerUseCase: sl(),
-        logoutUseCase: sl(),
-        cacheHelper: sl(),
-        authStatusBloc: sl(),
-      ));
+    requestOtpUseCase: sl(),
+    verifyOtpUseCase: sl(),
+    registerUseCase: sl(),
+    logoutUseCase: sl(),
+    cacheHelper: sl(),
+    authStatusBloc: sl(),
+  ));
   sl.registerLazySingleton(() => RequestOtpUseCase(repository: sl()));
   sl.registerLazySingleton(() => VerifyOtpUseCase(repository: sl()));
   sl.registerLazySingleton(() => RegisterUseCase(repository: sl()));
@@ -250,14 +270,15 @@ Future<void> init() async {
   // Account Feature
   sl.registerFactory(() => AccountBloc(getUserProfileUseCase: sl()));
   sl.registerFactory(() => MyInfoBloc(
-        updateProfileUseCase: sl(),
-        requestPhoneChangeUseCase: sl(),
-        confirmPhoneChangeUseCase: sl(),
-      ));
+    updateProfileUseCase: sl(),
+    requestPhoneChangeUseCase: sl(),
+    confirmPhoneChangeUseCase: sl(),
+    getUserProfileUseCase: sl(),
+  ));
   sl.registerFactory(() => WholesaleBloc(
-        getWholesaleRequestUseCase: sl(),
-        submitWholesaleRequestUseCase: sl(),
-      ));
+    getWholesaleRequestUseCase: sl(),
+    submitWholesaleRequestUseCase: sl(),
+  ));
   sl.registerLazySingleton(() => GetUserProfileUseCase(repository: sl()));
   sl.registerLazySingleton(() => UpdateProfileUseCase(repository: sl()));
   sl.registerLazySingleton(() => RequestPhoneChangeUseCase(repository: sl()));
@@ -276,12 +297,12 @@ Future<void> init() async {
   sl.registerLazySingleton<AddressesRepository>(() => AddressesRepositoryImpl(datasource: sl()));
   sl.registerLazySingleton<AddressesDatasource>(() => AddressesDatasourceImpl(api: sl()));
   sl.registerLazySingleton(() => AddressesBloc(
-        getAddressesUseCase: sl(),
-        addAddressUseCase: sl(),
-        updateAddressUseCase: sl(),
-        deleteAddressUseCase: sl(),
-        getLocationsUseCase: sl(),
-      ));
+    getAddressesUseCase: sl(),
+    addAddressUseCase: sl(),
+    updateAddressUseCase: sl(),
+    deleteAddressUseCase: sl(),
+    getLocationsUseCase: sl(),
+  ));
 
   // Points Market Feature
   sl.registerFactory(() => PointsMarketBloc(getUserPointsUseCase: sl()));
@@ -291,11 +312,11 @@ Future<void> init() async {
 
   // Orders Feature
   sl.registerLazySingleton(() => OrdersBloc(
-        createOrderUseCase: sl(),
-        getMyOrdersUseCase: sl(),
-        getOrderDetailsUseCase: sl(),
-        reorderUseCase: sl(),
-      ));
+    createOrderUseCase: sl(),
+    getMyOrdersUseCase: sl(),
+    getOrderDetailsUseCase: sl(),
+    reorderUseCase: sl(),
+  ));
   sl.registerLazySingleton(() => CreateOrderUseCase(repository: sl()));
   sl.registerLazySingleton(() => GetMyOrdersUseCase(repository: sl()));
   sl.registerLazySingleton(() => GetOrderDetailsUseCase(repository: sl()));
@@ -306,25 +327,27 @@ Future<void> init() async {
 
   // Cart Feature
   sl.registerFactory(() => CartBloc(
-        getCartUseCase: sl(),
-        addToCartUseCase: sl(),
-        updateCartQuantityUseCase: sl(),
-        removeFromCartUseCase: sl(),
-        clearCartUseCase: sl(),
-        getCheckoutOptionsUseCase: sl(),
-        getCheckoutPreviewUseCase: sl(),
-      ));
+    getCartUseCase: sl(),
+    addToCartUseCase: sl(),
+    updateCartQuantityUseCase: sl(),
+    updateCartItemUseCase: sl(),
+    removeFromCartUseCase: sl(),
+    clearCartUseCase: sl(),
+    getCheckoutOptionsUseCase: sl(),
+    getCheckoutPreviewUseCase: sl(),
+  ));
   sl.registerLazySingleton(() => GetCartUseCase(repository: sl()));
   sl.registerLazySingleton(() => AddToCartUseCase(repository: sl()));
   sl.registerLazySingleton(() => UpdateCartQuantityUseCase(repository: sl()));
+  sl.registerLazySingleton(() => UpdateCartItemUseCase(repository: sl()));
   sl.registerLazySingleton(() => RemoveFromCartUseCase(repository: sl()));
   sl.registerLazySingleton(() => ClearCartUseCase(repository: sl()));
   sl.registerLazySingleton(() => GetCheckoutOptionsUseCase(repository: sl()));
   sl.registerLazySingleton(() => GetCheckoutPreviewUseCase(repository: sl()));
   sl.registerLazySingleton<CartRepository>(() => CartRepositoryImpl(
-        localDataSource: sl(),
-        remoteDataSource: sl(),
-      ));
+    localDataSource: sl(),
+    remoteDataSource: sl(),
+  ));
   sl.registerLazySingleton<CartLocalDataSource>(() => CartLocalDataSourceImpl(sharedPreferences: sl()));
   sl.registerLazySingleton<CartRemoteDataSource>(() => CartRemoteDataSourceImpl(api: sl()));
 

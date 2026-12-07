@@ -28,9 +28,6 @@ class CartState extends Equatable {
   });
 
   num get totalCartPrice {
-    if (cartPreview != null && cartPreview!.itemsSubtotal > 0) {
-      return cartPreview!.itemsSubtotal;
-    }
     return items.fold(0, (sum, item) => sum + item.totalPrice);
   }
 

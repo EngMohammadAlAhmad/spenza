@@ -12,6 +12,7 @@ class CartItemModel extends CartItemEntity {
     required super.unitTitle,
     super.variantId,
     super.variantLabel,
+    super.availableQuantity,
   });
 
   factory CartItemModel.fromJson(Map<String, dynamic> json) {
@@ -26,6 +27,9 @@ class CartItemModel extends CartItemEntity {
       unitTitle: json['unit_title'] as String? ?? '',
       variantId: json['variant_id'] as int? ?? json['product_variant_id'] as int?,
       variantLabel: json['variant_label'] as String?,
+      availableQuantity: json['available_quantity'] is num
+          ? (json['available_quantity'] as num).toInt()
+          : int.tryParse(json['available_quantity']?.toString() ?? ''),
     );
   }
 
@@ -41,6 +45,7 @@ class CartItemModel extends CartItemEntity {
       'unit_title': unitTitle,
       'variant_id': variantId,
       'variant_label': variantLabel,
+      if (availableQuantity != null) 'available_quantity': availableQuantity,
     };
   }
 
@@ -56,6 +61,7 @@ class CartItemModel extends CartItemEntity {
       unitTitle: entity.unitTitle,
       variantId: entity.variantId,
       variantLabel: entity.variantLabel,
+      availableQuantity: entity.availableQuantity,
     );
   }
 }

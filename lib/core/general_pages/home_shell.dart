@@ -99,32 +99,32 @@ class _HomeShellState extends State<HomeShell> {
 
   @override
   Widget build(BuildContext context) {
-    final inactiveColor = AppColors.secondaryTextColor(context);
+    final inactiveColor = AppColors.tertiaryColor(context);
     final currentIndex = widget.navigationShell.currentIndex;
     final isHome = currentIndex == 0;
 
     final items = [
-      _NavItem(
+      NavItem(
         icon: AppAssets.homeIcon,
         selectedIcon: AppAssets.homeSelected,
         label: 'home'.tr(),
       ),
-      _NavItem(
+      NavItem(
         icon: AppAssets.sectionsIcon,
         selectedIcon: AppAssets.sectionsSelected,
         label: 'sections'.tr(),
       ),
-      _NavItem(
+      NavItem(
         icon: AppAssets.favoritesIcon,
         selectedIcon: AppAssets.favoritesSelected,
         label: 'favorites'.tr(),
       ),
-      _NavItem(
+      NavItem(
         icon: AppAssets.ordersIcon,
         selectedIcon: AppAssets.ordersSelected,
         label: 'orders'.tr(),
       ),
-      _NavItem(
+      NavItem(
         icon: AppAssets.accountIcon,
         selectedIcon: AppAssets.accountSelected,
         label: 'account'.tr(),
@@ -193,7 +193,7 @@ class _HomeShellState extends State<HomeShell> {
                       child: GestureDetector(
                         onTap: () => _onTabTapped(index),
                         behavior: HitTestBehavior.opaque,
-                        child: _NavTabItem(
+                        child: NavTabItem(
                           item: item,
                           isSelected: isSelected,
                           inactiveColor: inactiveColor,
@@ -211,12 +211,13 @@ class _HomeShellState extends State<HomeShell> {
   }
 }
 
-class _NavTabItem extends StatelessWidget {
-  final _NavItem item;
+class NavTabItem extends StatelessWidget {
+  final NavItem item;
   final bool isSelected;
   final Color inactiveColor;
 
-  const _NavTabItem({
+  const NavTabItem({
+    super.key,
     required this.item,
     required this.isSelected,
     required this.inactiveColor,
@@ -233,12 +234,8 @@ class _NavTabItem extends StatelessWidget {
           curve: Curves.easeOut,
           padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 4.0),
           decoration: BoxDecoration(
-            color: isSelected
-                ? (AppColors.isDarkMode(context)
-                    ? const Color(0xFF42201D)
-                    : AppColors.primaryTint)
-                : Colors.transparent,
-            borderRadius: AppRadius.extra4Large,
+            color: isSelected ? AppColors.primaryTintColor(context) : Colors.transparent,
+            borderRadius: AppRadius.extra5Large,
           ),
           child: SvgPicture.asset(
             isSelected ? item.selectedIcon : item.icon,
@@ -261,9 +258,9 @@ class _NavTabItem extends StatelessWidget {
           duration: const Duration(milliseconds: 200),
           curve: Curves.easeOut,
           style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                color: isSelected ? AppColors.primary : inactiveColor,
-                fontWeight: isSelected ? FontWeight.w700 : FontWeight.normal,
-              ),
+            color: isSelected ? AppColors.primaryColor(context) : inactiveColor,
+            fontWeight: isSelected ? FontWeight.w700 : FontWeight.normal,
+          ),
           child: Text(
             item.label,
             textAlign: TextAlign.center,
@@ -276,12 +273,12 @@ class _NavTabItem extends StatelessWidget {
   }
 }
 
-class _NavItem {
+class NavItem {
   final String icon;
   final String selectedIcon;
   final String label;
 
-  const _NavItem({
+  const NavItem({
     required this.icon,
     required this.selectedIcon,
     required this.label,

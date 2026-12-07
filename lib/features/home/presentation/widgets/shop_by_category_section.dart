@@ -73,47 +73,50 @@ class ShopByCategorySection extends StatelessWidget {
                   separatorBuilder: (context, index) => const SizedBox(width: 16.0),
                   itemBuilder: (context, index) {
                     final category = categories[index];
-                    return SizedBox(
-                      width: 80.0,
-                      child: Column(
-                        children: [
-                          Container(
-                            width: 80.0,
-                            height: 80.0,
-                            decoration: BoxDecoration(
-                              color: AppColors.neutralBackgroundSurfaceColor(context),
-                              borderRadius: AppRadius.overMedium,
-                            ),
-                            child: ClipRRect(
-                              borderRadius: AppRadius.overMedium,
-                              child: Padding(
-                                padding: const .all(8.0),
-                                child: category.image != null && category.image!.isNotEmpty
-                                    ? CachedNetworkImage(
-                                        imageUrl: category.image!,
-                                        fit: BoxFit.contain,
-                                        placeholder: (context, url) => const ShimmerPlaceholder(
-                                          width: 80,
-                                          height: 80,
-                                        ),
-                                        errorWidget: (context, url, error) => const AppIconPlaceholder(size: 40.0),
-                                      )
-                                    : const AppIconPlaceholder(size: 40.0),
+                    return GestureDetector(
+                      onTap: () => context.go('${RoutePaths.categories}/${category.id}'),
+                      child: SizedBox(
+                        width: 80.0,
+                        child: Column(
+                          children: [
+                            Container(
+                              width: 80.0,
+                              height: 80.0,
+                              decoration: BoxDecoration(
+                                color: AppColors.neutralBackgroundSurfaceColor(context),
+                                borderRadius: AppRadius.overMedium,
+                              ),
+                              child: ClipRRect(
+                                borderRadius: AppRadius.overMedium,
+                                child: Padding(
+                                  padding: const .all(8.0),
+                                  child: category.image != null && category.image!.isNotEmpty
+                                      ? CachedNetworkImage(
+                                          imageUrl: category.image!,
+                                          fit: BoxFit.contain,
+                                          placeholder: (context, url) => const ShimmerPlaceholder(
+                                            width: 80,
+                                            height: 80,
+                                          ),
+                                          errorWidget: (context, url, error) => const AppIconPlaceholder(size: 40.0),
+                                        )
+                                      : const AppIconPlaceholder(size: 40.0),
+                                ),
                               ),
                             ),
-                          ),
-                          const SizedBox(height: 8.0),
-                          Text(
-                            category.name,
-                            maxLines: 2,
-                            overflow: .ellipsis,
-                            textAlign: .center,
-                            style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                              fontWeight: FontWeight.bold,
-                              color: AppColors.textBodyColor(context),
+                            const SizedBox(height: 8.0),
+                            Text(
+                              category.name,
+                              maxLines: 2,
+                              overflow: .ellipsis,
+                              textAlign: .center,
+                              style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                                fontWeight: FontWeight.bold,
+                                color: AppColors.textBodyColor(context),
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ).animate(delay: (30 * index).ms)
                         .fadeIn(duration: 500.ms)

@@ -157,7 +157,7 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
                                   ),
                                 ],
                               ),
-                              style: const TextStyle(color: AppColors.textSecondary, fontSize: 13.0),
+                              style: const TextStyle(color: AppColors.textSecondary),
                             ),
                           ),
                           const SizedBox(height: 10.0),

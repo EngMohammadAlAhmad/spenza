@@ -11,7 +11,7 @@ abstract class RoutePaths {
   static const categories = '/categories';
   static const categoryProducts = '/category-products';
   static const brandProducts = '/brand-products';
-  static const productDetails = 'details';
+  static const productDetails = 'product';
   static const search = '/search';
   static const orders = '/orders';
   static const favorites = '/favorites';

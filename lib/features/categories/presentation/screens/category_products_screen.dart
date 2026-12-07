@@ -212,20 +212,50 @@ class _CategoryProductsScreenState extends State<CategoryProductsScreen> {
             scrollDirection: .horizontal,
             child: Row(
               children: [
-                Text(
-                  'categories'.tr(),
-                  style: const TextStyle(color: AppColors.blue, fontWeight: FontWeight.bold),
+                GestureDetector(
+                  onTap: () {
+                    if (context.canPop()) {
+                      context.pop();
+                    } else if (Navigator.of(context).canPop()) {
+                      Navigator.of(context).pop();
+                    } else {
+                      context.go(RoutePaths.categories);
+                    }
+                  },
+                  child: Text(
+                    'categories'.tr(),
+                    style: const TextStyle(color: AppColors.blue, fontWeight: FontWeight.bold),
+                  ),
                 ),
-                const Icon(Icons.arrow_forward_ios, size: 12.0, color: AppColors.neutral),
+                const Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 4.0),
+                  child: Icon(Icons.arrow_forward_ios, size: 12.0, color: AppColors.neutral),
+                ),
                 if (!isRoot && rootName.isNotEmpty) ...[
-                  Text(
-                    rootName,
-                    style: const TextStyle(
-                      color: AppColors.blue,
-                      fontWeight: FontWeight.bold,
+                  GestureDetector(
+                    onTap: () {
+                      if (_currentCategoryId != widget.categoryId) {
+                        setState(() => _currentCategoryId = widget.categoryId);
+                        context.read<CategoryProductsBloc>().add(
+                              GetCategoryProductsEvent(
+                                categoryId: widget.categoryId,
+                                isRefresh: true,
+                              ),
+                            );
+                      }
+                    },
+                    child: Text(
+                      rootName,
+                      style: const TextStyle(
+                        color: AppColors.blue,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                   ),
-                  const Icon(Icons.arrow_forward_ios, size: 12.0, color: AppColors.neutral),
+                  const Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 4.0),
+                    child: Icon(Icons.arrow_forward_ios, size: 12.0, color: AppColors.neutral),
+                  ),
                   Text(
                     currentCategoryName,
                     style: const TextStyle(
