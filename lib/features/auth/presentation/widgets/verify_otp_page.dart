@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -36,6 +38,8 @@ class VerifyOtpPage extends StatefulWidget {
 class _VerifyOtpPageState extends State<VerifyOtpPage> {
   final List<TextEditingController> _controllers = List.generate(6, (_) => TextEditingController());
   final List<FocusNode> _focusNodes = List.generate(6, (_) => FocusNode());
+  int _resendCountdown = 120; // 2 minutes (120 seconds)
+  Timer? _timer;
 
   @override
   void initState() {
@@ -43,10 +47,30 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
     for (var node in _focusNodes) {
       node.addListener(() => setState(() {}));
     }
+    _startTimer();
+  }
+
+  void _startTimer() {
+    _timer?.cancel();
+    setState(() {
+      _resendCountdown = 120;
+    });
+    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (_resendCountdown > 0) {
+        if (mounted) {
+          setState(() {
+            _resendCountdown--;
+          });
+        }
+      } else {
+        timer.cancel();
+      }
+    });
   }
 
   @override
   void dispose() {
+    _timer?.cancel();
     for (var controller in _controllers) {
       controller.dispose();
     }
@@ -68,11 +92,17 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
             final result = state.data as VerifyOtpResultEntity;
             SnackbarService.showSuccess(context, message: result.message);
             if (result.registered) {
-              context.go(RoutePaths.home);
+              if (context.canPop()) {
+                context.pop();
+              } else {
+                context.go(RoutePaths.home);
+              }
             } else {
               final code = _controllers.map((c) => c.text).join();
               widget.onUnregistered(code);
             }
+          } else if (state.isSuccess && state.data is String) {
+            SnackbarService.showSuccess(context, message: state.message ?? (state.data as String));
           } else if (state.isError) {
             SnackbarService.showError(context, message: state.errorMessage);
           }
@@ -146,20 +176,41 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
                               children: List.generate(6, (index) => _buildOTPBox(index)),
                             ),
                           ),
-                          Center(
-                            child: Text.rich(
-                              TextSpan(
-                                children: [
-                                  TextSpan(text: 'resend_code_timer'.tr()),
-                                  const TextSpan(
-                                    text: '00:58',
-                                    style: TextStyle(color: AppColors.blue, fontWeight: FontWeight.bold),
-                                  ),
-                                ],
+                          if (_resendCountdown > 0)
+                            Center(
+                              child: Text.rich(
+                                TextSpan(
+                                  children: [
+                                    TextSpan(text: 'resend_code_timer'.tr()),
+                                    TextSpan(
+                                      text:
+                                          '${(_resendCountdown ~/ 60).toString().padLeft(2, '0')}:${(_resendCountdown % 60).toString().padLeft(2, '0')}',
+                                      style: const TextStyle(color: AppColors.blue, fontWeight: FontWeight.bold),
+                                    ),
+                                  ],
+                                ),
+                                style: const TextStyle(color: AppColors.textSecondary),
                               ),
-                              style: const TextStyle(color: AppColors.textSecondary),
+                            )
+                          else
+                            Center(
+                              child: TextButton(
+                                onPressed: state.isLoading
+                                    ? null
+                                    : () {
+                                        final phone = '0${widget.phoneNumber}';
+                                        context.read<AuthBloc>().add(RequestOtpEvent(phone));
+                                        _startTimer();
+                                      },
+                                child: Text(
+                                  'resend_code'.tr(),
+                                  style: TextStyle(
+                                    color: AppColors.primaryColor(context),
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ),
                             ),
-                          ),
                           const SizedBox(height: 10.0),
                           CustomButton(
                             text: 'verify_btn'.tr(),

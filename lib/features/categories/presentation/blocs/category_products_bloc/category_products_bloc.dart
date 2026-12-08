@@ -32,7 +32,9 @@ class CategoryProductsBloc extends Bloc<CategoryProductsEvent, BaseState<Categor
     Emitter<BaseState<CategoryProductsResultEntity>> emit,
   ) async {
     final bool isNewCategory = state.data?.category.id != event.categoryId;
-    final bool isNewSort = state.sort != event.sort;
+    final currentSort = state.sort ?? 'newest';
+    final targetSort = event.sort ?? 'newest';
+    final bool isNewSort = currentSort != targetSort;
     final bool isNewMinPrice = state.minPrice != event.minPrice;
     final bool isNewMaxPrice = state.maxPrice != event.maxPrice;
     final bool isNewInStock = state.inStock != event.inStock;

@@ -136,6 +136,9 @@ class _AppCustomDialogState extends State<AppCustomDialog>
     with SingleTickerProviderStateMixin {
   late AnimationController _iconController;
   late Animation<double> _iconScale;
+  bool _internalLoading = false;
+
+  bool get _isLoading => widget.isLoading || _internalLoading;
 
   @override
   void initState() {
@@ -169,7 +172,9 @@ class _AppCustomDialogState extends State<AppCustomDialog>
     const double iconRadius = iconDiameter / 2;
     final isTabletLandscape = context.isTabletLandscape;
 
-    return Dialog(
+    return PopScope(
+      canPop: !_isLoading,
+      child: Dialog(
       backgroundColor: Colors.transparent,
       elevation: 0,
       insetPadding: EdgeInsets.symmetric(
@@ -248,8 +253,10 @@ class _AppCustomDialogState extends State<AppCustomDialog>
                       Expanded(
                         child: CustomButton(
                           text: widget.secondaryButtonText!,
-                          onPressed: widget.onSecondaryPressed ??
-                              () => Navigator.of(context, rootNavigator: true).pop(false),
+                          onPressed: _isLoading
+                              ? null
+                              : (widget.onSecondaryPressed ??
+                                  () => Navigator.of(context, rootNavigator: true).pop(false)),
                           height: 48.0,
                           fontSize: 14.0,
                           isOutlined: true,
@@ -268,13 +275,28 @@ class _AppCustomDialogState extends State<AppCustomDialog>
                     Expanded(
                       child: CustomButton(
                         text: widget.primaryButtonText ?? 'confirm'.tr(),
-                        onPressed: widget.isLoading
+                        onPressed: _isLoading
                             ? null
-                            : (widget.onPrimaryPressed ??
-                                () => Navigator.of(context, rootNavigator: true).pop(true)),
+                            : () async {
+                                if (widget.onPrimaryPressed == null) {
+                                  Navigator.of(context, rootNavigator: true).pop(true);
+                                  return;
+                                }
+                                setState(() => _internalLoading = true);
+                                try {
+                                  final dynamic result = (widget.onPrimaryPressed as Function)();
+                                  if (result is Future) {
+                                    await result;
+                                  }
+                                } finally {
+                                  if (mounted) {
+                                    setState(() => _internalLoading = false);
+                                  }
+                                }
+                              },
                         height: 48.0,
                         fontSize: 16.0,
-                        isLoading: widget.isLoading,
+                        isLoading: _isLoading,
                         textColor: widget.primaryTextColor,
                         borderRadius: AppRadius.large,
                       ),
@@ -335,7 +357,8 @@ class _AppCustomDialogState extends State<AppCustomDialog>
         ],
       ),
     ),
-  );
+  ),
+);
   }
 }
 

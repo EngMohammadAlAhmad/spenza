@@ -6,8 +6,13 @@ import 'package:spenza/core/errors/failure.dart';
 import 'package:spenza/core/themes/app_colors.dart';
 import 'package:spenza/core/utils/base_state.dart';
 import 'package:spenza/core/utils/responsive_utils.dart';
+import 'package:spenza/core/themes/app_radius.dart';
+import 'package:spenza/core/utils/app_assets.dart';
+import 'package:spenza/core/widgets/app_back_button.dart';
+import 'package:spenza/core/widgets/app_icon_container.dart';
 import 'package:spenza/core/widgets/no_internet_widget.dart';
 import 'package:spenza/core/widgets/general_error_widget.dart';
+import 'package:spenza/core/widgets/shimmer_placeholder.dart';
 import 'package:spenza/features/language/domain/entities/language_entity.dart';
 import 'package:spenza/features/language/presentation/blocs/language_bloc.dart';
 import 'package:spenza/features/products/domain/entities/product_details_entity.dart';
@@ -74,7 +79,7 @@ class ProductDetailsScreen extends StatelessWidget {
                                   .add(GetProductDetailsEvent(productId: productId)),
                             ),
                           ))
-                    : _buildLoadingGrid(),
+                    : _buildShimmerLoading(context),
             bottomNavigationBar: data != null
                 ? ProductDetailsBottomBar(
                     state: state,
@@ -158,6 +163,7 @@ class ProductDetailsScreen extends StatelessWidget {
                     children: [
                       ProductImageGallery(
                         product: product.toProductEntity(),
+                        mainImage: product.mainImage,
                         images: product.gallery,
                         sideImages: product.sideImages,
                         video: product.video,
@@ -313,6 +319,7 @@ class ProductDetailsScreen extends StatelessWidget {
       physics: const BouncingScrollPhysics(),
       child: ProductImageGallery(
         product: product.toProductEntity(),
+        mainImage: product.mainImage,
         images: product.gallery,
         sideImages: product.sideImages,
         video: product.video,
@@ -477,9 +484,508 @@ class ProductDetailsScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildLoadingGrid() {
-    return const Center(
-      child: CircularProgressIndicator(color: AppColors.primary),
+  Widget _buildGalleryShimmer(BuildContext context, {required bool isTablet}) {
+    final double mainHeight = isTablet ? 400.0 : 340.0;
+    final BorderRadius mainRadius = isTablet ? AppRadius.overMedium : BorderRadius.zero;
+    final double topMargin = isTablet ? 16.0 : (MediaQuery.of(context).padding.top + 16.0);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        // Main Image Gallery Box + Top Action Buttons Overlay
+        Container(
+          height: mainHeight,
+          width: double.infinity,
+          decoration: BoxDecoration(
+            color: AppColors.containerBoxBackgroundColor(context),
+            borderRadius: mainRadius,
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.04),
+                blurRadius: 20.0,
+                offset: const Offset(0.0, 10.0),
+              ),
+            ],
+          ),
+          child: ClipRRect(
+            borderRadius: mainRadius,
+            child: Stack(
+              children: [
+                Positioned.fill(
+                  child: ShimmerPlaceholder(
+                    width: double.infinity,
+                    height: mainHeight,
+                    borderRadius: mainRadius,
+                  ),
+                ),
+                // Top Edge Vignette Gradient Overlay matching real gallery
+                Positioned(
+                  top: 0.0,
+                  left: 0.0,
+                  right: 0.0,
+                  height: 80.0,
+                  child: IgnorePointer(
+                    child: Container(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [
+                            Colors.black.withValues(alpha: 0.30),
+                            Colors.black.withValues(alpha: 0.0),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                // Overlay Header Action Controls (Back, Share, Favorite)
+                Positioned(
+                  top: topMargin,
+                  left: 16.0,
+                  right: 16.0,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      AppBackButton(
+                        backgroundColor: AppColors.neutralBackgroundSurfaceColor(context),
+                        withShadow: true,
+                      ),
+                      Row(
+                        children: [
+                          AppIconContainer(
+                            iconPath: AppAssets.shareIcon,
+                            isCircle: true,
+                            size: 44.0,
+                            iconColor: AppColors.textBodyColor(context),
+                            backgroundColor: AppColors.neutralBackgroundSurfaceColor(context),
+                          ),
+                          const SizedBox(width: 12.0),
+                          AppIconContainer(
+                            iconPath: AppAssets.favoritesIcon,
+                            isCircle: true,
+                            size: 44.0,
+                            iconColor: AppColors.textBodyColor(context),
+                            backgroundColor: AppColors.neutralBackgroundSurfaceColor(context),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+
+        const SizedBox(height: 16.0),
+
+        // Thumbnail Row matching exact thumbnail items decoration in ProductImageGallery
+        SizedBox(
+          height: 60.0,
+          child: ListView.separated(
+            padding: const EdgeInsets.symmetric(horizontal: 16.0),
+            scrollDirection: Axis.horizontal,
+            itemCount: 4,
+            separatorBuilder: (_, _) => const SizedBox(width: 10.0),
+            itemBuilder: (context, index) {
+              final isSelected = index == 0;
+              return Container(
+                width: 60.0,
+                height: 60.0,
+                decoration: BoxDecoration(
+                  color: isSelected
+                      ? AppColors.secondary.withValues(alpha: 0.1)
+                      : Colors.white,
+                  borderRadius: AppRadius.large,
+                  border: Border.all(
+                    color: isSelected ? AppColors.secondary : AppColors.fillColor,
+                    width: isSelected ? 2.5 : 1.5,
+                  ),
+                  boxShadow: isSelected
+                      ? [
+                          BoxShadow(
+                            color: AppColors.secondary.withValues(alpha: 0.25),
+                            blurRadius: 10.0,
+                            offset: const Offset(0.0, 4.0),
+                          ),
+                        ]
+                      : [
+                          BoxShadow(
+                            color: Colors.black.withValues(alpha: 0.03),
+                            blurRadius: 4.0,
+                            offset: const Offset(0.0, 2.0),
+                          ),
+                        ],
+                ),
+                child: ClipRRect(
+                  borderRadius: AppRadius.upMedium,
+                  child: const ShimmerPlaceholder(
+                    width: double.infinity,
+                    height: double.infinity,
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildShimmerLoading(BuildContext context) {
+    if (context.isTabletLandscape) {
+      return SingleChildScrollView(
+        physics: const NeverScrollableScrollPhysics(),
+        padding: const EdgeInsets.fromLTRB(32.0, 32.0, 32.0, 40.0),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Gallery & Specifications Side (Flex 5)
+            Expanded(
+              flex: 5,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _buildGalleryShimmer(context, isTablet: true),
+                  const SizedBox(height: 28.0),
+                  ShimmerPlaceholder(
+                    width: 130,
+                    height: 22,
+                    borderRadius: AppRadius.small,
+                  ),
+                  const SizedBox(height: 12.0),
+                  ShimmerPlaceholder(
+                    width: double.infinity,
+                    height: 14,
+                    borderRadius: AppRadius.tine,
+                  ),
+                  const SizedBox(height: 8.0),
+                  ShimmerPlaceholder(
+                    width: double.infinity,
+                    height: 14,
+                    borderRadius: AppRadius.tine,
+                  ),
+                  const SizedBox(height: 8.0),
+                  ShimmerPlaceholder(
+                    width: 220,
+                    height: 14,
+                    borderRadius: AppRadius.tine,
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 24.0),
+
+            // Header, Price & Options Side (Flex 6)
+            Expanded(
+              flex: 6,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  ShimmerPlaceholder(
+                    width: 90,
+                    height: 24,
+                    borderRadius: AppRadius.large,
+                  ),
+                  const SizedBox(height: 12.0),
+                  ShimmerPlaceholder(
+                    width: double.infinity,
+                    height: 24,
+                    borderRadius: AppRadius.small,
+                  ),
+                  const SizedBox(height: 8.0),
+                  ShimmerPlaceholder(
+                    width: 240,
+                    height: 24,
+                    borderRadius: AppRadius.small,
+                  ),
+                  const SizedBox(height: 16.0),
+                  Row(
+                    children: [
+                      ShimmerPlaceholder(
+                        width: 80,
+                        height: 20,
+                        borderRadius: AppRadius.tine,
+                      ),
+                      const SizedBox(width: 16.0),
+                      ShimmerPlaceholder(
+                        width: 90,
+                        height: 20,
+                        borderRadius: AppRadius.tine,
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 20.0),
+
+                  // Price Card Shimmer Container
+                  Container(
+                    height: 90.0,
+                    width: double.infinity,
+                    decoration: BoxDecoration(
+                      color: AppColors.neutralBackgroundSurfaceColor(context),
+                      borderRadius: AppRadius.overMedium,
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withValues(alpha: 0.03),
+                          blurRadius: 10.0,
+                          offset: const Offset(0.0, 4.0),
+                        ),
+                      ],
+                    ),
+                    child: ClipRRect(
+                      borderRadius: AppRadius.overMedium,
+                      child: const ShimmerPlaceholder(
+                        width: double.infinity,
+                        height: double.infinity,
+                      ),
+                    ),
+                  ),
+
+                  const SizedBox(height: 24.0),
+                  ShimmerPlaceholder(
+                    width: 120,
+                    height: 18,
+                    borderRadius: AppRadius.tine,
+                  ),
+                  const SizedBox(height: 12.0),
+                  SizedBox(
+                    height: 114.0,
+                    child: ListView.separated(
+                      scrollDirection: Axis.horizontal,
+                      itemCount: 3,
+                      separatorBuilder: (_, _) => const SizedBox(width: 12.0),
+                      itemBuilder: (context, index) {
+                        return Container(
+                          width: 140.0,
+                          decoration: BoxDecoration(
+                            color: AppColors.neutralBackgroundSurfaceColor(context),
+                            borderRadius: AppRadius.overMedium,
+                            border: Border.all(
+                              color: AppColors.neutralBorderDefaultColor(context),
+                              width: 1.0,
+                            ),
+                          ),
+                          child: ClipRRect(
+                            borderRadius: AppRadius.overMedium,
+                            child: const ShimmerPlaceholder(
+                              width: double.infinity,
+                              height: double.infinity,
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                  const SizedBox(height: 24.0),
+                  ShimmerPlaceholder(
+                    width: double.infinity,
+                    height: 56,
+                    borderRadius: AppRadius.overMedium,
+                  ),
+                  const SizedBox(height: 24.0),
+                  Container(
+                    height: 120.0,
+                    width: double.infinity,
+                    decoration: BoxDecoration(
+                      color: AppColors.neutralBackgroundSurfaceColor(context),
+                      borderRadius: AppRadius.overMedium,
+                    ),
+                    child: ClipRRect(
+                      borderRadius: AppRadius.overMedium,
+                      child: const ShimmerPlaceholder(
+                        width: double.infinity,
+                        height: double.infinity,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
+    return SingleChildScrollView(
+      physics: const NeverScrollableScrollPhysics(),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Top Image Gallery Shimmer matching ProductImageGallery design
+          _buildGalleryShimmer(context, isTablet: false),
+          const SizedBox(height: 20.0),
+
+          // Content Shimmer
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Category Tag Shimmer
+                ShimmerPlaceholder(
+                  width: 80,
+                  height: 24,
+                  borderRadius: AppRadius.large,
+                ),
+                const SizedBox(height: 12.0),
+
+                // Title Lines Shimmer
+                ShimmerPlaceholder(
+                  width: double.infinity,
+                  height: 22,
+                  borderRadius: AppRadius.small,
+                ),
+                const SizedBox(height: 8.0),
+                ShimmerPlaceholder(
+                  width: 200,
+                  height: 22,
+                  borderRadius: AppRadius.small,
+                ),
+                const SizedBox(height: 16.0),
+
+                // Rating & Availability Row Shimmer
+                Row(
+                  children: [
+                    ShimmerPlaceholder(
+                      width: 70,
+                      height: 20,
+                      borderRadius: AppRadius.tine,
+                    ),
+                    const SizedBox(width: 16.0),
+                    ShimmerPlaceholder(
+                      width: 80,
+                      height: 20,
+                      borderRadius: AppRadius.tine,
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 20.0),
+
+                // Price Card Shimmer
+                Container(
+                  height: 86.0,
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                    color: AppColors.neutralBackgroundSurfaceColor(context),
+                    borderRadius: AppRadius.overMedium,
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.03),
+                        blurRadius: 10.0,
+                        offset: const Offset(0.0, 4.0),
+                      ),
+                    ],
+                  ),
+                  child: ClipRRect(
+                    borderRadius: AppRadius.overMedium,
+                    child: const ShimmerPlaceholder(
+                      width: double.infinity,
+                      height: double.infinity,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 24.0),
+
+                // Selling Units Shimmer
+                ShimmerPlaceholder(
+                  width: 100,
+                  height: 18,
+                  borderRadius: AppRadius.tine,
+                ),
+                const SizedBox(height: 12.0),
+                SizedBox(
+                  height: 114.0,
+                  child: ListView.separated(
+                    scrollDirection: Axis.horizontal,
+                    itemCount: 3,
+                    separatorBuilder: (_, _) => const SizedBox(width: 12.0),
+                    itemBuilder: (context, index) {
+                      return Container(
+                        width: 140.0,
+                        decoration: BoxDecoration(
+                          color: AppColors.neutralBackgroundSurfaceColor(context),
+                          borderRadius: AppRadius.overMedium,
+                          border: Border.all(
+                            color: AppColors.neutralBorderDefaultColor(context),
+                            width: 1.0,
+                          ),
+                        ),
+                        child: ClipRRect(
+                          borderRadius: AppRadius.overMedium,
+                          child: const ShimmerPlaceholder(
+                            width: double.infinity,
+                            height: double.infinity,
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+                const SizedBox(height: 24.0),
+
+                // Quantity Selector Shimmer
+                ShimmerPlaceholder(
+                  width: double.infinity,
+                  height: 54,
+                  borderRadius: AppRadius.overMedium,
+                ),
+                const SizedBox(height: 24.0),
+
+                // Description Title & Lines Shimmer
+                ShimmerPlaceholder(
+                  width: 120,
+                  height: 20,
+                  borderRadius: AppRadius.small,
+                ),
+                const SizedBox(height: 12.0),
+                ShimmerPlaceholder(
+                  width: double.infinity,
+                  height: 14,
+                  borderRadius: AppRadius.tine,
+                ),
+                const SizedBox(height: 8.0),
+                ShimmerPlaceholder(
+                  width: double.infinity,
+                  height: 14,
+                  borderRadius: AppRadius.tine,
+                ),
+                const SizedBox(height: 8.0),
+                ShimmerPlaceholder(
+                  width: 220,
+                  height: 14,
+                  borderRadius: AppRadius.tine,
+                ),
+                const SizedBox(height: 24.0),
+
+                // Specifications Card Shimmer
+                ShimmerPlaceholder(
+                  width: 130,
+                  height: 20,
+                  borderRadius: AppRadius.small,
+                ),
+                const SizedBox(height: 12.0),
+                Container(
+                  height: 110.0,
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                    color: AppColors.neutralBackgroundSurfaceColor(context),
+                    borderRadius: AppRadius.overMedium,
+                  ),
+                  child: ClipRRect(
+                    borderRadius: AppRadius.overMedium,
+                    child: const ShimmerPlaceholder(
+                      width: double.infinity,
+                      height: double.infinity,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 30.0),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

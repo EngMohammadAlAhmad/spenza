@@ -32,7 +32,7 @@ class _PhoneChangeOtpScreenState extends State<PhoneChangeOtpScreen> {
   final List<TextEditingController> _controllers = List.generate(6, (_) => TextEditingController());
   final List<FocusNode> _focusNodes = List.generate(6, (_) => FocusNode());
 
-  int _resendCountdown = 59;
+  int _resendCountdown = 120; // 2 minutes (120 seconds)
   Timer? _timer;
 
   @override
@@ -45,13 +45,17 @@ class _PhoneChangeOtpScreenState extends State<PhoneChangeOtpScreen> {
   }
 
   void _startTimer() {
-    _resendCountdown = 59;
     _timer?.cancel();
+    setState(() {
+      _resendCountdown = 120;
+    });
     _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
       if (_resendCountdown > 0) {
-        setState(() {
-          _resendCountdown--;
-        });
+        if (mounted) {
+          setState(() {
+            _resendCountdown--;
+          });
+        }
       } else {
         timer.cancel();
       }
@@ -154,21 +158,23 @@ class _PhoneChangeOtpScreenState extends State<PhoneChangeOtpScreen> {
                               children: List.generate(6, (index) => _buildOTPBox(index)),
                             ),
                           ),
-                          Center(
-                            child: Text.rich(
-                              TextSpan(
-                                children: [
-                                  TextSpan(text: 'otp_resend_prompt'.tr()),
-                                  TextSpan(
-                                    text: '00:${_resendCountdown.toString().padLeft(2, '0')}',
-                                    style: const TextStyle(color: AppColors.blue, fontWeight: FontWeight.bold),
-                                  ),
-                                ],
+                          if (_resendCountdown > 0)
+                            Center(
+                              child: Text.rich(
+                                TextSpan(
+                                  children: [
+                                    TextSpan(text: 'otp_resend_prompt'.tr()),
+                                    TextSpan(
+                                      text:
+                                          '${(_resendCountdown ~/ 60).toString().padLeft(2, '0')}:${(_resendCountdown % 60).toString().padLeft(2, '0')}',
+                                      style: const TextStyle(color: AppColors.blue, fontWeight: FontWeight.bold),
+                                    ),
+                                  ],
+                                ),
+                                style: const TextStyle(color: AppColors.textSecondary),
                               ),
-                              style: const TextStyle(color: AppColors.textSecondary),
-                            ),
-                          ),
-                          if (_resendCountdown == 0)
+                            )
+                          else
                             Center(
                               child: TextButton(
                                 onPressed: () {
@@ -177,8 +183,8 @@ class _PhoneChangeOtpScreenState extends State<PhoneChangeOtpScreen> {
                                 },
                                 child: Text(
                                   'resend_code'.tr(),
-                                  style: const TextStyle(
-                                    color: AppColors.primary,
+                                  style: TextStyle(
+                                    color: AppColors.primaryColor(context),
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),

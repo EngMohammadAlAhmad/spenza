@@ -85,7 +85,7 @@ class AppAssets {
   static const String orderAgainIcon = '$_icons/order_again_icon.svg';
   //static const String orderArrivedIcon = '$_icons/order_arrived_icon.svg';
   static const String ordersIcon = '$_icons/orders_icon.svg';
-  static const String ordersScreenIcon = '$_icons/orders_screen_icon.svg';
+  //static const String ordersScreenIcon = '$_icons/orders_screen_icon.svg';
   static const String ordersSelected = '$_icons/orders_selected.svg';
   static const String packageCheckIcon = '$_icons/packageCheck_icon.svg';
   static const String packageIcon = '$_icons/package_icon.svg';

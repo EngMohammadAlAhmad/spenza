@@ -187,7 +187,11 @@ class Step1DeliveryAddressView extends StatelessWidget {
 
         return RefreshIndicator(
           onRefresh: () async {
-            context.read<AddressesBloc>().add(const GetAddressesEvent());
+            final bloc = context.read<AddressesBloc>();
+            bloc.add(const GetAddressesEvent(isRefresh: true));
+            await bloc.stream.firstWhere(
+              (state) => state.getAddressesStatus != RequestStatus.loading,
+            );
           },
           child: SingleChildScrollView(
             physics: const AlwaysScrollableScrollPhysics(

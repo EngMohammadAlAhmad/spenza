@@ -15,9 +15,11 @@ import 'package:spenza/core/widgets/app_bottom_container.dart';
 import 'package:spenza/core/widgets/custom_button.dart';
 import 'package:spenza/core/widgets/custom_text_field.dart';
 import 'package:spenza/core/widgets/empty_result_widget.dart';
+import 'package:spenza/core/widgets/login_prompt_widget.dart';
 import 'package:spenza/features/addresses/presentation/bloc/addresses_bloc.dart';
 import 'package:spenza/features/addresses/presentation/bloc/addresses_event.dart';
 import 'package:spenza/features/addresses/presentation/bloc/addresses_state.dart';
+import 'package:spenza/features/auth/presentation/bloc/auth_status_bloc.dart';
 import 'package:spenza/features/cart/data/models/cart_preview_model.dart';
 import 'package:spenza/features/cart/presentation/blocs/cart_bloc/cart_bloc.dart';
 import 'package:spenza/features/cart/presentation/widgets/cart_header.dart';
@@ -51,10 +53,13 @@ class _CartViewState extends State<_CartView> {
   void initState() {
     super.initState();
     _couponController = TextEditingController();
-    context.read<AddressesBloc>().add(const GetAddressesEvent());
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      _fetchCheckoutPreview(context, immediate: true);
-    });
+    final isLoggedIn = context.read<AuthStatusBloc>().state.isLoggedIn;
+    if (isLoggedIn) {
+      context.read<AddressesBloc>().add(const GetAddressesEvent());
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _fetchCheckoutPreview(context, immediate: true);
+      });
+    }
   }
 
   @override
@@ -111,56 +116,96 @@ class _CartViewState extends State<_CartView> {
 
   @override
   Widget build(BuildContext context) {
-    return MultiBlocListener(
-      listeners: [
-        BlocListener<AddressesBloc, AddressesState>(
-          listenWhen: (prev, curr) =>
-              prev.getAddressesStatus != curr.getAddressesStatus &&
-              curr.getAddressesStatus == RequestStatus.success,
-          listener: (context, addressesState) {
-            _fetchCheckoutPreview(context, immediate: true);
-          },
-        ),
-        BlocListener<CartBloc, CartState>(
-          listenWhen: (prev, curr) {
-            // Prevent feedback loop: Ignore state emissions caused by checkout preview status changes or loading
-            if (prev.previewStatus != curr.previewStatus ||
-                curr.previewStatus == RequestStatus.loading) {
-              return false;
-            }
-            return prev.items != curr.items;
-          },
-          listener: (context, cartState) {
-            _fetchCheckoutPreview(context, immediate: false);
-          },
-        ),
-      ],
-      child: BlocBuilder<CartBloc, CartState>(
-        builder: (context, state) {
-          final isEmpty = state.items.isEmpty;
+    return BlocListener<AuthStatusBloc, AuthStatusState>(
+      listener: (context, authState) {
+        if (authState.isLoggedIn) {
+          context.read<CartBloc>().add(const GetCartEvent());
+          context.read<AddressesBloc>().add(const GetAddressesEvent());
+          _fetchCheckoutPreview(context, immediate: true);
+        }
+      },
+      child: BlocBuilder<AuthStatusBloc, AuthStatusState>(
+        builder: (context, authState) {
+          if (!authState.isLoggedIn) {
+            return Scaffold(
+              backgroundColor: AppColors.neutralBackgroundCanvasColor(context),
+              body: Column(
+                children: [
+                  const CartHeader(),
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 24.0),
+                      child: LoginPromptWidget(
+                        title: 'manage_cart_easily'.tr(),
+                        subtitle: 'login_cart_desc'.tr(),
+                        iconPath: AppAssets.cartIcon,
+                        showBrowseStoreButton: true,
+                        keyPrefix: 'cart',
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          }
 
-          return Scaffold(
-            backgroundColor: AppColors.neutralBackgroundCanvasColor(context),
-            body: Column(
-              children: [
-                const CartHeader(),
-                Expanded(
-                  child: isEmpty ? EmptyResultWidget(
-                    title: 'empty_cart_title'.tr(),
-                    subtitle: 'empty_cart_subtitle'.tr(),
-                    showShoppingButton: false,
-                  ) : _buildNonEmptyCart(context, state),
-                ),
-              ],
+          return MultiBlocListener(
+            listeners: [
+              BlocListener<AddressesBloc, AddressesState>(
+                listenWhen: (prev, curr) =>
+                    prev.getAddressesStatus != curr.getAddressesStatus &&
+                    curr.getAddressesStatus == RequestStatus.success,
+                listener: (context, addressesState) {
+                  _fetchCheckoutPreview(context, immediate: true);
+                },
+              ),
+              BlocListener<CartBloc, CartState>(
+                listenWhen: (prev, curr) {
+                  // Prevent feedback loop: Ignore state emissions caused by checkout preview status changes or loading
+                  if (prev.previewStatus != curr.previewStatus ||
+                      curr.previewStatus == RequestStatus.loading) {
+                    return false;
+                  }
+                  return prev.items != curr.items;
+                },
+                listener: (context, cartState) {
+                  _fetchCheckoutPreview(context, immediate: false);
+                },
+              ),
+            ],
+            child: BlocBuilder<CartBloc, CartState>(
+              builder: (context, state) {
+                final isEmpty = state.items.isEmpty;
+
+                return Scaffold(
+                  backgroundColor: AppColors.neutralBackgroundCanvasColor(context),
+                  body: Column(
+                    children: [
+                      const CartHeader(),
+                      Expanded(
+                        child: isEmpty
+                            ? EmptyResultWidget(
+                                title: 'empty_cart_title'.tr(),
+                                subtitle: 'empty_cart_subtitle'.tr(),
+                                showShoppingButton: false,
+                              )
+                            : _buildNonEmptyCart(context, state),
+                      ),
+                    ],
+                  ),
+                  bottomNavigationBar: isEmpty
+                      ? _buildEmptyCartFooter(context)
+                      : _buildCheckoutFooter(context, state),
+                );
+              },
             ),
-            bottomNavigationBar: isEmpty
-                ? _buildEmptyCartFooter(context)
-                : _buildCheckoutFooter(context, state),
           );
         },
       ),
     );
   }
+
+
 
   // ================= Non-Empty Cart View =================
   Widget _buildNonEmptyCart(BuildContext context, CartState state) {

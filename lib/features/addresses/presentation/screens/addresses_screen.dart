@@ -141,7 +141,11 @@ class _AddressesViewState extends State<_AddressesView> {
                   if (state.addresses.isEmpty) {
                     return RefreshIndicator(
                       onRefresh: () async {
-                        context.read<AddressesBloc>().add(const GetAddressesEvent());
+                        final bloc = context.read<AddressesBloc>();
+                        bloc.add(const GetAddressesEvent(isRefresh: true));
+                        await bloc.stream.firstWhere(
+                          (state) => state.getAddressesStatus != RequestStatus.loading,
+                        );
                       },
                       child: SingleChildScrollView(
                         physics: const AlwaysScrollableScrollPhysics(),
@@ -156,7 +160,11 @@ class _AddressesViewState extends State<_AddressesView> {
                   if (isTabletLandscape) {
                     return RefreshIndicator(
                       onRefresh: () async {
-                        context.read<AddressesBloc>().add(const GetAddressesEvent());
+                        final bloc = context.read<AddressesBloc>();
+                        bloc.add(const GetAddressesEvent(isRefresh: true));
+                        await bloc.stream.firstWhere(
+                          (state) => state.getAddressesStatus != RequestStatus.loading,
+                        );
                       },
                       child: GridView.builder(
                         physics: const AlwaysScrollableScrollPhysics(
@@ -189,7 +197,11 @@ class _AddressesViewState extends State<_AddressesView> {
 
                   return RefreshIndicator(
                     onRefresh: () async {
-                      context.read<AddressesBloc>().add(const GetAddressesEvent());
+                      final bloc = context.read<AddressesBloc>();
+                      bloc.add(const GetAddressesEvent(isRefresh: true));
+                      await bloc.stream.firstWhere(
+                        (state) => state.getAddressesStatus != RequestStatus.loading,
+                      );
                     },
                     child: ListView.builder(
                       physics: const AlwaysScrollableScrollPhysics(

@@ -9,6 +9,7 @@ import 'package:spenza/core/utils/app_assets.dart';
 import 'package:spenza/core/utils/responsive_utils.dart';
 import 'package:spenza/core/widgets/app_header.dart';
 import 'package:spenza/core/widgets/selection_bottom_sheet.dart';
+import 'package:spenza/core/widgets/snackbar_service.dart';
 import 'package:spenza/features/account/presentation/widgets/settings_tile.dart';
 import 'package:spenza/features/language/presentation/blocs/language_bloc.dart';
 import 'package:spenza/features/theme/domain/entities/theme_entity.dart';
@@ -304,7 +305,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   title: 'about_spenza'.tr(),
                   value: 'version'.tr(),
                   showChevron: true,
-                  onTap: () {},
+                  onTap: () {
+                    SnackbarService.showWarning(context, message: 'in_progress'.tr());
+                  },
                 ),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16.0),
@@ -320,7 +323,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   iconPath: AppAssets.rateIcon,
                   title: 'rate_app'.tr(),
                   showChevron: true,
-                  onTap: () {},
+                  onTap: () {
+                    SnackbarService.showWarning(context, message: 'in_progress'.tr());
+                  },
                 ),
               ],
             ),
@@ -346,12 +351,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
             const SizedBox(width: 16.0),
 
             // Physical RIGHT side: Section 1 (Notifications)
-            Expanded(
+            /*Expanded(
               child: Directionality(
                 textDirection: Directionality.of(context),
                 child: notificationsSection,
               ),
-            ),
+            ),*/
           ],
         ),
       );
@@ -359,7 +364,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       contentBody = Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          notificationsSection,
+          //notificationsSection,
           appSection,
         ],
       );
@@ -394,4 +399,5 @@ class _SettingsScreenState extends State<SettingsScreen> {
       ),
     );
   }
+
 }

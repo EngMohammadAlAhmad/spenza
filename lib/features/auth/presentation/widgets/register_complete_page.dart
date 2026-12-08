@@ -50,7 +50,11 @@ class _RegisterCompletePageState extends State<RegisterCompletePage> {
         listener: (context, state) {
           if (state.isSuccess && state.data is AuthResultEntity) {
             SnackbarService.showSuccess(context, message: (state.data as AuthResultEntity).message);
-            context.go(RoutePaths.home);
+            if (context.canPop()) {
+              context.pop();
+            } else {
+              context.go(RoutePaths.home);
+            }
           } else if (state.isError) {
             SnackbarService.showError(context, message: state.errorMessage);
           }
@@ -198,7 +202,13 @@ class _RegisterCompletePageState extends State<RegisterCompletePage> {
 
                 Center(
                   child: TextButton(
-                    onPressed: () => context.go(RoutePaths.home),
+                    onPressed: () {
+                      if (context.canPop()) {
+                        context.pop();
+                      } else {
+                        context.go(RoutePaths.home);
+                      }
+                    },
                     child: Text(
                       'browse_as_guest'.tr(),
                       style: Theme.of(context).textTheme.bodySmall!.copyWith(

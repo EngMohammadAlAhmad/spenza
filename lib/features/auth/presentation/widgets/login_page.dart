@@ -120,7 +120,13 @@ class _LoginPageState extends State<LoginPage> {
                           const SizedBox(height: 16.0),
                           Center(
                             child: TextButton(
-                              onPressed: () => context.go(RoutePaths.home),
+                              onPressed: () {
+                                if (context.canPop()) {
+                                  context.pop();
+                                } else {
+                                  context.go(RoutePaths.home);
+                                }
+                              },
                               child: Text(
                                 'browse_as_guest'.tr(),
                                 style: Theme.of(context).textTheme.bodySmall!.copyWith(

@@ -317,6 +317,11 @@ abstract class  LocaleKeys {
   static const order_now = 'order_now';
   static const quantity = 'quantity';
   static const max_qty_per_order = 'max_qty_per_order';
+  static const max_qty_reached_in_cart = 'max_qty_reached_in_cart';
+  static const max_qty_reached_in_cart_with_qty = 'max_qty_reached_in_cart_with_qty';
+  static const max_qty_exceeded_in_cart = 'max_qty_exceeded_in_cart';
+  static const max_qty_exceeded_single = 'max_qty_exceeded_single';
+  static const some_items_exceeded_max_qty = 'some_items_exceeded_max_qty';
   static const description = 'description';
   static const specifications = 'specifications';
   static const you_may_also_like = 'you_may_also_like';
@@ -363,6 +368,8 @@ abstract class  LocaleKeys {
   static const no_notifications_yet = 'no_notifications_yet';
   static const track_orders_easily = 'track_orders_easily';
   static const login_orders_desc = 'login_orders_desc';
+  static const manage_cart_easily = 'manage_cart_easily';
+  static const login_cart_desc = 'login_cart_desc';
   static const login = 'login';
   static const browse_store_first = 'browse_store_first';
   static const orders_load_error = 'orders_load_error';

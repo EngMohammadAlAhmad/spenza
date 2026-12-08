@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:spenza/core/databases/cache/cache_helper.dart';
+import 'package:spenza/core/services/cart_quantity_validator.dart';
 import 'package:spenza/core/themes/app_colors.dart';
 import 'package:spenza/core/utils/app_assets.dart';
 import 'package:spenza/core/utils/responsive_utils.dart';
@@ -121,12 +122,33 @@ class ProductDetailsBottomBar extends StatelessWidget {
         );
 
         if (isFromCart && oldUnitId != null && oldUnitId! > 0) {
+          if (maxQty > 0 && state.quantity > maxQty) {
+            SnackbarService.showWarning(
+              context,
+              message: 'max_qty_reached_in_cart_with_qty'.tr(args: ['$maxQty', unitTitle]),
+            );
+            return;
+          }
           context.read<CartBloc>().add(UpdateCartItemEvent(
             oldProductId: product.id,
             oldUnitId: oldUnitId!,
             newItem: cartItem,
           ));
         } else {
+          final validation = CartQuantityValidator.validate(
+            cartItems: context.read<CartBloc>().state.items,
+            productId: product.id,
+            unitId: selectedUnit?.id ?? 0,
+            variantId: variantId,
+            quantityToAdd: state.quantity,
+            maxAllowedQuantity: maxQty,
+            unitTitle: unitTitle,
+          );
+
+          if (validation.showWarningIfNeeded(context)) {
+            return;
+          }
+
           context.read<CartBloc>().add(AddToCartEvent(cartItem));
           AddToCartSnackBar.show(context, item: cartItem);
         }

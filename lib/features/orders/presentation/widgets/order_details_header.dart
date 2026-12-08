@@ -12,10 +12,12 @@ import 'package:spenza/features/orders/presentation/widgets/animated_three_dots.
 
 class OrderDetailsHeader extends StatelessWidget {
   final OrderDetailsEntity order;
+  final VoidCallback? onBack;
 
   const OrderDetailsHeader({
     super.key,
     required this.order,
+    this.onBack,
   });
 
   @override
@@ -23,7 +25,13 @@ class OrderDetailsHeader extends StatelessWidget {
     return AppHeader(
       style: AppHeaderStyle.gradient,
       titleWidget: InkWell(
-        onTap: () => context.pop(),
+        onTap: () {
+          if (onBack != null) {
+            onBack!();
+          } else {
+            context.pop();
+          }
+        },
         borderRadius: AppRadius.small,
         child: Row(
           mainAxisSize: MainAxisSize.min,

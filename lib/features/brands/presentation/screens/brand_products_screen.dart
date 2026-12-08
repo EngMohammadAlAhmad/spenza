@@ -158,9 +158,9 @@ class _BrandProductsScreenState extends State<BrandProductsScreen> {
                       physics: const BouncingScrollPhysics(),
                       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                         crossAxisCount: crossAxisCount,
-                        childAspectRatio: 174 / 270,
-                        crossAxisSpacing: 12,
-                        mainAxisSpacing: 12,
+                        childAspectRatio: 174.0 / 270.0,
+                        crossAxisSpacing: 12.0,
+                        mainAxisSpacing: 12.0,
                       ),
                       itemCount: state.hasReachedMax == true ? products.length : products.length + crossAxisCount,
                       itemBuilder: (context, index) {
@@ -261,9 +261,21 @@ class _BrandProductsScreenState extends State<BrandProductsScreen> {
           const SizedBox(height: 13.0),
           Row(
             children: [
-              Text(
-                'brands'.tr(),
-                style: const TextStyle(color: AppColors.blue, fontWeight: FontWeight.bold),
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () {
+                  if (context.canPop()) {
+                    context.pop();
+                  } else if (Navigator.of(context).canPop()) {
+                    Navigator.of(context).pop();
+                  } else {
+                    context.go(RoutePaths.home);
+                  }
+                },
+                child: Text(
+                  'brands'.tr(),
+                  style: const TextStyle(color: AppColors.blue, fontWeight: FontWeight.bold),
+                ),
               ),
               const Icon(Icons.arrow_forward_ios, size: 12.0, color: AppColors.neutral),
               Text(

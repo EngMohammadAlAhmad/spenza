@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:spenza/core/enums/request_state.dart';
+import 'package:spenza/core/routes/route_paths.dart';
 import 'package:spenza/core/themes/app_colors.dart';
 import 'package:spenza/core/utils/app_assets.dart';
 import 'package:spenza/core/utils/app_size.dart';
@@ -26,72 +28,98 @@ import 'package:spenza/injection_locator.dart';
 
 class OrderDetailsScreen extends StatelessWidget {
   final String orderNumber;
+  final bool isFromSuccess;
 
   const OrderDetailsScreen({
     super.key,
     required this.orderNumber,
+    this.isFromSuccess = false,
   });
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider<OrdersBloc>.value(
-      value: sl<OrdersBloc>()..add(GetOrderDetailsEvent(orderNumber)),
-      child: Scaffold(
-        backgroundColor: AppColors.neutralBackgroundCanvasColor(context),
-        body: BlocBuilder<OrdersBloc, OrdersState>(
-          builder: (context, state) {
-            if (state.getOrderDetailsStatus == RequestStatus.loading) {
-              return Scaffold(
-                backgroundColor: AppColors.neutralBackgroundCanvasColor(context),
-                body: Center(
-                  child: CircularProgressIndicator(color: AppColors.primary500),
-                ),
-              );
-            }
+    void handleBack() {
+      if (isFromSuccess) {
+        context.go(RoutePaths.home);
+      } else {
+        if (context.canPop()) {
+          context.pop();
+        } else {
+          context.go(RoutePaths.home);
+        }
+      }
+    }
 
-            if (state.getOrderDetailsStatus == RequestStatus.error ||
-                state.orderDetails == null) {
-              return Scaffold(
-                backgroundColor: AppColors.neutralBackgroundCanvasColor(context),
-                appBar: AppBar(
-                  backgroundColor: Colors.transparent,
-                  elevation: 0,
-                  leading: const Center(child: AppBackButton()),
-                ),
-                body: Center(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Icon(
-                        Icons.error_outline_rounded,
-                        size: 60.0,
-                        color: AppColors.primary500,
-                      ),
-                      const SizedBox(height: 12.0),
-                      Text(
-                        'failed_to_load_order_details'.tr(),
-                        style: Theme.of(context).textTheme.bodyLarge!.copyWith(
-                          fontWeight: .bold,
-                          color: AppColors.textBodyColor(context),
-                        ),
-                      ),
-                      const SizedBox(height: 16.0),
-                      CustomButton(
-                        text: 'retry'.tr(),
-                        width: 160.0,
-                        onPressed: () {
-                          context.read<OrdersBloc>().add(GetOrderDetailsEvent(orderNumber));
-                        },
-                      ),
-                    ],
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        if (didPop) return;
+        handleBack();
+      },
+      child: BlocProvider<OrdersBloc>.value(
+        value: sl<OrdersBloc>()..add(GetOrderDetailsEvent(orderNumber)),
+        child: Scaffold(
+          backgroundColor: AppColors.neutralBackgroundCanvasColor(context),
+          body: BlocBuilder<OrdersBloc, OrdersState>(
+            builder: (context, state) {
+              if (state.getOrderDetailsStatus == RequestStatus.loading) {
+                return Scaffold(
+                  backgroundColor: AppColors.neutralBackgroundCanvasColor(context),
+                  body: const Center(
+                    child: CircularProgressIndicator(color: AppColors.primary500),
                   ),
-                ),
-              );
-            }
+                );
+              }
 
-            final order = state.orderDetails!;
-            return _OrderDetailsContent(order: order);
-          },
+              if (state.getOrderDetailsStatus == RequestStatus.error ||
+                  state.orderDetails == null) {
+                return Scaffold(
+                  backgroundColor: AppColors.neutralBackgroundCanvasColor(context),
+                  appBar: AppBar(
+                    backgroundColor: Colors.transparent,
+                    elevation: 0,
+                    leading: Center(
+                      child: AppBackButton(onTap: handleBack),
+                    ),
+                  ),
+                  body: Center(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Icon(
+                          Icons.error_outline_rounded,
+                          size: 60.0,
+                          color: AppColors.primary500,
+                        ),
+                        const SizedBox(height: 12.0),
+                        Text(
+                          'failed_to_load_order_details'.tr(),
+                          style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                            fontWeight: .bold,
+                            color: AppColors.textBodyColor(context),
+                          ),
+                        ),
+                        const SizedBox(height: 16.0),
+                        CustomButton(
+                          text: 'retry'.tr(),
+                          width: 160.0,
+                          onPressed: () {
+                            context.read<OrdersBloc>().add(GetOrderDetailsEvent(orderNumber));
+                          },
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              }
+
+              final order = state.orderDetails!;
+              return _OrderDetailsContent(
+                order: order,
+                onBack: handleBack,
+              );
+            },
+          ),
         ),
       ),
     );
@@ -100,8 +128,12 @@ class OrderDetailsScreen extends StatelessWidget {
 
 class _OrderDetailsContent extends StatelessWidget {
   final OrderDetailsEntity order;
+  final VoidCallback onBack;
 
-  const _OrderDetailsContent({required this.order});
+  const _OrderDetailsContent({
+    required this.order,
+    required this.onBack,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -211,7 +243,10 @@ class _OrderDetailsContent extends StatelessWidget {
       body: Column(
         children: [
           // Red Curved Header (Fixed)
-          OrderDetailsHeader(order: order)
+          OrderDetailsHeader(
+            order: order,
+            onBack: onBack,
+          )
               .animate()
               .fadeIn(duration: 400.ms)
               .slideY(begin: -0.05, end: 0, curve: Curves.easeOutCubic),

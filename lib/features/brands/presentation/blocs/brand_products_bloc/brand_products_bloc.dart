@@ -32,7 +32,9 @@ class BrandProductsBloc extends Bloc<BrandProductsEvent, BaseState<BrandProducts
     Emitter<BaseState<BrandProductsResultEntity>> emit,
   ) async {
     final bool isNewBrand = state.data?.brand.id != event.brandId;
-    final bool isNewSort = state.sort != event.sort;
+    final currentSort = state.sort ?? 'newest';
+    final targetSort = event.sort ?? 'newest';
+    final bool isNewSort = currentSort != targetSort;
     final bool isNewMinPrice = state.minPrice != event.minPrice;
     final bool isNewMaxPrice = state.maxPrice != event.maxPrice;
     final bool isNewInStock = state.inStock != event.inStock;

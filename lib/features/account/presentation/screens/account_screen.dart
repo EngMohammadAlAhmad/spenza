@@ -79,14 +79,19 @@ class _AccountScreenState extends State<AccountScreen> {
       secondaryButtonColor: AppColors.tileIconBackgroundColor(context),
       onPrimaryPressed: () async {
         final navigator = Navigator.of(context, rootNavigator: true);
-        navigator.pop();
 
-        await di.sl<LogoutUseCase>().call();
-        await di.sl<CacheHelper>().deleteAuthToken();
+        try {
+          await di.sl<LogoutUseCase>().call();
+        } catch (_) {
+          // ignore network failure on logout
+        } finally {
+          await di.sl<CacheHelper>().deleteAuthToken();
 
-        if (context.mounted) {
-          context.read<AuthStatusBloc>().add(UpdateAuthStatus(false));
-          context.go(RoutePaths.home);
+          if (context.mounted) {
+            navigator.pop();
+            context.read<AuthStatusBloc>().add(UpdateAuthStatus(false));
+            context.go(RoutePaths.home);
+          }
         }
       },
     );
@@ -464,5 +469,5 @@ class _AccountScreenState extends State<AccountScreen> {
       ),
     ),
   );
-}
+  }
 }

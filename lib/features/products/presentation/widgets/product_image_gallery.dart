@@ -32,6 +32,7 @@ class GalleryItem {
 
 class ProductImageGallery extends StatefulWidget {
   final ProductEntity product;
+  final String? mainImage;
   final List<String> images;
   final List<String> sideImages;
   final String? video;
@@ -43,6 +44,7 @@ class ProductImageGallery extends StatefulWidget {
   const ProductImageGallery({
     super.key,
     required this.product,
+    this.mainImage,
     required this.images,
     this.sideImages = const [],
     this.video,
@@ -66,6 +68,16 @@ class _ProductImageGalleryState extends State<ProductImageGallery> {
     _prepareMedia();
   }
 
+  @override
+  void didUpdateWidget(ProductImageGallery oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.images != widget.images ||
+        oldWidget.mainImage != widget.mainImage ||
+        oldWidget.product != widget.product) {
+      _prepareMedia();
+    }
+  }
+
   void _shareProduct() {
     sl<ShareService>().shareProduct(
       productId: widget.product.id,
@@ -76,21 +88,44 @@ class _ProductImageGalleryState extends State<ProductImageGallery> {
   void _prepareMedia() {
     final media = <GalleryItem>[];
 
-    // Add actual media
-    for (var img in widget.images) {
-      media.add(GalleryItem(url: img, type: GalleryItemType.image));
+    // Build image items list strictly from the "gallery" parameter (widget.images)
+    final imageList = List<String>.from(widget.images);
+
+    // Determine main image URL (from widget.mainImage or widget.product.photo)
+    final mainImageUrl = (widget.mainImage != null && widget.mainImage!.isNotEmpty)
+        ? widget.mainImage
+        : (widget.product.photo != null && widget.product.photo!.isNotEmpty
+            ? widget.product.photo
+            : null);
+
+    if (mainImageUrl != null && mainImageUrl.isNotEmpty) {
+      final existingIndex = imageList.indexOf(mainImageUrl);
+      if (existingIndex > 0) {
+        // Move mainImage to index 0 so it is viewed first in the gallery viewer
+        imageList.removeAt(existingIndex);
+        imageList.insert(0, mainImageUrl);
+      } else if (existingIndex == -1) {
+        // Insert mainImage at index 0 if not present in gallery
+        imageList.insert(0, mainImageUrl);
+      }
     }
-    for (var img in widget.sideImages) {
-      media.add(GalleryItem(url: img, type: GalleryItemType.image));
+
+    // Add gallery images to media list
+    for (var img in imageList) {
+      if (img.isNotEmpty) {
+        media.add(GalleryItem(url: img, type: GalleryItemType.image));
+      }
     }
-    if (widget.video != null) {
+
+    // Add video and 3D model if present
+    if (widget.video != null && widget.video!.isNotEmpty) {
       media.add(GalleryItem(url: widget.video, type: GalleryItemType.video));
     }
-    if (widget.model3d != null) {
+    if (widget.model3d != null && widget.model3d!.isNotEmpty) {
       media.add(GalleryItem(url: widget.model3d, type: GalleryItemType.model3d));
     }
 
-    // If empty, add placeholders (2 images, 1 video, 1 3d object)
+    // Fallback placeholders if completely empty
     if (media.isEmpty) {
       media.add(const GalleryItem(type: GalleryItemType.image));
       media.add(const GalleryItem(type: GalleryItemType.image));
@@ -99,6 +134,7 @@ class _ProductImageGalleryState extends State<ProductImageGallery> {
     }
 
     _allMedia = media;
+    _currentIndex = 0;
   }
 
   double _calculateRowHeight(EdgeInsets padding) {

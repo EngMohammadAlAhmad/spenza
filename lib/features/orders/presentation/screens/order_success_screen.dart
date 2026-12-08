@@ -176,9 +176,7 @@ class OrderSuccessScreen extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  order.deliveryAddress.isNotEmpty
-                      ? order.deliveryAddress
-                      : '',
+                  order.deliveryAddress.isNotEmpty ? order.deliveryAddress : '',
                   style: Theme.of(context).textTheme.bodyLarge!.copyWith(
                     fontWeight: .bold,
                   ),
@@ -440,7 +438,13 @@ class OrderSuccessScreen extends StatelessWidget {
                       text: 'track_your_order'.tr(),
                       height: 48.0,
                       onPressed: () {
-                        context.push(RoutePaths.orderDetails, extra: order.orderNumber);
+                        context.push(
+                          RoutePaths.orderDetails,
+                          extra: {
+                            'orderNumber': order.orderNumber,
+                            'isFromSuccess': true,
+                          },
+                        );
                       },
                     ),
                   ),

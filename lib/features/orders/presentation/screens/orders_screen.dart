@@ -13,6 +13,7 @@ import 'package:spenza/core/utils/app_size.dart';
 import 'package:spenza/core/utils/responsive_utils.dart';
 import 'package:spenza/core/utils/tab_index_notifier.dart';
 import 'package:spenza/core/widgets/custom_button.dart';
+import 'package:spenza/core/widgets/login_prompt_widget.dart';
 import 'package:spenza/core/widgets/shimmer_placeholder.dart';
 import 'package:spenza/features/auth/presentation/bloc/auth_status_bloc.dart';
 import 'package:spenza/features/orders/presentation/bloc/orders_bloc.dart';
@@ -87,7 +88,13 @@ class _OrdersScreenState extends State<OrdersScreen> {
                   Expanded(
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 24.0),
-                      child: _buildLoginPrompt(context, keyPrefix),
+                      child: LoginPromptWidget(
+                        title: 'track_orders_easily'.tr(),
+                        subtitle: 'login_orders_desc'.tr(),
+                        iconPath: AppAssets.packageIcon,
+                        showBrowseStoreButton: true,
+                        keyPrefix: keyPrefix,
+                      ),
                     ),
                   ),
                 ],
@@ -107,61 +114,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
     );
   }
 
-  Widget _buildLoginPrompt(BuildContext context, String keyPrefix) {
-    return Column(
-      spacing: 15.0,
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        SvgPicture.asset(
-          AppAssets.ordersScreenIcon,
-          height: 96.0,
-          width: 96.0,
-        )
-            .animate(key: ValueKey('${keyPrefix}_login_icon'))
-            .scale(duration: 600.ms, curve: Curves.easeOutBack),
-        Text(
-          'track_orders_easily'.tr(),
-          style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                fontWeight: FontWeight.bold,
-                color: AppColors.neutral900,
-              ),
-          textAlign: TextAlign.center,
-        )
-            .animate(key: ValueKey('${keyPrefix}_login_title'))
-            .fadeIn(delay: 200.ms)
-            .slideY(begin: 0.2, end: 0),
-        Text(
-          'login_orders_desc'.tr(),
-          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                color: AppColors.textSecondary,
-              ),
-          textAlign: TextAlign.center,
-        )
-            .animate(key: ValueKey('${keyPrefix}_login_desc'))
-            .fadeIn(delay: 400.ms)
-            .slideY(begin: 0.2, end: 0.0),
-        CustomButton(
-          text: 'login'.tr(),
-          onPressed: () => context.push(RoutePaths.login),
-          icon: SvgPicture.asset(AppAssets.loginIcon),
-          width: 200.0,
-        )
-            .animate(key: ValueKey('${keyPrefix}_login_btn'))
-            .fadeIn(delay: 600.ms)
-            .scale(begin: const Offset(0.95, 0.95)),
-        TextButton(
-          onPressed: () => context.go(RoutePaths.home),
-          child: Text(
-            'browse_store_first'.tr(),
-            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                  color: AppColors.textSecondary,
-                  fontWeight: FontWeight.bold,
-                ),
-          ),
-        ).animate(key: ValueKey('${keyPrefix}_login_browse')).fadeIn(delay: 800.ms),
-      ],
-    );
-  }
+
 }
 
 class _OrdersContent extends StatefulWidget {

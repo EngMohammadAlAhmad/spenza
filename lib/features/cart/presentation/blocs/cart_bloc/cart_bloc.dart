@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:spenza/core/databases/cache/cache_helper.dart';
 import 'package:spenza/core/enums/request_state.dart';
 import 'package:spenza/core/errors/failure.dart';
+import 'package:spenza/core/services/cart_quantity_validator.dart';
 import 'package:spenza/features/cart/data/models/cart_preview_model.dart';
 import 'package:spenza/features/cart/domain/entities/cart_item_entity.dart';
 import 'package:spenza/features/cart/domain/entities/cart_preview_entity.dart';
@@ -75,6 +76,25 @@ class CartBloc extends Bloc<CartEvent, CartState> {
     if (!isLoggedIn) {
       return;
     }
+
+    final validation = CartQuantityValidator.validate(
+      cartItems: state.items,
+      productId: event.item.productId,
+      unitId: event.item.unitId,
+      variantId: event.item.variantId,
+      quantityToAdd: event.item.quantity,
+      maxAllowedQuantity: event.item.availableQuantity,
+      unitTitle: event.item.unitTitle,
+    );
+
+    if (validation.isNotAllowed) {
+      emit(state.copyWith(
+        status: RequestStatus.error,
+        errorMessage: validation.getLocalizedMessage(),
+      ));
+      return;
+    }
+
     emit(state.copyWith(status: RequestStatus.loading));
     final result = await addToCartUseCase(event.item);
     result.fold(

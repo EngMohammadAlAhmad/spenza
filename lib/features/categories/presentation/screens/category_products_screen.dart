@@ -70,13 +70,15 @@ class _CategoryProductsScreenState extends State<CategoryProductsScreen> {
   void _onScroll() {
     if (_isBottom) {
       final state = context.read<CategoryProductsBloc>().state;
-      context.read<CategoryProductsBloc>().add(GetCategoryProductsEvent(
-        categoryId: _currentCategoryId,
-        sort: _selectedSortKey,
-        minPrice: state.minPrice,
-        maxPrice: state.maxPrice,
-        inStock: state.inStock,
-      ));
+      if (state.hasReachedMax == false && !state.isLoading) {
+        context.read<CategoryProductsBloc>().add(GetCategoryProductsEvent(
+          categoryId: _currentCategoryId,
+          sort: _selectedSortKey,
+          minPrice: state.minPrice,
+          maxPrice: state.maxPrice,
+          inStock: state.inStock,
+        ));
+      }
     }
   }
 

@@ -202,8 +202,25 @@ class AppRouter {
         path: RoutePaths.orderDetails,
         parentNavigatorKey: rootNavigatorKey,
         builder: (context, state) {
-          final orderNumber = state.extra as String? ?? '';
-          return OrderDetailsScreen(orderNumber: orderNumber);
+          String orderNumber = '';
+          bool isFromSuccess = false;
+
+          if (state.extra is Map<String, dynamic>) {
+            final map = state.extra as Map<String, dynamic>;
+            orderNumber = map['orderNumber'] as String? ?? '';
+            isFromSuccess = map['isFromSuccess'] as bool? ?? false;
+          } else if (state.extra is String) {
+            orderNumber = state.extra as String;
+          }
+
+          if (state.uri.queryParameters.containsKey('fromSuccess')) {
+            isFromSuccess = state.uri.queryParameters['fromSuccess'] == 'true';
+          }
+
+          return OrderDetailsScreen(
+            orderNumber: orderNumber,
+            isFromSuccess: isFromSuccess,
+          );
         },
       ),
       GoRoute(
@@ -272,7 +289,11 @@ class AppRouter {
                       final id = int.tryParse(state.pathParameters['id'] ?? '') ?? 0;
                       return BlocProvider(
                         create: (context) => di.sl<CategoryProductsBloc>()
-                          ..add(GetCategoryProductsEvent(categoryId: id, isRefresh: true)),
+                          ..add(GetCategoryProductsEvent(
+                            categoryId: id,
+                            isRefresh: true,
+                            sort: 'newest',
+                          )),
                         child: CategoryProductsScreen(categoryId: id),
                       );
                     },
@@ -283,7 +304,11 @@ class AppRouter {
                       final id = int.tryParse(state.pathParameters['brandId'] ?? '') ?? 0;
                       return BlocProvider(
                         create: (context) => di.sl<BrandProductsBloc>()
-                          ..add(GetBrandProductsEvent(brandId: id, isRefresh: true)),
+                          ..add(GetBrandProductsEvent(
+                            brandId: id,
+                            isRefresh: true,
+                            sort: 'newest',
+                          )),
                         child: BrandProductsScreen(brandId: id),
                       );
                     },
@@ -341,8 +366,25 @@ class AppRouter {
                     path: 'details',
                     parentNavigatorKey: rootNavigatorKey,
                     builder: (context, state) {
-                      final orderNumber = state.extra as String? ?? '';
-                      return OrderDetailsScreen(orderNumber: orderNumber);
+                      String orderNumber = '';
+                      bool isFromSuccess = false;
+
+                      if (state.extra is Map<String, dynamic>) {
+                        final map = state.extra as Map<String, dynamic>;
+                        orderNumber = map['orderNumber'] as String? ?? '';
+                        isFromSuccess = map['isFromSuccess'] as bool? ?? false;
+                      } else if (state.extra is String) {
+                        orderNumber = state.extra as String;
+                      }
+
+                      if (state.uri.queryParameters.containsKey('fromSuccess')) {
+                        isFromSuccess = state.uri.queryParameters['fromSuccess'] == 'true';
+                      }
+
+                      return OrderDetailsScreen(
+                        orderNumber: orderNumber,
+                        isFromSuccess: isFromSuccess,
+                      );
                     },
                   ),
                 ],

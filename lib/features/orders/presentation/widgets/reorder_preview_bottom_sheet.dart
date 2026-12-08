@@ -2,11 +2,13 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:spenza/core/enums/request_state.dart';
+import 'package:spenza/core/services/cart_quantity_validator.dart';
 import 'package:spenza/core/themes/app_colors.dart';
 import 'package:spenza/core/themes/app_radius.dart';
 import 'package:spenza/core/utils/app_assets.dart';
 import 'package:spenza/core/utils/app_size.dart';
 import 'package:spenza/core/widgets/custom_button.dart';
+import 'package:spenza/core/widgets/snackbar_service.dart';
 import 'package:spenza/features/cart/data/models/cart_preview_model.dart';
 import 'package:spenza/features/cart/domain/entities/cart_item_entity.dart';
 import 'package:spenza/features/cart/presentation/blocs/cart_bloc/cart_bloc.dart';
@@ -68,6 +70,7 @@ class _ReorderPreviewBottomSheetState
   void _addItemsToCart(CartState cartState) {
     final previewItems = cartState.cartPreview?.items ?? [];
     final List<CartItemEntity> cartItems = [];
+    final List<String> skippedProductNames = [];
 
     for (var item in widget.order.items) {
       final matches = previewItems.where(
@@ -76,6 +79,22 @@ class _ReorderPreviewBottomSheetState
 
       final newUnitPrice =
           matches.isNotEmpty ? matches.first.unitPrice : item.unitPrice;
+      final maxQty = matches.isNotEmpty ? matches.first.availableQuantity : null;
+
+      final validation = CartQuantityValidator.validate(
+        cartItems: cartState.items,
+        productId: item.productId,
+        unitId: item.unitId,
+        variantId: item.variantId,
+        quantityToAdd: item.quantity,
+        maxAllowedQuantity: maxQty,
+        unitTitle: item.unitName,
+      );
+
+      if (validation.isNotAllowed) {
+        skippedProductNames.add(item.productName);
+        continue;
+      }
 
       final cartItem = CartItemEntity(
         productId: item.productId,
@@ -88,6 +107,7 @@ class _ReorderPreviewBottomSheetState
         unitTitle: item.unitName,
         variantId: item.variantId,
         variantLabel: item.variantLabel,
+        availableQuantity: maxQty,
       );
 
       context.read<CartBloc>().add(AddToCartEvent(cartItem));
@@ -95,7 +115,15 @@ class _ReorderPreviewBottomSheetState
     }
 
     Navigator.pop(context);
-    if (cartItems.isNotEmpty) {
+
+    if (skippedProductNames.isNotEmpty && widget.parentContext.mounted) {
+      SnackbarService.showWarning(
+        widget.parentContext,
+        message: 'some_items_exceeded_max_qty'.tr(args: [skippedProductNames.join(', ')]),
+      );
+    }
+
+    if (cartItems.isNotEmpty && widget.parentContext.mounted) {
       AddToCartSnackBar.show(widget.parentContext, items: cartItems);
     }
   }
